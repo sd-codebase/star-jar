@@ -50,7 +50,7 @@ export default function DeleteAccountPage() {
       <h2>What we keep, and for how long</h2>
       <p>
         Nothing is kept in our live database after deletion. Copies in our providers&apos; encrypted backups, if any, are overwritten as those backups expire.
-        Backup files you downloaded yourself stay wherever you saved them. Game progress and saved stories are only on your device: remove the app to
+        Backup files you downloaded yourself stay wherever you saved them. Learning progress and saved stories are only on your device: remove the app to
         erase them. To reset stars or remove a single child without deleting your account, use the Parent
         Zone instead. See the <Link href="/privacy">privacy policy</Link> for details.
       </p>

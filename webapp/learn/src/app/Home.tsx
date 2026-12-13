@@ -67,9 +67,9 @@ export function Home() {
           </p>
         </div>
 
-        <div className="view-switch" role="tablist" aria-label="Show games">
+        <div className="view-switch" role="tablist" aria-label="Show activities">
           <button type="button" role="tab" aria-selected={view === "all"} className={view === "all" ? "on" : ""} onClick={() => setView("all")}>
-            All games
+            All
           </button>
           <button type="button" role="tab" aria-selected={view === "fav"} className={view === "fav" ? "on" : ""} onClick={() => setView("fav")}>
             <UiIcon name="heart" /> Favourites{favGames.length > 0 && <span className="view-count">{favGames.length}</span>}
@@ -106,12 +106,12 @@ export function Home() {
             <UiIcon name="heart-off" size="72px" />
             <p>No favourites yet.</p>
             <p className="fav-hint">
-              Tap the <UiIcon name="heart" /> on a game to keep it here.
+              Tap the <UiIcon name="heart" /> on an activity to keep it here.
             </p>
           </div>
         )
       ) : (
-      <nav className="tile-grid" aria-label="Game groups">
+      <nav className="tile-grid" aria-label="Activity groups">
         {GROUPS.map((group, i) => {
           const games = GAMES.filter((g) => g.group === group.id);
           if (games.length === 0) return null;
@@ -125,7 +125,7 @@ export function Home() {
                 <span className="tile-title">{group.title}</span>
                 <span className="tile-blurb">{group.blurb}</span>
                 <span className="tile-meta">
-                  {games.length} games{stars > 0 && <span className="tile-stars"> · ★ {stars}</span>}
+                  {games.length} activities{stars > 0 && <span className="tile-stars"> · ★ {stars}</span>}
                 </span>
               </Link>
             </motion.div>

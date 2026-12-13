@@ -77,7 +77,7 @@ function LoadError() {
           {error ?? "Couldn't load Star Jar."}
         </T>
         <Btn bg={tw.purple600} label="Try again" onPress={() => void load()} style={{ marginTop: 16, paddingHorizontal: 24 }} />
-        <Btn bg={tw.pink500} label="🎮 Play games" onPress={() => setPlaying(true)} style={{ marginTop: 12, paddingHorizontal: 24 }} />
+        <Btn bg={tw.pink500} label="🧩 Learn & Play" onPress={() => setPlaying(true)} style={{ marginTop: 12, paddingHorizontal: 24 }} />
       </Card>
     </View>
   );

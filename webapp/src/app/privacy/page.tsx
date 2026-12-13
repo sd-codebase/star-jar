@@ -8,7 +8,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage title="Privacy policy" emoji="🔒">
       <p>
-        {APP_NAME} is a family app of learning games, stories and rewards: children play and learn, and collect stars for good habits to unlock badges and treasures
+        {APP_NAME} is a family app of learning activities, stories and rewards: children play and learn, and collect stars for good habits to unlock badges and treasures
         that their parents set up. It is made by{" "}
         {DEVELOPER} (&quot;we&quot;) in India. This policy explains what information the {APP_NAME} app (Android and iOS) and website collect, why, and the
         choices you have. Questions: <Email />.
@@ -18,7 +18,7 @@ export default function PrivacyPage() {
       <ul>
         <li>Only parents have accounts. Children never sign up, never log in and are never asked for contact details.</li>
         <li>We collect only what the app needs to work: a parent&apos;s mobile number to log in, and the family&apos;s chart (children&apos;s names, stars, badges).</li>
-        <li>Game progress stays on your device. We don&apos;t collect what your child plays or reads.</li>
+        <li>Learning progress stays on your device. We don&apos;t collect what your child plays or reads.</li>
         <li>No ads, no analytics or tracking tools, no in-app purchases, and we never sell or rent any data.</li>
         <li>The app does not use location, contacts, the camera, photos or the microphone.</li>
         <li>You can download a copy of your data, and delete your account and your family&apos;s data at any time.</li>
@@ -67,14 +67,14 @@ export default function PrivacyPage() {
           pick.
         </li>
       </ul>
-      <h3>Games and stories</h3>
+      <h3>Learning activities and stories</h3>
       <ul>
         <li>
-          <b>Kept only on your device</b>: game progress and stars, favourites, game and story settings, saved stories with their sounds, and any names or
-          pictures chosen inside the games. This is not sent to us and is not shared between devices.
+          <b>Kept only on your device</b>: learning progress and stars, favourites, activity and story settings, saved stories with their sounds, and any names or
+          pictures chosen inside the activities. This is not sent to us and is not shared between devices.
         </li>
         <li>
-          The games come with the app and work without internet. When online, the app downloads the latest stories and their sounds from our server. That request
+          The learning activities come with the app and work without internet. When online, the app downloads the latest stories and their sounds from our server. That request
           carries no information about your family or your child.
         </li>
         <li>Read-aloud plays recorded voices, or uses your device&apos;s own text-to-speech. The microphone is never used.</li>
@@ -115,7 +115,7 @@ export default function PrivacyPage() {
       <h2>Children&apos;s privacy</h2>
       <p>
         {APP_NAME} is made for families with young children, and we take their privacy seriously. A parent creates the account, adds each child and controls
-        everything they see. Children use the app on a parent&apos;s device; they can play games, read stories, tap activities and see their own stars, while the family&apos;s
+        everything they see. Children use the app on a parent&apos;s device; they can do learning activities, read stories, tap good habits and see their own stars, while the family&apos;s
         settings, editing and removals sit behind the parent PIN. Children have no accounts, can&apos;t chat with anyone, can&apos;t share anything publicly and can&apos;t open links to
         other sites or make purchases. There are no ads and no third-party analytics or advertising tools in the app.
       </p>
@@ -135,7 +135,7 @@ export default function PrivacyPage() {
       </ul>
 
       <p>
-        Game progress and saved stories are on your device, so deleting your account does not clear them. Remove the app, or clear the website&apos;s data in your
+        Learning progress and saved stories are on your device, so deleting your account does not clear them. Remove the app, or clear the website&apos;s data in your
         browser, to erase them.
       </p>
 

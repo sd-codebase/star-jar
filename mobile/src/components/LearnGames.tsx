@@ -65,7 +65,7 @@ export default function LearnGames({ kid, family, onExit }: { kid?: Kid; family?
         <View style={[StyleSheet.absoluteFill, { alignItems: "center", justifyContent: "center", gap: 16, backgroundColor: "#fff8e7" }]}>
           <ActivityIndicator size="large" color={tw.orange500} />
           <T w={700} style={{ fontSize: fs["2xl"], color: tw.orange500 }}>
-            ⭐ Loading games…
+            ⭐ Loading…
           </T>
         </View>
       )}

@@ -25,7 +25,7 @@ export function GrownUps() {
 
       <section className="panel">
         <h2>Pictures</h2>
-        <p className="note">See every picture in the letter and word games. Check none shows as an empty box on this phone.</p>
+        <p className="note">See every picture in the letter and word activities. Check none shows as an empty box on this phone.</p>
         <Link to="/grown-ups/pictures" className="small-btn">See pictures</Link>
       </section>
 
@@ -48,7 +48,7 @@ export function GrownUps() {
         <p>Total stars: <b>{totalStars(progress)}</b></p>
         <table className="progress-table">
           <thead>
-            <tr><th>Game</th><th>Levels done</th><th>Surprise wins</th></tr>
+            <tr><th>Activity</th><th>Levels done</th><th>Surprise wins</th></tr>
           </thead>
           <tbody>
             {GAMES.map((g) => {

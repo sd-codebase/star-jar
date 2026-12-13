@@ -11,7 +11,7 @@ export const GROUPS: { id: GroupId; title: string; color: string; blurb: string 
   { id: "colours", title: "Colours & Shapes", color: "#ec4899", blurb: "Paint, match and build" },
   { id: "world", title: "My World", color: "#f59e0b", blurb: "Animals, weather and me" },
   { id: "puzzles", title: "Puzzles", color: "#6366f1", blurb: "Think, look and remember" },
-  { id: "play", title: "Play Together", color: "#a855f7", blurb: "Games with family" },
+  { id: "play", title: "Play Together", color: "#a855f7", blurb: "Play with family" },
 ];
 
 export type PlayProps = {

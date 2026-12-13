@@ -38,7 +38,7 @@ const REWARD_SHOTS = [
 ];
 
 const GAME_SHOTS = [
-  ["7-games.png", 0, "Over 100\nlearning games"],
+  ["7-learn.png", 0, "Over 100\nlearning activities"],
   ["8-play.png", 0, "Play and learn\nlevel by level"],
   ["9-stories.png", 0, "Stories that\nread aloud"],
 ];

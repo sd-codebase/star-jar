@@ -20,7 +20,7 @@ export const THEMES: Theme[] = [
   { name: "Weather", icon: "rainbow", words: ["cloud", "sun", "rainbow", "snow", "wind", "rain"] },
   { name: "Space", icon: "rocket", words: ["rocket", "moon", "earth", "sun", "star", "ufo", "planet", "alien", "astronaut", "telescope"] },
   { name: "Flowers", icon: "sunflower", words: ["tulip", "rose", "daisy", "sunflower", "flower", "leaf"] },
-  { name: "Games", icon: "football", words: ["tennis", "cricket", "football", "badminton", "hockey", "ball"] },
+  { name: "Sports", icon: "football", words: ["tennis", "cricket", "football", "badminton", "hockey", "ball"] },
   { name: "Food", icon: "pizza", words: ["fries", "pizza", "burger", "cheese", "donut", "cake", "egg"] },
   { name: "Clothes", icon: "shirt", words: ["jacket", "shirt", "sock", "gloves", "pants", "hat", "dress"] },
   // Added from Placemats, Father's Day, Feelings, People at Work and the Activity Books (Dec 2026).

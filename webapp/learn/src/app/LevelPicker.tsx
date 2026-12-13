@@ -19,7 +19,7 @@ export function LevelPicker() {
   return (
     <div className="page">
       <header className="page-bar">
-        <Link to={`/group/${game.group}`} className="icon-btn" aria-label="Back to the games">
+        <Link to={`/group/${game.group}`} className="icon-btn" aria-label="Back">
           <UiIcon name="back" />
         </Link>
         <h1 className="page-title">

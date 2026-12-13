@@ -195,7 +195,7 @@ export default function KidScreen() {
         <View style={{ marginTop: 24 }}>
           <Btn3D bg="#14b8a6" onPress={() => router.push("/learn")} style={{ paddingVertical: 14 }}>
             <BtnText color={tw.white} style={{ fontSize: fs.xl }}>
-              🎮 Learn & Play
+              🧩 Learn & Play
             </BtnText>
           </Btn3D>
         </View>

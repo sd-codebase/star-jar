@@ -180,7 +180,7 @@ export default function KidPage() {
         }}
         className="btn3d mt-6 w-full bg-teal-500 py-3.5 text-xl text-white"
       >
-        🎮 Learn &amp; Play
+        🧩 Learn &amp; Play
       </button>
 
       <Section title="Earn Stars ⭐">

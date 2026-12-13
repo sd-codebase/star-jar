@@ -123,7 +123,7 @@ function Race({ board, tokens, onDone }: { board: Board; tokens: string[]; onDon
 
     if (p >= board.size) {
       setWinner(turn);
-      notify(turn === 0 ? "You won! Hooray!" : "Grown-up won! Good game!", "success");
+      notify(turn === 0 ? "You won! Hooray!" : "Grown-up won! Well played!", "success");
       await wait(2200);
       if (alive.current) onDone({ mistakes: 0 });
       return;

@@ -26,9 +26,9 @@ export default function TermsPage() {
       </p>
       <p>Don&apos;t use {APP_NAME} for anything unlawful, to harm others, or to interfere with the service (for example by abusing the login code system).</p>
 
-      <h2>Games and stories</h2>
+      <h2>Learning activities and stories</h2>
       <p>
-        The learning games and stories are for your family&apos;s personal use. Please don&apos;t copy or sell them. We may add, change or remove games and
+        The learning activities and stories are for your family&apos;s personal use. Please don&apos;t copy or sell them. We may add, change or remove activities and
         stories. They are a help to learning, not a promise of any particular result.
       </p>
 

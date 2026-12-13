@@ -180,7 +180,7 @@ function HousieGame({ seed, players, autoMark, onDone }: { seed: number; players
     if (!over || finished.current) return;
     finished.current = true;
     setAutoCall(false);
-    if (!fullWon) notify("All the numbers are called! Good game!", "info", 4000);
+    if (!fullWon) notify("All the numbers are called! Well played!", "info", 4000);
     const t = window.setTimeout(() => onDone({ mistakes: 0 }), 5000);
     return () => window.clearTimeout(t);
   }, [over, fullWon, onDone]);

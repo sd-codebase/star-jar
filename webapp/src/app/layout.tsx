@@ -11,7 +11,7 @@ const fredoka = Fredoka({
 
 export const metadata: Metadata = {
   title: "Star Jar: Learn, Play, Reward",
-  description: "Learning games, stories and a star jar that rewards good habits.",
+  description: "Learning activities, stories and a star jar that rewards good habits.",
 };
 
 export const viewport: Viewport = {

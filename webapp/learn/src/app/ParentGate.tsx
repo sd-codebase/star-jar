@@ -53,7 +53,7 @@ export function SumLock({ firstSum, onOpen }: { firstSum?: Sum; onOpen: () => vo
         <button className="big-btn go" disabled={!answer}>Open</button>
         {wrong && <p className="error" role="alert">Not right. Try this new sum.</p>}
       </form>
-      <Link to="/" className="link-btn">Back to the games</Link>
+      <Link to="/" className="link-btn">Back to learning</Link>
     </div>
   );
 }

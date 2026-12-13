@@ -40,9 +40,9 @@ export default defineConfig(({ mode }) => {
       registerType: "autoUpdate",
       includeAssets: ["icon.svg"],
       manifest: {
-        name: "Little Stars Games",
+        name: "Star Jar Learn & Play",
         short_name: "Little Stars",
-        description: "Fun learning games for young children",
+        description: "Fun learning activities for young children",
         theme_color: "#ffb703",
         background_color: "#fff8e7",
         display: "standalone",
