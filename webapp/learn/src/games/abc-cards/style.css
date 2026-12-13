@@ -1,0 +1,21 @@
+.ac-stage { width: 100%; display: flex; justify-content: center; }
+.ac-card {
+  width: min(100%, calc(360px * var(--fit))); background: var(--card); border-radius: 28px; box-shadow: var(--shadow); padding: 14px 16px 12px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px; touch-action: pan-y; cursor: grab; border: 5px solid #fdba74;
+}
+.ac-letters { font-size: clamp(calc(64px * var(--fit-text)), 18vw, calc(92px * var(--fit-text))); font-weight: 800; line-height: 1; color: #ea580c; }
+.ac-letters span { color: #3b82f6; margin-left: 6px; }
+.ac-pic { background: #fff7ed; border: none; border-radius: 24px; padding: 8px; cursor: pointer; }
+.ac-word { font-size: clamp(calc(30px * var(--fit-text)), 8vw, calc(42px * var(--fit-text))); font-weight: 800; }
+.ac-word b { color: #ea580c; }
+.ac-more { font-size: calc(15px * var(--fit-text)); color: var(--muted); font-weight: 700; }
+.ac-nav { display: flex; gap: calc(16px * var(--fit)); }
+.ac-btn { min-width: calc(96px * var(--fit)); font-size: calc(30px * var(--fit-text)); }
+.ac-btn:disabled { opacity: 0.35; }
+
+/* Phone turned sideways: letters and word on the left, the picture on the right, arrows beside. */
+html[data-short="yes"] .ac-stage { width: auto; }
+html[data-short="yes"] .ac-card { display: grid; grid-template-columns: auto auto; align-items: center; column-gap: 14px; width: auto; padding: 8px 14px; }
+html[data-short="yes"] .ac-pic { grid-column: 2; grid-row: 1 / span 3; }
+html[data-short="yes"] .ac-letters, html[data-short="yes"] .ac-word, html[data-short="yes"] .ac-more { grid-column: 1; text-align: center; }
+html[data-short="yes"] .ac-nav { flex-direction: column; }

@@ -105,7 +105,8 @@ export default function LoginScreen() {
                     </T>
                   </View>
                   <TextInput
-                    style={field("phone")}
+                    key="phone"
+                    style={[field("phone"), { letterSpacing: 0 }]}
                     keyboardType="number-pad"
                     autoComplete="tel-national"
                     textContentType="telephoneNumber"
@@ -137,6 +138,7 @@ export default function LoginScreen() {
                   </T>
                 </T>
                 <TextInput
+                  key="otp"
                   ref={otpRef}
                   style={[field("otp"), { textAlign: "center", letterSpacing: 12, flex: 0 }]}
                   keyboardType="number-pad"
@@ -172,7 +174,8 @@ export default function LoginScreen() {
                   What should we call you?
                 </T>
                 <TextInput
-                  style={[field("name"), { flex: 0 }]}
+                  key="name"
+                  style={[field("name"), { flex: 0, letterSpacing: 0 }]}
                   placeholder="e.g. Mom, Papa, Riya"
                   placeholderTextColor={tw.slate400}
                   maxLength={40}

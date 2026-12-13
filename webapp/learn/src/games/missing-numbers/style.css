@@ -1,0 +1,34 @@
+.play-card.mn-card { max-width: calc(640px * var(--fit)); padding: 12px; }
+.mn-grid { display: grid; gap: calc(6px * var(--fit)); }
+.mn-cell {
+  aspect-ratio: 1; display: grid; place-items: center; border-radius: 12px; background: #d1fae5;
+  border: 3px solid #6ee7b7; font-weight: 800; font-size: clamp(calc(20px * var(--fit-text)), 6vw, calc(40px * var(--fit-text))); width: 100%; padding: 0;
+}
+.mn-grid.cols-10 .mn-cell { font-size: clamp(calc(14px * var(--fit-text)), 3.6vw, calc(26px * var(--fit-text))); border-radius: 8px; border-width: 2px; }
+.mn-grid.cols-10 { gap: 4px; }
+.mn-cell.filled { background: #fef9c3; border-color: #facc15; }
+.mn-cell.gap { background: #fff; border: 3px dashed #a8a29e; color: #d6d3d1; }
+.mn-cell.gap.ready { border-color: #f59e0b; background: #fffbeb; }
+.mn-drop { width: 100%; }
+.mn-hint { margin: 0; color: var(--muted); font-size: calc(15px * var(--fit-text)); text-align: center; }
+.mn-tiles { display: flex; flex-wrap: wrap; gap: calc(12px * var(--fit)); justify-content: center; min-height: calc(80px * var(--fit)); }
+.mn-tile {
+  width: clamp(calc(64px * var(--fit)), 17vw, calc(84px * var(--fit))); height: clamp(calc(64px * var(--fit)), 17vw, calc(84px * var(--fit))); border-radius: 18px; border: 4px solid #fb923c;
+  background: #ffedd5; font-size: clamp(calc(26px * var(--fit-text)), 7vw, calc(38px * var(--fit-text))); font-weight: 800; box-shadow: var(--shadow);
+}
+.mn-tile.sel { background: #fb923c; color: #fff; transform: scale(1.08); }
+
+/* On phones a 10 wide grid is too small for fingers. Show 5 wide instead. */
+@media (max-width: 560px) {
+  .mn-grid.cols-10 { grid-template-columns: repeat(5, 1fr) !important; gap: calc(6px * var(--fit)); }
+  .mn-grid.cols-10 .mn-cell { font-size: clamp(calc(20px * var(--fit-text)), 6vw, calc(30px * var(--fit-text))); border-width: 3px; border-radius: 12px; }
+  .play-card.mn-card { padding: 10px; }
+}
+
+/* Phone turned sideways: the grid is sized by height. The number tiles sit beside it. */
+html[data-short="yes"] .play-card.mn-card { width: auto; padding: 6px; }
+html[data-short="yes"] .mn-grid { width: min(62vw, calc((100dvh - 120px) / var(--rows) * var(--cols))); gap: 3px; }
+html[data-short="yes"] .mn-cell { font-size: min(calc(30px * var(--fit-text)), calc((100dvh - 120px) / var(--rows) * 0.45)); border-width: 2px; border-radius: 8px; }
+html[data-short="yes"] .mn-hint { display: none; }
+html[data-short="yes"] .mn-tiles { max-width: 30vw; min-height: 0; gap: 8px; }
+html[data-short="yes"] .mn-tile { width: 56px; height: 56px; font-size: 24px; border-width: 3px; }

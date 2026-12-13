@@ -1,0 +1,22 @@
+/* Extra moves for "The Ugly Duckling" pictures (duck.tsx).
+   Same rules as the a-* moves in stories.css:
+   they sit on a <g class="anim duck-..."> and run only while the scene is live. */
+.st-art .duck-bob { animation-name: duck-bob; animation-duration: 3.2s; }
+.st-art .duck-crack { animation-name: duck-crack; animation-duration: 1.8s; }
+.st-art .duck-snow { transform-origin: 50% 50%; animation-name: duck-snow; animation-duration: 4s; animation-timing-function: linear; }
+.st-art .duck-rain { animation-name: duck-rain; animation-duration: 0.9s; animation-timing-function: linear; }
+.st-art .duck-ripple { transform-origin: 50% 50%; animation-name: duck-ripple; animation-duration: 3s; animation-timing-function: ease-out; }
+.st-art .duck-shiver { animation-name: duck-shiver; animation-duration: 0.3s; animation-timing-function: linear; }
+.st-art .duck-twinkle { transform-origin: 50% 50%; animation-name: duck-twinkle; animation-duration: 2s; }
+.st-art .duck-waves { animation-name: duck-waves; animation-duration: 5s; animation-direction: alternate; }
+
+@keyframes duck-bob { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(4px) rotate(1.5deg); } }
+@keyframes duck-crack { 0%, 55%, 100% { transform: rotate(0); } 62% { transform: rotate(9deg); } 70% { transform: rotate(-8deg); } 78% { transform: rotate(6deg); } 86% { transform: rotate(-3deg); } }
+@keyframes duck-snow { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 12% { opacity: 1; } 50% { transform: translate(12px, 80px) rotate(180deg); } 85% { opacity: 1; } 100% { transform: translate(-4px, 150px) rotate(360deg); opacity: 0; } }
+@keyframes duck-rain { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(70px); opacity: 0; } }
+@keyframes duck-ripple { 0% { transform: scale(0.4); opacity: 0.9; } 100% { transform: scale(1.7); opacity: 0; } }
+@keyframes duck-shiver { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-1.6px); } 75% { transform: translateX(1.6px); } }
+@keyframes duck-twinkle { 0%, 100% { transform: scale(0) rotate(0); opacity: 0; } 50% { transform: scale(1) rotate(45deg); opacity: 1; } }
+@keyframes duck-waves { from { transform: translateX(-18px); } to { transform: translateX(18px); } }
+
+@media (prefers-reduced-motion: reduce) { .st-art .anim[class*="duck-"] { animation: none; } }

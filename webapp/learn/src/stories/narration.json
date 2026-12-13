@@ -1,0 +1,86 @@
+{
+  "ant-and-dove": [
+    4,
+    6,
+    3,
+    6
+  ],
+  "dog-and-bone": [
+    4,
+    3,
+    4,
+    6
+  ],
+  "fox-and-grapes": [
+    4,
+    5,
+    5,
+    4
+  ],
+  "goldilocks": [
+    4,
+    5,
+    6,
+    5,
+    5,
+    5
+  ],
+  "lion-and-mouse": [
+    3,
+    6,
+    4,
+    6
+  ],
+  "little-red-hen": [
+    5,
+    4,
+    3,
+    7
+  ],
+  "monkey-and-crocodile": [
+    3,
+    4,
+    5,
+    3,
+    6,
+    5
+  ],
+  "thirsty-crow": [
+    4,
+    4,
+    6,
+    5
+  ],
+  "three-little-pigs": [
+    3,
+    4,
+    3,
+    4,
+    5,
+    5
+  ],
+  "tortoise-and-hare": [
+    4,
+    5,
+    4,
+    4,
+    5,
+    6
+  ],
+  "town-and-country-mouse": [
+    4,
+    5,
+    4,
+    5,
+    5,
+    3
+  ],
+  "ugly-duckling": [
+    5,
+    4,
+    4,
+    4,
+    4,
+    5
+  ]
+}

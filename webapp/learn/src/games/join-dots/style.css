@@ -1,0 +1,13 @@
+.jd-wrap { width: 100%; display: flex; justify-content: center; }
+.jd-board {
+  width: min(100%, calc(560px * var(--fit)), 68dvh); height: auto; aspect-ratio: 1; background: #fff; border-radius: 22px;
+  box-shadow: 0 6px 0 rgba(58, 46, 57, 0.12); touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer;
+}
+.jd-num { font-family: var(--font); font-weight: 800; fill: #7c6f7b; pointer-events: none; }
+.jd-num.next { fill: #ea580c; }
+.jd-pulse { fill: #fdba74; opacity: 0.6; transform-box: fill-box; transform-origin: center; animation: jd-pulse 1s ease-in-out infinite; }
+@keyframes jd-pulse { 50% { transform: scale(1.5); opacity: 0.25; } }
+.jd-wobble { animation: jd-wob 0.4s; transform-box: fill-box; transform-origin: center; }
+@keyframes jd-wob { 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
+.jd-reveal { animation: jd-in 0.8s ease-out both; transform-box: fill-box; transform-origin: center; }
+@keyframes jd-in { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }

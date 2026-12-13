@@ -2,11 +2,12 @@ import { Fredoka_400Regular, Fredoka_500Medium, Fredoka_600SemiBold, Fredoka_700
 import { DefaultTheme, Stack, ThemeProvider } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
-import { useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Pressable, View } from "react-native";
 import Animated, { FadeInDown, FadeOutDown } from "react-native-reanimated";
 import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 import ConfettiHost from "@/components/Confetti";
+import LearnGames from "@/components/LearnGames";
 import SkyBackground from "@/components/SkyBackground";
 import { Btn, Card, T } from "@/components/ui";
 import { dismissError, load, useStore } from "@/lib/store";
@@ -46,6 +47,7 @@ export default function RootLayout() {
                   <Stack.Screen name="index" />
                   <Stack.Screen name="kid/[id]" />
                   <Stack.Screen name="videos" />
+                  <Stack.Screen name="learn" />
                   <Stack.Screen name="parent" />
                 </Stack.Protected>
                 <Stack.Protected guard={!inApp}>
@@ -63,6 +65,10 @@ export default function RootLayout() {
 
 function LoadError() {
   const error = useStore((s) => s.error);
+  // The games work with no internet, so they are offered here too.
+  const [playing, setPlaying] = useState(false);
+  const exit = useCallback(() => setPlaying(false), []);
+  if (playing) return <LearnGames onExit={exit} />;
   return (
     <View style={{ flex: 1, alignItems: "center", justifyContent: "center", padding: 16 }}>
       <Card style={{ maxWidth: 384, padding: 24, alignItems: "center" }}>
@@ -71,6 +77,7 @@ function LoadError() {
           {error ?? "Couldn't load Star Jar."}
         </T>
         <Btn bg={tw.purple600} label="Try again" onPress={() => void load()} style={{ marginTop: 16, paddingHorizontal: 24 }} />
+        <Btn bg={tw.pink500} label="🎮 Play games" onPress={() => setPlaying(true)} style={{ marginTop: 12, paddingHorizontal: 24 }} />
       </Card>
     </View>
   );

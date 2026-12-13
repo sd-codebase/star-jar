@@ -1,0 +1,11 @@
+.play-card.ml-card { border: none; display: flex; flex-direction: column; align-items: center; gap: calc(8px * var(--fit)); max-width: calc(520px * var(--fit)); }
+.ml-word { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+.ml-ch {
+  min-width: clamp(calc(34px * var(--fit)), 9vw, calc(52px * var(--fit))); height: clamp(calc(48px * var(--fit)), 12vw, calc(68px * var(--fit))); display: inline-flex; align-items: center; justify-content: center;
+  font-size: clamp(calc(32px * var(--fit-text)), 8vw, calc(50px * var(--fit-text))); font-weight: 800; line-height: 1;
+}
+.ml-gap { border-bottom: 5px solid #e7dcc6; }
+.ml-gap.active { border-bottom-color: #fb923c; background: #fff7ed; border-radius: 10px 10px 0 0; animation: ml-blink 1.2s ease-in-out infinite; }
+.ml-done { color: #16a34a; }
+@keyframes ml-blink { 50% { background: #ffedd5; } }
+.ml-letter { width: clamp(calc(72px * var(--fit)), 19vw, calc(104px * var(--fit))); height: clamp(calc(72px * var(--fit)), 19vw, calc(104px * var(--fit))); font-size: clamp(calc(40px * var(--fit-text)), 10vw, calc(56px * var(--fit-text))); }

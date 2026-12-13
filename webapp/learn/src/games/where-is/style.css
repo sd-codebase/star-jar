@@ -1,0 +1,5 @@
+.wi-scene { width: min(80vw, calc(340px * var(--fit))); height: auto; background: #e0f2fe; border-radius: 22px; box-shadow: var(--shadow); }
+.wi-ask { margin: 0; font-weight: 800; font-size: clamp(calc(22px * var(--fit-text)), 5.8vw, calc(30px * var(--fit-text))); text-align: center; }
+.wi-gap { display: inline-block; min-width: 2.4em; border-bottom: 4px dashed #ea580c; color: #ea580c; text-align: center; }
+.wi-choice { font-weight: 800; font-size: clamp(calc(20px * var(--fit-text)), 5.4vw, calc(28px * var(--fit-text))); min-height: 64px; padding: 8px 20px; }
+html[data-short="yes"] .wi-scene { width: auto; height: 44vh; }

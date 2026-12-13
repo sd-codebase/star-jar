@@ -1,0 +1,8 @@
+/* Gentle moves for the Town Mouse and Country Mouse cover (covers/mice.tsx). Same rules as the .st-art .anim moves. */
+.st-art .cov-mice-twinkle { transform-origin: 50% 50%; animation-name: cov-mice-twinkle; animation-duration: 2.6s; }
+.st-art .cov-mice-pulse { transform-origin: 50% 50%; animation-name: cov-mice-pulse; animation-duration: 2.2s; }
+
+@keyframes cov-mice-twinkle { 0%, 100% { transform: scale(0.2) rotate(0); opacity: 0; } 50% { transform: scale(1) rotate(45deg); opacity: 1; } }
+@keyframes cov-mice-pulse { 0%, 100% { transform: scale(0.92); } 50% { transform: scale(1.08); } }
+
+@media (prefers-reduced-motion: reduce) { .st-art .anim[class*="cov-mice-"] { animation: none; } }

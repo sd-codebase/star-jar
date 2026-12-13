@@ -1,0 +1,11 @@
+.mx-sum { display: flex; align-items: center; justify-content: center; gap: calc(10px * var(--fit)); font-size: clamp(calc(30px * var(--fit-text)), 8vw, calc(44px * var(--fit-text))); }
+.mx-blob {
+  display: inline-grid; place-items: center; width: calc(64px * var(--fit)); height: calc(64px * var(--fit)); min-width: 44px; min-height: 44px;
+  border-radius: 50% 50% 46% 54% / 58% 52% 48% 42%; border: 4px solid #3b2f4a22; box-shadow: inset -6px -8px 0 #0000001a; font-weight: 800; color: #a8a29e;
+}
+.mx-blob.big { width: calc(96px * var(--fit)); height: calc(96px * var(--fit)); min-width: 64px; min-height: 64px; }
+.mx-blob.empty { background: #fff; border-style: dashed; box-shadow: none; }
+.mx-choice { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 14px; font-weight: 800; font-size: calc(18px * var(--fit-text)); min-width: calc(110px * var(--fit)); }
+.mx-ask { font-size: clamp(calc(20px * var(--fit-text)), 5vw, calc(28px * var(--fit-text))); font-weight: 800; margin: 0; }
+html[data-short="yes"] .mx-blob { width: 48px; height: 48px; min-width: 0; min-height: 0; }
+html[data-short="yes"] .mx-blob.big { width: 64px; height: 64px; }

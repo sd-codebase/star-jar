@@ -1,0 +1,14 @@
+.play-card.sc-goal { width: auto; display: flex; justify-content: center; padding: calc(10px * var(--fit)) calc(16px * var(--fit)); }
+.sc-clock-wrap { display: flex; flex-direction: column; align-items: center; gap: calc(8px * var(--fit)); }
+.sc-clock { width: calc(250px * var(--fit)); height: auto; cursor: grab; }
+.sc-clock.solved .clock-rim { fill: #bbf7d0; }
+.sc-steps { display: flex; gap: calc(14px * var(--fit)); flex-wrap: wrap; justify-content: center; }
+.sc-step { display: inline-flex; align-items: center; gap: 6px; background: var(--card); border-radius: 999px; padding: 3px; box-shadow: var(--shadow); }
+.sc-step b { font-size: calc(16px * var(--fit-text)); min-width: 3.6em; text-align: center; }
+.sc-step.hour b { color: #dc2626; }
+.sc-step.minute b { color: #2563eb; }
+.sc-step button { width: 44px; height: 44px; border-radius: 50%; border: none; font-size: 24px; font-weight: 800; color: #fff; }
+.sc-step.hour button { background: #ef4444; }
+.sc-step.minute button { background: #3b82f6; }
+.sc-check { min-width: calc(120px * var(--fit)); font-size: calc(32px * var(--fit-text)); }
+html[data-short="yes"] .sc-check { min-height: 56px; }

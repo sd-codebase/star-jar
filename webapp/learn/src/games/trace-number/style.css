@@ -1,0 +1,4 @@
+.tn-head { display: flex; align-items: center; justify-content: center; gap: calc(12px * var(--fit)); flex-wrap: wrap; }
+.tn-num { font-size: calc(48px * var(--fit-text)); font-weight: 800; color: #15803d; line-height: 1; }
+.tn-pics { display: grid; grid-template-columns: repeat(5, auto); gap: 2px; }
+.tn-word { font-size: calc(26px * var(--fit-text)); font-weight: 800; color: #7c3aed; }

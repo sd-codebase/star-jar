@@ -20,6 +20,9 @@
 # production
 /build
 
+# built from ./learn
+/public/learn/
+
 # misc
 .DS_Store
 *.pem

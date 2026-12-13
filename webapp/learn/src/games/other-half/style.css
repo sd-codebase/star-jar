@@ -1,0 +1,9 @@
+.oh-half { display: inline-block; overflow: hidden; flex: none; }
+.oh-inner { display: block; }
+.oh-inner svg { width: 100% !important; height: 100% !important; }
+.oh .sb-zone { flex-direction: row; justify-content: center; align-items: center; gap: 0; min-height: calc(100px * var(--fit)); }
+.oh .sb-head { flex-direction: row; }
+.oh .sb-in, .oh .sb-in.small { gap: 0; }
+.oh .sb-in .sb-placed svg { width: 100%; height: 100%; }
+.oh .sb-zone:not(.has) .sb-head { border-right: 3px dashed #d6cfc2; }
+.oh .sb-item { overflow: hidden; }

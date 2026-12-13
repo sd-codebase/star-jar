@@ -1,0 +1,8 @@
+.ml-ask { margin: 0; font-size: calc(26px * var(--fit-text)); font-weight: 800; text-align: center; }
+.ml-sides { display: flex; gap: calc(14px * var(--fit)); justify-content: center; align-items: stretch; width: 100%; }
+.choice.ml-side { flex: 1; max-width: calc(330px * var(--fit)); min-height: calc(170px * var(--fit)); display: grid; place-items: center; padding: calc(10px * var(--fit)); }
+.ml-group { display: grid; grid-template-columns: repeat(5, auto); gap: 4px; justify-content: center; }
+.ml-group svg { width: calc(48px * var(--fit)) !important; height: calc(48px * var(--fit)) !important; }
+.ml-num { font-size: calc(76px * var(--fit-text)); font-weight: 800; color: #7c3aed; }
+.choice.ml-same { min-width: calc(160px * var(--fit)); min-height: 56px; font-size: calc(26px * var(--fit-text)); font-weight: 800; }
+@media (max-width: 480px) { .ml-group { grid-template-columns: repeat(3, auto); } .ml-group svg { width: calc(38px * var(--fit)) !important; height: calc(38px * var(--fit)) !important; } }

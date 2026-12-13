@@ -1,0 +1,3 @@
+.mf-frame { font-size: clamp(calc(22px * var(--fit-text)), 6vw, calc(30px * var(--fit-text))); font-weight: 800; background: #fce7f3; border-radius: 999px; padding: 2px 20px; }
+.mf-hint.faint { opacity: 0.3; filter: grayscale(1); }
+.mf-name { font-size: inherit; }

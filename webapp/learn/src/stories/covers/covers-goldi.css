@@ -1,0 +1,10 @@
+/* Gentle moves for the Goldilocks cover (covers/goldi.tsx). Same rules as the .st-art .anim moves. */
+.st-art .cov-goldi-twinkle { transform-origin: 50% 50%; animation-name: cov-goldi-twinkle; animation-duration: 2.6s; }
+.st-art .cov-goldi-glow { transform-origin: 50% 50%; animation-name: cov-goldi-glow; animation-duration: 3.6s; }
+.st-art .cov-goldi-float { transform-origin: 50% 50%; animation-name: cov-goldi-float; animation-duration: 6s; }
+
+@keyframes cov-goldi-twinkle { 0%, 100% { transform: scale(0.2) rotate(0); opacity: 0; } 50% { transform: scale(1) rotate(45deg); opacity: 1; } }
+@keyframes cov-goldi-glow { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
+@keyframes cov-goldi-float { 0%, 100% { transform: translate(0, 0); opacity: 0.3; } 50% { transform: translate(6px, -10px); opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) { .st-art .anim[class*="cov-goldi-"] { animation: none; } }

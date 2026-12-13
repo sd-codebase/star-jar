@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "build:learn": "npm --prefix learn ci --include=dev && npm --prefix learn run build",
+    "publish-stories": "node --env-file-if-exists=.env.local scripts/publish-stories.mjs",
+    "prebuild": "npm run build:learn",
+    "build:learn:mobile": "npm --prefix learn ci --include=dev && npm --prefix learn run build -- --mode mobile",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

@@ -1,0 +1,10 @@
+.hl-saw { position: relative; width: min(86vw, calc(420px * var(--fit))); height: calc(120px * var(--fit)); min-height: 96px; }
+.hl-beam { position: absolute; left: 0; right: 0; top: 46%; height: 10px; background: #a16207; border-radius: 6px; transform-origin: center; }
+.hl-seat { position: absolute; bottom: 8px; }
+.hl-seat.left { left: 4%; }
+.hl-seat.right { right: 4%; }
+.hl-stand { position: absolute; left: 50%; top: 52%; transform: translateX(-50%); border-left: 26px solid transparent; border-right: 26px solid transparent; border-bottom: 46px solid #57534e; }
+.hl-ask { margin: 0; font-weight: 800; font-size: clamp(calc(24px * var(--fit-text)), 6.4vw, calc(34px * var(--fit-text))); }
+.hl-ask b { color: #ea580c; }
+.hl-choice { padding: 8px; }
+html[data-short="yes"] .hl-saw { height: 90px; min-height: 0; }

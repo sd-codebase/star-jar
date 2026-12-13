@@ -1,0 +1,10 @@
+.tl-ask { margin: 0; font-weight: 800; font-size: clamp(calc(22px * var(--fit-text)), 6vw, calc(32px * var(--fit-text))); }
+.tl-board { width: min(94vw, calc(520px * var(--fit))); display: flex; flex-direction: column; }
+.tl-row { display: grid; gap: 0; justify-items: center; }
+.tl-start { width: min(18vw, calc(84px * var(--fit))); aspect-ratio: 1; padding: 6px; border-radius: 50%; background: #fff; box-shadow: var(--shadow); display: grid; place-items: center; }
+.tl-start svg { width: 100%; height: 100%; }
+.tl-start.on { box-shadow: 0 0 0 5px #f97316; }
+.tl-lines { width: 100%; height: calc(180px * var(--fit)); min-height: 120px; display: block; }
+.tl-goal { width: min(18vw, calc(84px * var(--fit))); aspect-ratio: 1; padding: 6px; }
+html[data-short="yes"] .tl-lines { height: 90px; min-height: 0; }
+html[data-short="yes"] .tl-start, html[data-short="yes"] .tl-goal { width: 56px; }

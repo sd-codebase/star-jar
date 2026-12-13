@@ -1,0 +1,13 @@
+/* Gentle moves for the "Ant and the Dove" cover. They run only while the cover is on screen. */
+.st-art .anim.cov-ant-twinkle { transform-origin: 50% 50%; animation-name: cov-ant-twinkle; animation-duration: 2.6s; }
+.st-art .anim.cov-ant-glide { transform-origin: 50% 50%; animation-name: cov-ant-glide; animation-duration: 4s; }
+.st-art .anim.cov-ant-beams { transform-origin: 100% 0%; animation-name: cov-ant-beams; animation-duration: 6s; }
+/* The dove's wings beat slowly here: a soft glide, not a flap. */
+.st-art .cov-ant-dove .anim.ant-flap { animation-name: cov-ant-wing; animation-duration: 2.4s; }
+
+@keyframes cov-ant-twinkle { 0%, 100% { transform: scale(0.4); opacity: 0.3; } 50% { transform: scale(1.1) rotate(20deg); opacity: 1; } }
+@keyframes cov-ant-glide { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-3px, 6px); } }
+@keyframes cov-ant-beams { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+@keyframes cov-ant-wing { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.75); } }
+
+@media (prefers-reduced-motion: reduce) { .st-art .anim.cov-ant-twinkle, .st-art .anim.cov-ant-glide, .st-art .anim.cov-ant-beams, .st-art .cov-ant-dove .anim { animation: none; } }

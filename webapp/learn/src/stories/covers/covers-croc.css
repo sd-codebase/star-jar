@@ -1,0 +1,12 @@
+/* Gentle moves for "The Monkey and the Crocodile" cover. They run only while the cover is on screen. */
+.st-art .anim.cov-croc-twinkle { transform-origin: 50% 50%; animation-name: cov-croc-twinkle; animation-duration: 2.8s; }
+.st-art .anim.cov-croc-shimmer { transform-origin: 50% 50%; animation-name: cov-croc-shimmer; animation-duration: 3.2s; }
+.st-art .anim.cov-croc-float { transform-origin: 50% 80%; animation-name: cov-croc-float; animation-duration: 4s; }
+.st-art .anim.cov-croc-birds { transform-origin: 50% 50%; animation-name: cov-croc-birds; animation-duration: 9s; animation-direction: alternate; }
+
+@keyframes cov-croc-twinkle { 0%, 100% { transform: scale(0.4); opacity: 0.3; } 50% { transform: scale(1.1) rotate(20deg); opacity: 1; } }
+@keyframes cov-croc-shimmer { 0%, 100% { transform: scaleX(0.9); opacity: 0.55; } 50% { transform: scaleX(1.1); opacity: 0.95; } }
+@keyframes cov-croc-float { 0%, 100% { transform: translateY(0) rotate(-0.8deg); } 50% { transform: translateY(-3px) rotate(0.8deg); } }
+@keyframes cov-croc-birds { from { transform: translate(-6px, 2px); } to { transform: translate(8px, -3px); } }
+
+@media (prefers-reduced-motion: reduce) { .st-art .anim.cov-croc-twinkle, .st-art .anim.cov-croc-shimmer, .st-art .anim.cov-croc-float, .st-art .anim.cov-croc-birds { animation: none; } }

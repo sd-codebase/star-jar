@@ -1,0 +1,1 @@
+.tp-board { height: clamp(calc(250px * var(--fit)), calc(100dvh - 300px), calc(520px * var(--fit))); }

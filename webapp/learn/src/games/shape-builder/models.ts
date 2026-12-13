@@ -1,0 +1,13 @@
+/** A part of a model. x, y, w, h are in a 100 x 100 box. */
+export type Part = { shape: "circle" | "square" | "rect" | "triangle" | "oval"; x: number; y: number; w: number; h: number; color: string };
+/** Models to build from shapes. From Cut and Glue, Cut and Paste p16-p21, Scissor and Abby Activities. */
+export const MODELS: { name: string; parts: Part[]; from: number }[] = [
+  { name: "tree", from: 1, parts: [{ shape: "triangle", x: 20, y: 6, w: 60, h: 58, color: "#22c55e" }, { shape: "rect", x: 42, y: 64, w: 16, h: 30, color: "#92400e" }] },
+  { name: "house", from: 1, parts: [{ shape: "triangle", x: 14, y: 6, w: 72, h: 36, color: "#ef4444" }, { shape: "square", x: 22, y: 42, w: 56, h: 52, color: "#fde68a" }, { shape: "rect", x: 44, y: 64, w: 14, h: 30, color: "#92400e" }] },
+  { name: "snowman", from: 1, parts: [{ shape: "circle", x: 30, y: 52, w: 40, h: 40, color: "#f8fafc" }, { shape: "circle", x: 36, y: 22, w: 28, h: 28, color: "#f1f5f9" }, { shape: "rect", x: 38, y: 4, w: 24, h: 18, color: "#1c1917" }] },
+  { name: "car", from: 4, parts: [{ shape: "rect", x: 8, y: 42, w: 84, h: 30, color: "#3b82f6" }, { shape: "rect", x: 26, y: 22, w: 44, h: 20, color: "#93c5fd" }, { shape: "circle", x: 16, y: 64, w: 22, h: 22, color: "#27272a" }, { shape: "circle", x: 62, y: 64, w: 22, h: 22, color: "#27272a" }] },
+  { name: "rocket", from: 4, parts: [{ shape: "rect", x: 36, y: 30, w: 28, h: 50, color: "#e5e7eb" }, { shape: "triangle", x: 36, y: 6, w: 28, h: 24, color: "#ef4444" }, { shape: "circle", x: 42, y: 40, w: 16, h: 16, color: "#38bdf8" }, { shape: "triangle", x: 18, y: 62, w: 18, h: 30, color: "#f97316" }, { shape: "triangle", x: 64, y: 62, w: 18, h: 30, color: "#f97316" }] },
+  { name: "fish", from: 4, parts: [{ shape: "oval", x: 10, y: 28, w: 60, h: 44, color: "#f97316" }, { shape: "triangle", x: 66, y: 30, w: 28, h: 40, color: "#fb923c" }, { shape: "circle", x: 20, y: 38, w: 10, h: 10, color: "#1c1917" }] },
+  { name: "robot", from: 8, parts: [{ shape: "square", x: 34, y: 6, w: 32, h: 28, color: "#a1a1aa" }, { shape: "rect", x: 26, y: 36, w: 48, h: 36, color: "#71717a" }, { shape: "circle", x: 39, y: 14, w: 9, h: 9, color: "#38bdf8" }, { shape: "circle", x: 52, y: 14, w: 9, h: 9, color: "#38bdf8" }, { shape: "rect", x: 30, y: 74, w: 12, h: 20, color: "#52525b" }, { shape: "rect", x: 58, y: 74, w: 12, h: 20, color: "#52525b" }] },
+  { name: "boat", from: 8, parts: [{ shape: "rect", x: 12, y: 66, w: 76, h: 18, color: "#92400e" }, { shape: "rect", x: 48, y: 12, w: 5, h: 54, color: "#57534e" }, { shape: "triangle", x: 54, y: 14, w: 32, h: 48, color: "#f8fafc" }, { shape: "triangle", x: 18, y: 26, w: 28, h: 36, color: "#fde047" }, { shape: "circle", x: 70, y: 4, w: 14, h: 14, color: "#facc15" }] },
+];

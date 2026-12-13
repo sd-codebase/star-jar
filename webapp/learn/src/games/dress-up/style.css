@@ -1,0 +1,16 @@
+.du-kids { display: flex; gap: calc(16px * var(--fit)); justify-content: center; width: 100%; }
+.du-kid {
+  position: relative; height: clamp(calc(200px * var(--fit)), calc(100dvh - 430px), calc(400px * var(--fit))); aspect-ratio: 1 / 2; background: #e0f2fe; border-radius: 24px;
+  border: 4px dashed #93c5fd; padding: 4px;
+}
+.du-wear { position: absolute; left: 50%; transform: translate(-50%, -50%); border: none; background: none; padding: 0; cursor: pointer; }
+.du-head { top: 9%; width: 42%; }
+.du-eyes { top: 22%; width: 34%; }
+.du-body { top: 46%; width: 60%; }
+.du-legs { top: 72%; width: 44%; }
+.du-feet { top: 92%; width: 40%; }
+.du-tray { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(8px * var(--fit)); margin-top: 10px; max-width: calc(560px * var(--fit)); }
+.du-item { width: clamp(calc(52px * var(--fit)), 14vw, calc(68px * var(--fit))); height: clamp(calc(52px * var(--fit)), 14vw, calc(68px * var(--fit))); background: #fff; border-radius: 14px; box-shadow: var(--shadow); padding: 4px; }
+.du-item.gone { visibility: hidden; }
+.du-kids + .big-btn { margin-top: 10px; }
+.du-done:disabled { opacity: 0.35; filter: grayscale(1); }

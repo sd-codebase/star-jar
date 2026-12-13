@@ -1,0 +1,16 @@
+.bp-card { display: flex; justify-content: center; padding: 8px; }
+.bp-board { position: relative; width: min(100%, 54dvh, calc(520px * var(--fit))); aspect-ratio: 1; }
+.bp-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bp-spot-wrap { position: absolute; width: 19%; aspect-ratio: 1; transform: translate(-50%, -50%); }
+.bp-spot { width: 100%; height: 100%; border-radius: 50% !important; border: 3px dashed #c9b994; background: #fffdf5; display: grid; place-items: center; }
+.bp-spot.filled { border: 3px solid #22c55e; background: #dcfce7; }
+.bp-q { font-size: clamp(calc(18px * var(--fit-text)), 4vw, calc(28px * var(--fit-text))); font-weight: 800; color: #c9b994; }
+.bp-word { font-size: clamp(calc(10px * var(--fit-text)), 2.6vw, calc(16px * var(--fit-text))); font-weight: 800; line-height: 1; text-align: center; }
+.bp-labels { display: flex; flex-wrap: wrap; gap: calc(10px * var(--fit)); justify-content: center; max-width: calc(640px * var(--fit)); }
+.bp-chip span { display: inline-flex; align-items: center; min-height: calc(56px * var(--fit)); min-width: calc(64px * var(--fit)); justify-content: center; padding: 6px 18px; border-radius: 999px; background: #fff; border: 3px solid #fb923c; box-shadow: 0 5px 0 rgba(58,46,57,.12); font-size: calc(22px * var(--fit-text)); font-weight: 800; }
+.bp-shake { animation: bp-wob .45s; }
+@keyframes bp-wob { 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-3px); } }
+
+/* Phone turned sideways: the picture sized by height, the words beside it. */
+html[data-short="yes"] .bp-board { width: calc(100dvh - 110px); }
+html[data-short="yes"] .bp-labels { flex-direction: column; flex-wrap: wrap; max-height: calc(100dvh - 110px); max-width: 45vw; }

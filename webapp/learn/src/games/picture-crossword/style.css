@@ -1,0 +1,61 @@
+.cw-wrap { display: flex; flex-direction: column; align-items: center; gap: calc(12px * var(--fit)); width: 100%; }
+.cw-clues { display: flex; flex-wrap: wrap; gap: calc(8px * var(--fit)); justify-content: center; max-width: calc(760px * var(--fit)); }
+.cw-clue {
+  position: relative; display: flex; align-items: center; gap: 2px; padding: 4px 8px 4px 4px; min-height: calc(64px * var(--fit));
+  border-radius: 16px; border: 3px solid #e7dcc6; background: #fff; box-shadow: 0 4px 0 rgba(58, 46, 57, 0.1);
+}
+.cw-clue.active { border-color: #fb923c; background: #fff7ed; }
+.cw-clue.done { border-color: #22c55e; background: #dcfce7; }
+.cw-num {
+  width: calc(28px * var(--fit)); height: calc(28px * var(--fit)); border-radius: 50%; background: #60a5fa; color: #fff; font-weight: 800; font-size: calc(16px * var(--fit-text));
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.cw-dir { font-size: calc(16px * var(--fit-text)); }
+.play-card.cw-board {
+  display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-template-rows: repeat(var(--rows), auto); gap: 3px;
+  width: min(100%, calc(var(--cols) * calc(62px * var(--fit)))); padding: 10px; background: #e0f2fe;
+}
+.cw-empty { aspect-ratio: 1; }
+.cw-cell {
+  position: relative; aspect-ratio: 1; padding: 0; border-radius: 8px; border: 3px solid #93c5fd; background: #fff;
+  font-weight: 800; font-size: clamp(calc(16px * var(--fit-text)), calc(min(100vw, calc(62px * var(--fit-text)) * var(--cols)) / var(--cols) * 0.5), calc(32px * var(--fit-text)));
+  display: flex; align-items: center; justify-content: center; min-width: 0;
+}
+.cw-cell.in-word { background: #fef9c3; border-color: #facc15; }
+.cw-cell.cursor { background: #fed7aa; border-color: #fb923c; box-shadow: 0 0 0 3px #fb923c; z-index: 1; }
+.cw-cell.ok { color: #15803d; }
+.cw-cellnum { position: absolute; top: 1px; left: 3px; font-size: calc(11px * var(--fit-text)); color: #1d4ed8; line-height: 1; }
+.cw-keys { display: flex; flex-wrap: wrap; gap: calc(8px * var(--fit)); justify-content: center; max-width: calc(640px * var(--fit)); }
+.cw-key {
+  width: clamp(calc(52px * var(--fit)), 13vw, calc(68px * var(--fit))); height: clamp(calc(56px * var(--fit)), 14vw, calc(70px * var(--fit))); border-radius: 14px; border: 3px solid #e7dcc6;
+  background: #fff; box-shadow: 0 5px 0 rgba(58, 46, 57, 0.12); font-size: clamp(calc(26px * var(--fit-text)), 7vw, calc(34px * var(--fit-text))); font-weight: 800;
+}
+.cw-key:active { box-shadow: 0 2px 0 rgba(58, 46, 57, 0.12); transform: translateY(3px); }
+/* Keep the keys in reach on small screens. */
+.cw-keys {
+  position: sticky; bottom: 0; z-index: 5; padding: 8px; border-radius: 18px 18px 0 0;
+  background: rgba(255, 248, 231, 0.94); backdrop-filter: blur(4px);
+}
+@media (max-width: 480px) {
+  .cw-clues { gap: calc(6px * var(--fit)); }
+  .cw-clue { min-height: calc(52px * var(--fit)); padding: 2px 6px 2px 2px; }
+  .cw-clue svg { width: calc(40px * var(--fit)); height: calc(40px * var(--fit)); }
+  .cw-num { width: calc(24px * var(--fit)); height: calc(24px * var(--fit)); font-size: calc(14px * var(--fit-text)); }
+  .play-card.cw-board { padding: 6px; gap: 2px; }
+  .cw-key { width: calc(48px * var(--fit)); height: calc(52px * var(--fit)); font-size: calc(26px * var(--fit-text)); }
+  .cw-keys { gap: calc(6px * var(--fit)); }
+}
+
+/* Phone turned sideways: clues on top, the grid on the left, the letters on the right. */
+html[data-short="yes"] .cw-wrap { display: grid; grid-template-columns: auto auto; align-items: center; justify-content: center; column-gap: 14px; row-gap: 6px; }
+html[data-short="yes"] .cw-clues { grid-column: 1 / span 2; gap: 6px; }
+html[data-short="yes"] .cw-clue { min-height: 44px; padding: 2px 6px 2px 2px; }
+html[data-short="yes"] .play-card.cw-board { width: min(48vw, calc((100dvh - 150px) / var(--rows) * var(--cols))); padding: 4px; gap: 2px; }
+html[data-short="yes"] .cw-cell { font-size: calc((100dvh - 150px) / var(--rows) * 0.5); border-width: 2px; border-radius: 6px; }
+html[data-short="yes"] .cw-keys { position: static; max-width: 44vw; gap: 6px; padding: 0; background: none; backdrop-filter: none; }
+html[data-short="yes"] .cw-key { width: 44px; height: 44px; font-size: 22px; border-radius: 10px; }
+
+/* Phones: less padding, so the cells stay big enough to tap. */
+@media (max-width: 480px) {
+  .play-card.cw-board { padding: 4px; gap: 2px; }
+}

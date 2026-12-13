@@ -1,0 +1,11 @@
+.rt-prompt { display: flex; flex-direction: column; align-items: center; max-width: calc(300px * var(--fit)); }
+.rt-word { font-size: clamp(calc(26px * var(--fit-text)), 7vw, calc(40px * var(--fit-text))); font-weight: 800; line-height: 1.1; }
+.rt-word b { color: #ea580c; }
+.rt-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(12px * var(--fit)); width: 100%; max-width: calc(460px * var(--fit)); }
+.rt-choices.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: calc(380px * var(--fit)); }
+.rt-choice { width: 100%; aspect-ratio: 1; flex-direction: column; padding: 6px; gap: 0; }
+.rt-choice .rt-word { font-size: clamp(calc(20px * var(--fit-text)), 5.5vw, calc(30px * var(--fit-text))); }
+
+/* Fit all choices on a phone screen. */
+.rt-choices.n4 .rt-choice { aspect-ratio: 1.25; }
+@media (min-width: 560px) { .rt-choices.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: calc(620px * var(--fit)); } .rt-choices.n4 .rt-choice { aspect-ratio: 1; } }

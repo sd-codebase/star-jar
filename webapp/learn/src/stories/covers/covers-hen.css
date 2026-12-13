@@ -1,0 +1,12 @@
+/* Gentle moves for the cover of "The Little Red Hen". They run only while the book is on screen. */
+.st-art .anim.cov-hen-rays { transform-origin: 50% 50%; animation-name: cov-hen-spin; animation-duration: 90s; animation-timing-function: linear; }
+.st-art .anim.cov-hen-twinkle { transform-origin: 50% 50%; animation-name: cov-hen-twinkle; animation-duration: 2.8s; }
+.st-art .anim.cov-hen-glow { transform-origin: 50% 50%; animation-name: cov-hen-glow; animation-duration: 5s; }
+
+@keyframes cov-hen-spin { to { transform: rotate(360deg); } }
+@keyframes cov-hen-twinkle { 0%, 100% { transform: scale(0.45) rotate(0); opacity: 0.35; } 50% { transform: scale(1) rotate(20deg); opacity: 1; } }
+@keyframes cov-hen-glow { 0%, 100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.06); opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .st-art .anim.cov-hen-rays, .st-art .anim.cov-hen-twinkle, .st-art .anim.cov-hen-glow { animation: none; }
+}

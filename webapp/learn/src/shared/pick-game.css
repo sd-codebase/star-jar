@@ -1,0 +1,5 @@
+.pk-scene { display: flex; align-items: center; justify-content: center; gap: calc(12px * var(--fit)); background: #fff; border-radius: 22px; padding: calc(8px * var(--fit)) calc(20px * var(--fit)); box-shadow: var(--shadow); }
+.pk-ask { font-size: clamp(calc(22px * var(--fit-text)), 5.6vw, calc(32px * var(--fit-text))); font-weight: 800; }
+html[data-short="yes"] .pk-scene svg { width: 48px; height: 48px; }
+html[data-short="yes"] .pk-ask { font-size: 20px; }
+p.pk-ask { margin: 0; }

@@ -1,0 +1,4 @@
+.ao-first { color: #ea580c; }
+.ao-line { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; max-width: min(96vw, calc(680px * var(--fit))); }
+.ao-line span { width: calc(22px * var(--fit)); min-width: 18px; text-align: center; font-weight: 800; color: #a8a29e; font-size: calc(15px * var(--fit-text)); }
+.ao-line span.on { color: #fff; background: #ea580c; border-radius: 6px; }

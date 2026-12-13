@@ -1,0 +1,29 @@
+.dd-wrap { display: flex; flex-direction: column; align-items: center; gap: calc(16px * var(--fit)); width: 100%; }
+.dd-target {
+  width: calc(96px * var(--fit)); height: calc(96px * var(--fit)); border-radius: 24px 24px 8px 8px; background: #fb923c; color: #fff; font-size: calc(60px * var(--fit-text));
+  font-weight: 800; display: grid; place-items: center; box-shadow: var(--shadow);
+}
+.dd-domino { position: relative; width: min(92vw, calc(520px * var(--fit))); }
+.dd-svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 6px 0 rgba(58, 46, 57, 0.15)); }
+.dd-add {
+  position: absolute; top: 4%; right: 2%; width: 47%; height: 92%; border: none; background: transparent;
+  border-radius: 14px;
+}
+.dd-add:hover { background: rgba(255, 255, 255, 0.25); }
+.dd-tap { color: #a16207; font-weight: 800; font-size: clamp(calc(20px * var(--fit-text)), 5vw, calc(30px * var(--fit-text))); opacity: 0.7; animation: bob 1.4s ease-in-out infinite; display: inline-block; }
+.dd-domino.right .dd-svg rect { fill: #bbf7d0; }
+.dd-controls { display: flex; gap: calc(16px * var(--fit)); }
+.dd-btn {
+  width: calc(84px * var(--fit)); height: calc(84px * var(--fit)); border-radius: 50%; border: none; font-size: calc(46px * var(--fit-text)); font-weight: 800; color: #fff;
+  box-shadow: var(--shadow); line-height: 1;
+}
+.dd-btn:disabled { opacity: 0.4; }
+.dd-btn.minus { background: #f472b6; }
+.dd-btn.plus { background: #60a5fa; }
+.dd-btn.check { background: var(--go); box-shadow: 0 6px 0 var(--go-dark); }
+
+/* Phone turned sideways: the number and buttons on the left, the domino on the right. */
+html[data-short="yes"] .dd-wrap { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; gap: 10px 18px; }
+html[data-short="yes"] .dd-target { grid-column: 1; }
+html[data-short="yes"] .dd-domino { grid-column: 2; grid-row: 1 / span 2; width: min(60vw, calc((100dvh - 110px) * 2)); }
+html[data-short="yes"] .dd-controls { grid-column: 1; }

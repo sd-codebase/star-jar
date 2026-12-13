@@ -1,0 +1,8 @@
+/* Gentle moves for the "Lion and the Mouse" cover. They run only while the cover is on screen. */
+.st-art .anim.cov-lion-twinkle { transform-origin: 50% 50%; animation-name: cov-lion-twinkle; animation-duration: 2.8s; }
+.st-art .anim.cov-lion-pulse { transform-origin: 50% 50%; animation-name: cov-lion-pulse; animation-duration: 2.4s; }
+
+@keyframes cov-lion-twinkle { 0%, 100% { transform: scale(0.4); opacity: 0.3; } 50% { transform: scale(1.1) rotate(20deg); opacity: 1; } }
+@keyframes cov-lion-pulse { 0%, 100% { transform: scale(0.92); } 50% { transform: scale(1.08); } }
+
+@media (prefers-reduced-motion: reduce) { .st-art .anim.cov-lion-twinkle, .st-art .anim.cov-lion-pulse { animation: none; } }

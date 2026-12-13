@@ -1,0 +1,11 @@
+.pp-wrap { --pp: clamp(150px, calc(230px * var(--fit)), 46vh); display: flex; flex-direction: column; align-items: center; gap: calc(10px * var(--fit)); }
+html[data-short="yes"] .pp-wrap { --pp: 54vh; flex-direction: row; align-items: center; }
+.pp-frame { position: relative; display: grid; width: var(--pp); height: var(--pp); border: 4px solid #a16207; border-radius: 10px; background: #fff; box-sizing: content-box; }
+.pp-ghost { position: absolute; inset: 0; opacity: 0.22; pointer-events: none; }
+.pp-slot { position: relative; outline: 1px dashed #d6cfc2; overflow: hidden; }
+.pp-piece { position: relative; display: block; overflow: hidden; }
+.pp-whole { position: absolute; width: var(--pp); height: var(--pp); display: block; }
+.pp-whole svg { width: 100%; height: 100%; }
+.pp-tray { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(10px * var(--fit)); max-width: min(94vw, calc(620px * var(--fit))); margin-top: 6px; }
+.pp-drag { background: #fff; border-radius: 6px; box-shadow: var(--shadow); outline: 2px solid #efe6d4; }
+.pp-gap { display: block; }

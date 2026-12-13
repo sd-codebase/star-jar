@@ -142,7 +142,7 @@ export default function KidScreen() {
 
   return (
     <View style={{ flex: 1 }}>
-      <ScrollView contentContainerStyle={{ width: "100%", maxWidth: 1024, alignSelf: "center", paddingHorizontal: 16, paddingTop: insets.top + 16, paddingBottom: insets.bottom + 80 }}>
+      <ScrollView style={{ marginTop: insets.top }} contentContainerStyle={{ width: "100%", maxWidth: 1024, alignSelf: "center", paddingHorizontal: 16, paddingTop: 16, paddingBottom: insets.bottom + 80 }}>
         <Header avatar={kid.avatar} color={kid.color} name={kid.name} onHome={() => {
             sounds.close();
             router.back();
@@ -191,6 +191,14 @@ export default function KidScreen() {
             </Btn3D>
           </View>
         )}
+
+        <View style={{ marginTop: 24 }}>
+          <Btn3D bg="#14b8a6" onPress={() => router.push("/learn")} style={{ paddingVertical: 14 }}>
+            <BtnText color={tw.white} style={{ fontSize: fs.xl }}>
+              🎮 Learn & Play
+            </BtnText>
+          </Btn3D>
+        </View>
 
         <Section title="Earn Stars ⭐">
           <Grid cols={goodCols} gap={16}>
@@ -265,7 +273,7 @@ export default function KidScreen() {
           </Card>
         </Section>
 
-        <Section title="Today's Adventure 📅">
+        <Section title="Today's Adventure 🗺️">
           <Card style={{ padding: 16 }}>
             {today.length === 0 ? (
               <T w={600} style={{ paddingVertical: 24, textAlign: "center", fontSize: fs.xl, color: tw.purple500 }}>

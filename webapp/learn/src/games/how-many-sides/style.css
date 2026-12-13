@@ -1,0 +1,4 @@
+.hs-shape { width: min(62vw, calc(260px * var(--fit))); height: auto; overflow: visible; }
+.hs-corner { cursor: pointer; }
+.hs-ask { margin: 0; font-weight: 800; font-size: clamp(calc(24px * var(--fit-text)), 6.4vw, calc(34px * var(--fit-text))); }
+html[data-short="yes"] .hs-shape { width: 170px; }

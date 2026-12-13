@@ -1,0 +1,9 @@
+.tfg-card { display: flex; flex-direction: column; align-items: center; gap: calc(14px * var(--fit)); max-width: calc(700px * var(--fit)); }
+.tfg-target { display: flex; align-items: baseline; gap: calc(14px * var(--fit)); }
+.tfg-num { font-size: calc(64px * var(--fit-text)); font-weight: 800; color: #15803d; line-height: 1; }
+.tfg-have { font-size: calc(22px * var(--fit-text)); font-weight: 800; color: var(--muted); }
+.tfg-check { min-width: calc(120px * var(--fit)); font-size: calc(32px * var(--fit-text)); }
+html[data-short="yes"] .tfg-card { flex-direction: row; width: auto; padding: 10px; }
+.tfg-have { white-space: nowrap; }
+html[data-short="yes"] .tfg-target { flex-direction: column; align-items: center; gap: 0; }
+html[data-short="yes"] .tfg-check { min-height: 56px; }

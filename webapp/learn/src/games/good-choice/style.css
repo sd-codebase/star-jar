@@ -1,0 +1,8 @@
+.gc-card { display: flex; flex-direction: column; align-items: center; gap: 6px; background: #fff; border-radius: 26px; box-shadow: var(--shadow); padding: calc(16px * var(--fit)) calc(28px * var(--fit)); min-width: min(80vw, calc(320px * var(--fit))); }
+.gc-pics { display: flex; justify-content: center; gap: calc(8px * var(--fit)); }
+.gc-pics > svg { width: clamp(calc(90px * var(--fit)), 26vw, calc(140px * var(--fit))); height: auto; aspect-ratio: 1; }
+.gc-words { font-size: clamp(calc(22px * var(--fit-text)), 6vw, calc(32px * var(--fit-text))); font-weight: 800; text-align: center; }
+.gc-btn { font-size: clamp(calc(26px * var(--fit-text)), 7vw, calc(36px * var(--fit-text))); min-height: 72px; padding: 8px 22px; display: flex; align-items: center; gap: 8px; }
+.gc-btn span { font-size: 0.7em; font-weight: 800; }
+html[data-short="yes"] .gc-pics > svg { width: 72px; }
+html[data-short="yes"] .gc-card { padding: 8px 20px; }

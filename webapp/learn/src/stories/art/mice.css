@@ -1,0 +1,18 @@
+/* Extra moves for "The Town Mouse and the Country Mouse" (mice.tsx). They run only while the scene is on screen. */
+.st-art .mice-shake { transform-origin: 50% 100%; animation-name: mice-shake; animation-duration: 0.22s; }
+.st-art .mice-nibble { transform-origin: 30% 80%; animation-name: mice-nibble; animation-duration: 0.7s; }
+.st-art .mice-wave { transform-origin: 0% 50%; animation-name: mice-wave; animation-duration: 0.9s; }
+.st-art .mice-leap { transform-origin: 50% 50%; animation-name: mice-leap; animation-duration: 1.4s; }
+.st-art .mice-pop { transform-origin: 50% 50%; animation-name: mice-pop; animation-duration: 1.4s; }
+.st-art .mice-bark { transform-origin: 20% 80%; animation-name: mice-bark; animation-duration: 0.7s; }
+
+@keyframes mice-shake { 0%, 100% { transform: translateX(0) rotate(0); } 25% { transform: translateX(-2px) rotate(-3deg); } 75% { transform: translateX(2px) rotate(3deg); } }
+@keyframes mice-nibble { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(5deg) translateY(2px); } }
+@keyframes mice-wave { 0%, 100% { transform: rotate(-40deg); } 50% { transform: rotate(-5deg); } }
+@keyframes mice-leap { 0%, 100% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(-14px, -16px) rotate(-3deg); } }
+@keyframes mice-pop { 0%, 100% { transform: scale(0.94); } 40% { transform: scale(1.06); } }
+@keyframes mice-bark { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-8deg) translateY(-3px); } 60% { transform: rotate(2deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .st-art .mice-shake, .st-art .mice-nibble, .st-art .mice-wave, .st-art .mice-leap, .st-art .mice-pop, .st-art .mice-bark { animation: none; }
+}

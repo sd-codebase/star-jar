@@ -1,0 +1,15 @@
+/* Gentle moves for the cover of "The Three Little Pigs". They run only while the book is on screen. */
+.st-art .anim.cov-pigs-rays { transform-origin: 50% 50%; animation-name: cov-pigs-spin; animation-duration: 90s; animation-timing-function: linear; }
+.st-art .anim.cov-pigs-twinkle { transform-origin: 50% 50%; animation-name: cov-pigs-twinkle; animation-duration: 2.8s; }
+.st-art .anim.cov-pigs-glow { transform-origin: 50% 50%; animation-name: cov-pigs-glow; animation-duration: 5s; }
+
+@keyframes cov-pigs-spin { to { transform: rotate(360deg); } }
+@keyframes cov-pigs-twinkle { 0%, 100% { transform: scale(0.45) rotate(0); opacity: 0.35; } 50% { transform: scale(1) rotate(20deg); opacity: 1; } }
+@keyframes cov-pigs-glow { 0%, 100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.06); opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .st-art .anim.cov-pigs-rays, .st-art .anim.cov-pigs-twinkle, .st-art .anim.cov-pigs-glow { animation: none; }
+}
+.st-art .anim.cov-pigs-peek { animation-name: cov-pigs-peek; animation-duration: 6s; }
+@keyframes cov-pigs-peek { 0%, 100% { transform: translateY(8px); } 30%, 70% { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .st-art .anim.cov-pigs-peek { animation: none; } }

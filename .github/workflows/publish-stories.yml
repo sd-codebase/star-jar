@@ -1,0 +1,45 @@
+# Puts new stories from the games repo into the database, so they reach the app with no release.
+# Looks once an hour. To publish at once: Actions → Publish stories → Run workflow.
+# Needs the repository secret MONGODB_URI (and the variable MONGODB_DB if the database is not "starjar").
+name: Publish stories
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-stories
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: star-jar
+      - uses: actions/checkout@v4
+        with:
+          repository: sd-codebase/kids-interactive-games
+          path: games
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: games
+      # The games repo's own story checks. A broken story stops here and the database is not touched.
+      - run: npx vitest run src/stories
+        working-directory: games
+      - run: npm ci
+        working-directory: star-jar/webapp
+      - run: npm ci
+        working-directory: star-jar/webapp/learn
+      - run: npm run publish-stories -- ../../games
+        working-directory: star-jar/webapp
+        env:
+          MONGODB_URI: ${{ secrets.MONGODB_URI }}
+          MONGODB_DB: ${{ vars.MONGODB_DB }}

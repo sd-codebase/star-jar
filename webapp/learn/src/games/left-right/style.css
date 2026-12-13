@@ -1,0 +1,8 @@
+.lr-ask { margin: 0; font-weight: 800; font-size: clamp(calc(24px * var(--fit-text)), 6.4vw, calc(34px * var(--fit-text))); }
+.lr-ask b { color: #ea580c; }
+.lr-row { display: flex; gap: calc(12px * var(--fit)); justify-content: space-between; width: min(94vw, calc(600px * var(--fit))); }
+.lr-choice { flex: 1; aspect-ratio: 1; padding: 10px; max-width: calc(150px * var(--fit)); }
+.lr-help { display: flex; justify-content: space-between; width: min(94vw, calc(600px * var(--fit))); font-size: clamp(calc(20px * var(--fit-text)), 5vw, calc(26px * var(--fit-text))); font-weight: 800; color: #78716c; }
+.lr-side { display: flex; align-items: center; gap: 6px; }
+.lr-hand { font-size: 1.4em; display: inline-block; }
+.lr-hand.flip { transform: scaleX(-1); }

@@ -1,0 +1,11 @@
+.tt-ask { margin: 0; font-size: calc(24px * var(--fit-text)); font-weight: 700; text-align: center; }
+.tt-ask b { font-size: 1.25em; color: #7c3aed; }
+.play-card.tt-card { display: grid; grid-template-columns: repeat(5, auto); gap: calc(8px * var(--fit)); justify-content: center; width: auto; }
+.tt-item { position: relative; width: max(48px, calc(84px * var(--fit))); height: max(48px, calc(84px * var(--fit))); border: none; background: none; padding: 2px; border-radius: 12px; cursor: pointer; }
+.tt-item.out svg { opacity: 0.4; }
+.tt-x { position: absolute; inset: 0; display: grid; place-items: center; font-size: calc(46px * var(--fit-text)); color: #ef4444; font-weight: 800; pointer-events: none; }
+.tt-card.framed { gap: 0; border: 4px solid #3a2e39; padding: 0; overflow: hidden; }
+.tt-card.framed .tt-item { border-radius: 0; border-right: 3px solid #3a2e39; border-bottom: 3px solid #3a2e39; background: #fff; }
+.tt-card.framed .tt-item:nth-child(5n) { border-right: none; }
+.tt-card.framed .tt-item:nth-child(n + 6) { border-bottom: none; }
+.tt-choices.waiting { opacity: 0.35; pointer-events: none; }

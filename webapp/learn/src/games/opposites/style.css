@@ -1,0 +1,12 @@
+.op-prompt { display: flex; flex-direction: column; align-items: center; gap: 2px; max-width: calc(320px * var(--fit)); }
+.op-word { font-size: clamp(calc(30px * var(--fit-text)), 8vw, calc(42px * var(--fit-text))); font-weight: 800; line-height: 1.1; }
+.op-ask { font-size: calc(18px * var(--fit-text)); font-weight: 700; color: var(--muted); }
+.op-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(12px * var(--fit)); width: 100%; max-width: calc(460px * var(--fit)); }
+.op-choices.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: calc(380px * var(--fit)); }
+.op-choice { width: 100%; aspect-ratio: 1; flex-direction: column; padding: 6px; gap: 0; }
+.op-choice.words { aspect-ratio: 2 / 1; }
+.op-choice-word { font-size: clamp(calc(22px * var(--fit-text)), 6vw, calc(32px * var(--fit-text))); line-height: 1.1; }
+
+/* Fit all choices on a phone screen. */
+.op-choices.n4 .op-choice { aspect-ratio: 1.25; }
+@media (min-width: 560px) { .op-choices.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: calc(620px * var(--fit)); } .op-choices.n4 .op-choice { aspect-ratio: 1; } }

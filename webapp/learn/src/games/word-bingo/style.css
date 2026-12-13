@@ -1,0 +1,30 @@
+.wb-setup { display: flex; flex-direction: column; align-items: center; gap: calc(16px * var(--fit)); }
+.wb-setup h2 { font-size: clamp(calc(26px * var(--fit-text)), 7vw, calc(36px * var(--fit-text))); }
+.wb-counts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(14px * var(--fit)); }
+.wb-count {
+  width: clamp(calc(120px * var(--fit)), 38vw, calc(160px * var(--fit))); aspect-ratio: 1; border-radius: 24px; border: 4px solid var(--line); background: var(--card);
+  box-shadow: var(--shadow); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer;
+}
+.wb-count-n { font-size: calc(52px * var(--fit-text)); font-weight: 800; line-height: 1; }
+.wb-count-faces { font-size: calc(24px * var(--fit-text)); }
+.wb-wrap { width: 100%; display: flex; flex-direction: column; align-items: center; gap: calc(14px * var(--fit)); }
+.wb-caller { display: flex; align-items: center; gap: calc(12px * var(--fit)); flex-wrap: wrap; justify-content: center; }
+.wb-word {
+  min-width: calc(150px * var(--fit)); text-align: center; font-size: clamp(calc(36px * var(--fit-text)), 10vw, calc(52px * var(--fit-text))); font-weight: 800; background: #fff; border: 5px solid #14b8a6;
+  border-radius: 24px; padding: 2px 20px; box-shadow: var(--shadow);
+}
+.wb-call { font-size: calc(22px * var(--fit-text)); }
+.wb-left { font-weight: 800; color: var(--muted); }
+.wb-cards { display: grid; gap: calc(12px * var(--fit)); width: 100%; max-width: calc(720px * var(--fit)); }
+.wb-cards.n1 { max-width: calc(420px * var(--fit)); }
+.wb-cards.n2, .wb-cards.n3, .wb-cards.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.wb-card { background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 8px; border: 4px solid transparent; }
+.wb-card.win { border-color: var(--go); background: #f0fdf4; }
+.wb-who { font-weight: 800; text-align: center; margin-bottom: 4px; }
+.wb-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(6px * var(--fit)); }
+.wb-cell {
+  aspect-ratio: 1.2; border-radius: 12px; border: 3px solid var(--line); background: #fff; font-weight: 800; cursor: pointer;
+  font-size: clamp(calc(15px * var(--fit-text)), 4.6vw, calc(28px * var(--fit-text))); padding: 0 2px; overflow: hidden;
+}
+.n1 .wb-cell { font-size: clamp(calc(22px * var(--fit-text)), 7vw, calc(34px * var(--fit-text))); }
+.wb-cell.on { background: #fde047; border-color: #ca8a04; }

@@ -1,0 +1,10 @@
+.play-card.mx-card { border: none; display: flex; flex-direction: column; align-items: center; gap: calc(10px * var(--fit)); cursor: pointer; max-width: calc(560px * var(--fit)); }
+.mx-slots { display: flex; gap: calc(6px * var(--fit)); flex-wrap: wrap; justify-content: center; }
+.mx-slot {
+  width: clamp(calc(40px * var(--fit)), 11vw, calc(60px * var(--fit))); height: clamp(calc(48px * var(--fit)), 13vw, calc(68px * var(--fit))); border-radius: 12px; border: 3px dashed #e7dcc6;
+  display: inline-flex; align-items: center; justify-content: center; font-size: clamp(calc(30px * var(--fit-text)), 8vw, calc(46px * var(--fit-text))); font-weight: 800;
+}
+.mx-slot.active { border-color: #fb923c; background: #fff7ed; }
+.mx-slots.done .mx-slot { border-style: solid; border-color: #22c55e; background: #dcfce7; }
+.mx-tile { width: clamp(calc(64px * var(--fit)), 17vw, calc(92px * var(--fit))); height: clamp(calc(64px * var(--fit)), 17vw, calc(92px * var(--fit))); font-size: clamp(calc(34px * var(--fit-text)), 9vw, calc(50px * var(--fit-text))); }
+.mx-tile.used { opacity: 0.25; pointer-events: none; }

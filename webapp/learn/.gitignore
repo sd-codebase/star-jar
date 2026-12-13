@@ -1,0 +1,13 @@
+node_modules
+dist
+dev-dist
+.netlify
+.env
+*.local
+
+# The source book is third-party. The app does not need it online.
+activity-book/
+
+# Voice test clips and Mac junk. The real clips live in public/audio/words.
+scripts/tts/out/
+.DS_Store

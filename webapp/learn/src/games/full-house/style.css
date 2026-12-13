@@ -1,0 +1,93 @@
+/* ---------- setup ---------- */
+.fh-setup { display: flex; flex-direction: column; align-items: center; gap: calc(14px * var(--fit)); width: 100%; max-width: calc(820px * var(--fit)); }
+.fh-setup h2 { font-size: clamp(calc(24px * var(--fit-text)), 5vw, calc(34px * var(--fit-text))); }
+.fh-stepper { display: flex; align-items: center; gap: calc(18px * var(--fit)); }
+.fh-stepper button { width: calc(72px * var(--fit)); height: calc(72px * var(--fit)); border-radius: 50%; border: none; background: #fff; box-shadow: var(--shadow); font-size: calc(40px * var(--fit-text)); font-weight: 800; }
+.fh-stepper button:disabled { opacity: 0.4; }
+.fh-count { font-size: calc(64px * var(--fit-text)); font-weight: 800; min-width: calc(80px * var(--fit)); text-align: center; }
+.fh-hint { margin: 0; color: var(--muted); font-size: calc(15px * var(--fit-text)); text-align: center; }
+.fh-player-list { list-style: none; padding: 0; margin: 0; width: 100%; display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(220px * var(--fit)), 1fr)); gap: calc(10px * var(--fit)); }
+.fh-player-list li { display: flex; align-items: center; gap: calc(8px * var(--fit)); background: #fff; border: 3px solid; border-radius: 18px; padding: 6px 10px; }
+.fh-face-btn { width: calc(56px * var(--fit)); height: calc(56px * var(--fit)); flex: none; border-radius: 50%; border: 2px dashed #e7dcc6; background: #fff8e7; padding: 4px; }
+.fh-player-list input { flex: 1; min-width: 0; min-height: calc(48px * var(--fit)); border: 2px solid #f1e3c6; border-radius: 12px; padding: 4px 10px; font-size: calc(18px * var(--fit-text)); font-weight: 700; }
+.fh-toggle { display: flex; gap: calc(10px * var(--fit)); align-items: center; min-height: 48px; font-size: calc(16px * var(--fit-text)); }
+.fh-toggle input { width: 32px; height: 32px; flex: none; }
+
+/* ---------- game ---------- */
+.fh-game { display: flex; flex-direction: column; gap: calc(12px * var(--fit)); width: 100%; position: relative; }
+.play-card.fh-caller { max-width: none; padding: 12px; }
+.fh-call-row { display: flex; gap: calc(16px * var(--fit)); align-items: center; }
+.fh-ball {
+  flex: none; width: clamp(calc(96px * var(--fit)), 22vw, calc(140px * var(--fit))); aspect-ratio: 1; border-radius: 50%;
+  display: grid; place-items: center; font-size: clamp(calc(44px * var(--fit-text)), 11vw, calc(68px * var(--fit-text))); font-weight: 800; color: #3a2e39;
+  background: radial-gradient(circle at 35% 30%, #fff 0 18%, #fde047 19% 60%, #f59e0b 100%);
+  box-shadow: inset 0 -8px 0 rgba(0, 0, 0, 0.12), 0 6px 0 rgba(58, 46, 57, 0.15);
+}
+.fh-call-info { flex: 1; display: flex; flex-direction: column; gap: calc(8px * var(--fit)); min-width: 0; }
+.fh-call-btn { align-self: flex-start; }
+.fh-call-tools { display: flex; flex-wrap: wrap; gap: calc(8px * var(--fit)); align-items: center; }
+.fh-called { font-weight: 800; color: var(--muted); margin-right: 4px; }
+.fh-recent { display: flex; gap: calc(6px * var(--fit)); flex-wrap: wrap; }
+.fh-recent span { min-width: calc(38px * var(--fit)); height: calc(38px * var(--fit)); border-radius: 50%; background: #fef3c7; display: grid; place-items: center; font-weight: 800; font-size: calc(16px * var(--fit-text)); }
+.fh-board { margin-top: 10px; display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; }
+.fh-board span { text-align: center; font-size: clamp(calc(11px * var(--fit-text)), 2.4vw, calc(15px * var(--fit-text))); font-weight: 700; border-radius: 6px; padding: 3px 0; background: #f5f0e6; color: #b5a993; }
+.fh-board span.on { background: #fde68a; color: #3a2e39; }
+.fh-board span.now { background: #f59e0b; color: #fff; }
+
+.fh-prizes { display: grid; grid-template-columns: repeat(5, 1fr); gap: calc(8px * var(--fit)); }
+.fh-prize { background: #fff; border-radius: 14px; padding: 6px 8px; text-align: center; border: 3px solid #f1e3c6; display: flex; flex-direction: column; gap: 2px; align-items: center; }
+.fh-prize.won { border-color: #22c55e; background: #f0fdf4; }
+.fh-prize-name { font-weight: 800; font-size: calc(14px * var(--fit-text)); line-height: 1.1; }
+.fh-prize-who { display: flex; flex-wrap: wrap; justify-content: center; min-height: calc(28px * var(--fit)); color: var(--muted); }
+
+.fh-banner {
+  position: fixed; top: 12px; left: 50%; translate: -50% 0; z-index: 60; width: max-content; max-width: calc(100vw - 32px); background: #22c55e; color: #fff; font-weight: 800;
+  font-size: clamp(calc(18px * var(--fit-text)), 4vw, calc(26px * var(--fit-text))); padding: 10px 20px; border-radius: 999px; box-shadow: 0 6px 0 #15803d; text-align: center;
+}
+
+.fh-tickets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(330px * var(--fit))), 1fr)); gap: calc(12px * var(--fit)); }
+.fh-tickets.one { grid-template-columns: minmax(0, calc(620px * var(--fit))); justify-content: center; }
+.fh-ticket { background: #fff; border-radius: 18px; border: 4px solid; overflow: hidden; box-shadow: var(--shadow); }
+.fh-ticket.winner { box-shadow: 0 0 0 5px #facc15, var(--shadow); }
+.fh-ticket-head { display: flex; align-items: center; gap: calc(8px * var(--fit)); color: #fff; padding: 4px 10px; }
+.fh-ticket-face { width: calc(36px * var(--fit)); height: calc(36px * var(--fit)); border-radius: 50%; background: #fff; padding: 2px; flex: none; }
+.fh-ticket-name { flex: 1; font-weight: 800; font-size: calc(18px * var(--fit-text)); text-shadow: 0 1px 0 rgba(0, 0, 0, 0.2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fh-ticket-score { font-weight: 800; font-size: calc(14px * var(--fit-text)); background: rgba(255, 255, 255, 0.25); border-radius: 999px; padding: 0 8px; }
+.fh-ticket-prizes { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px 8px 0; }
+.fh-ticket-prizes span { font-size: calc(12px * var(--fit-text)); font-weight: 800; background: #fef9c3; border-radius: 999px; padding: 1px 8px; }
+.fh-grid { display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px; padding: 8px; }
+.fh-cell {
+  aspect-ratio: 1; border-radius: 8px; border: 2px solid #f1e3c6; background: #fffdf7; font-weight: 800;
+  font-size: clamp(calc(13px * var(--fit-text)), 3.4vw, calc(18px * var(--fit-text))); display: grid; place-items: center; padding: 0; position: relative; color: #3a2e39;
+}
+.fh-cell:disabled { cursor: default; opacity: 1; }
+.fh-cell.empty { background: repeating-linear-gradient(45deg, #faf5ea 0 4px, #f3ead6 4px 8px); border-color: transparent; }
+/* A marked number: solid colour and a big white number. Nothing is drawn over the digits. */
+.fh-cell.marked { color: #fff; border-color: var(--dab); background: var(--dab); text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18); }
+.fh-shake { animation: fh-wob 0.45s; }
+@keyframes fh-wob { 25% { transform: translateX(-4px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-2px); } }
+
+@media (max-width: 560px) {
+  .fh-call-row { align-items: flex-start; gap: calc(10px * var(--fit)); }
+  .fh-call-btn { font-size: calc(18px * var(--fit-text)); padding: 8px 16px; min-height: calc(56px * var(--fit)); }
+  .fh-call-tools .small-btn { min-height: calc(44px * var(--fit)); padding: 6px 10px; font-size: calc(15px * var(--fit-text)); }
+  .fh-called { font-size: calc(14px * var(--fit-text)); }
+  .fh-prizes { gap: 4px; }
+  .fh-prize { padding: 4px 2px; border-width: 2px; }
+  .fh-prize-name { font-size: calc(11px * var(--fit-text)); }
+  .fh-prize-who { min-height: calc(22px * var(--fit)); }
+  .fh-prize-who svg { width: calc(22px * var(--fit)); height: calc(22px * var(--fit)); }
+}
+
+/* Phone turned sideways: a tighter setup screen. Buttons stay big enough to tap. */
+html[data-short="yes"] .fh-setup { gap: 6px; }
+html[data-short="yes"] .fh-setup h2 { font-size: 20px; margin: 0; }
+html[data-short="yes"] .fh-hint { display: none; }
+html[data-short="yes"] .fh-stepper button { width: 48px; height: 48px; font-size: 28px; }
+html[data-short="yes"] .fh-count { font-size: 40px; min-width: 56px; }
+html[data-short="yes"] .fh-player-list li { padding: 2px 8px; }
+html[data-short="yes"] .fh-face-btn { width: 44px; height: 44px; }
+html[data-short="yes"] .fh-player-list input { min-height: 44px; font-size: 16px; }
+html[data-short="yes"] .fh-setup { display: grid; grid-template-columns: auto 1fr; align-items: center; justify-items: center; column-gap: 16px; max-width: 100%; }
+html[data-short="yes"] .fh-setup > :not(.fh-player-list) { grid-column: 1; }
+html[data-short="yes"] .fh-player-list { grid-column: 2; grid-row: 1 / span 5; align-self: start; max-height: calc(100dvh - 110px); overflow-y: auto; }

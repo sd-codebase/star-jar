@@ -1,0 +1,10 @@
+/* Extra moves for "The Lion and the Mouse". They run only while the scene is on screen. */
+.st-art .lion-chew { transform-origin: 70% 80%; animation-name: lion-chew; animation-duration: 0.35s; }
+.st-art .lion-fall { transform-origin: 50% 50%; animation-name: lion-fall; animation-duration: 1.6s; animation-timing-function: ease-in; }
+.st-art .lion-shake { transform-origin: 50% 100%; animation-name: lion-shake; animation-duration: 0.3s; }
+
+@keyframes lion-chew { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(7deg) translateY(1px); } }
+@keyframes lion-fall { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(10px, 70px) rotate(220deg); opacity: 0; } }
+@keyframes lion-shake { 0%, 100% { transform: translateX(0) rotate(0); } 25% { transform: translateX(-2px) rotate(-4deg); } 75% { transform: translateX(2px) rotate(4deg); } }
+
+@media (prefers-reduced-motion: reduce) { .st-art .lion-chew, .st-art .lion-fall, .st-art .lion-shake { animation: none; } }

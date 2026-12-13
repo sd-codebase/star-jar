@@ -1,0 +1,8 @@
+.nc-count { display: grid; grid-template-columns: repeat(5, auto); gap: 4px; justify-content: center; padding: 4px; }
+.nc-dot { width: calc(18px * var(--fit)); height: calc(18px * var(--fit)); border-radius: 50%; background: #f97316; box-shadow: inset -2px -2px 0 rgba(0,0,0,.15); }
+.nc-card { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; font-weight: 800; }
+.nc-card b { font-size: clamp(calc(30px * var(--fit-text)), 8vw, calc(40px * var(--fit-text))); color: #16a34a; }
+.nc-card span { font-size: clamp(calc(13px * var(--fit-text)), 3.6vw, calc(17px * var(--fit-text))); }
+.sb-in .nc-card b { font-size: calc(26px * var(--fit-text)); }
+.nc-domino { display: inline-flex; gap: 2px; padding: 3px; background: #3a2e39; border-radius: 10px; }
+.nc-blank { display: inline-block; width: calc(36px * var(--fit)); height: calc(36px * var(--fit)); background: #fff; border-radius: 8px; }

@@ -1,0 +1,35 @@
+.ob { display: flex; flex-direction: column; align-items: center; gap: calc(14px * var(--fit)); width: 100%; }
+.ob-slots { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(8px * var(--fit)); width: min(96vw, calc(680px * var(--fit))); }
+.ob-slot {
+  position: relative; aspect-ratio: 1; background: #fff; border: 4px dashed #e7dcc6; border-radius: 18px;
+  display: grid; place-items: center; padding: 4px; min-width: 0;
+}
+.ob.wide .ob-slot { aspect-ratio: 4 / 5; }
+.ob-slot.next { border-color: var(--sun); }
+.ob-slot.full { border-style: solid; border-color: #86efac; background: #f0fdf4; }
+.ob-num {
+  position: absolute; top: -10px; left: -10px; width: clamp(22px, calc(26px * var(--fit)), 32px); height: clamp(22px, calc(26px * var(--fit)), 32px);
+  border-radius: 50%; background: #3b2f4a; color: #fff; display: grid; place-items: center; font-weight: 800; font-size: clamp(13px, calc(14px * var(--fit-text)), 18px); z-index: 1;
+}
+.ob-in { width: 100%; height: 100%; display: grid; place-items: center; }
+.ob-in svg, .ob-card svg { width: 100%; height: 100%; }
+.ob-tray { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(10px * var(--fit)); max-width: min(96vw, calc(680px * var(--fit))); }
+.ob-card {
+  width: clamp(calc(70px * var(--fit)), 20vw, calc(104px * var(--fit))); aspect-ratio: 1; background: #fff; border: 4px solid #efe6d4; border-radius: 18px;
+  box-shadow: var(--shadow); display: grid; place-items: center; padding: 6px; cursor: pointer;
+}
+.ob.wide .ob-card { aspect-ratio: 4 / 5; }
+.ob-card.gone { visibility: hidden; }
+/* A card with a picture and a few words. */
+.ob-pw { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 100%; height: 100%; text-align: center; }
+.ob-words { font-size: clamp(11px, 2.6vw, calc(14px * var(--fit-text))); font-weight: 700; line-height: 1.1; }
+.ob-word { font-size: clamp(13px, 3.6vw, calc(22px * var(--fit-text))); font-weight: 800; line-height: 1.05; word-break: keep-all; overflow-wrap: normal; white-space: nowrap; }
+.ob-word.long { font-size: clamp(11px, 2.7vw, calc(17px * var(--fit-text))); }
+.ob-slot .ob-words { display: none; }
+html[data-short="yes"] .ob-slots { width: min(60vw, calc(520px * var(--fit))); }
+html[data-short="yes"] .ob-card { width: 64px; }
+html[data-short="yes"] .ob.wide .ob-card, html[data-short="yes"] .ob.wide .ob-slot { aspect-ratio: 1; }
+html[data-short="yes"] .ob.wide .ob-card { width: 74px; }
+html[data-short="yes"] .ob { flex-direction: row; align-items: center; justify-content: center; }
+html[data-short="yes"] .ob-slots { width: min(46vw, calc(420px * var(--fit))); }
+html[data-short="yes"] .ob-tray { max-width: 44vw; }

@@ -1,0 +1,19 @@
+/* Gentle moves for the cover of "The Tortoise and the Hare". They run only while the book is on screen. */
+.st-art .anim.cov-race-rays { transform-origin: 50% 50%; animation-name: cov-race-spin; animation-duration: 90s; animation-timing-function: linear; }
+.st-art .anim.cov-race-twinkle { transform-origin: 50% 50%; animation-name: cov-race-twinkle; animation-duration: 2.8s; }
+.st-art .anim.cov-race-glow { transform-origin: 50% 50%; animation-name: cov-race-glow; animation-duration: 5s; }
+
+@keyframes cov-race-spin { to { transform: rotate(360deg); } }
+@keyframes cov-race-twinkle { 0%, 100% { transform: scale(0.45) rotate(0); opacity: 0.35; } 50% { transform: scale(1) rotate(20deg); opacity: 1; } }
+@keyframes cov-race-glow { 0%, 100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.06); opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .st-art .anim.cov-race-rays, .st-art .anim.cov-race-twinkle, .st-art .anim.cov-race-glow { animation: none; }
+}
+.st-art .anim.cov-race-fall { transform-origin: 50% 50%; animation-name: cov-race-fall; animation-duration: 4s; animation-timing-function: linear; }
+@keyframes cov-race-fall {
+  0% { transform: translateY(-14px) rotate(0); opacity: 0; }
+  15%, 75% { opacity: 1; }
+  100% { transform: translateY(46px) rotate(220deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .st-art .anim.cov-race-fall { animation: none; } }

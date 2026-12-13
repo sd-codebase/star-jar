@@ -1,0 +1,8 @@
+.fe-ask { min-height: calc(150px * var(--fit)); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.fe-word { font-weight: 800; font-size: clamp(calc(22px * var(--fit-text)), 5.6vw, calc(30px * var(--fit-text))); }
+.fe-word.big { font-size: clamp(calc(40px * var(--fit-text)), 11vw, calc(60px * var(--fit-text))); background: #fff; border-radius: 22px; padding: 8px 28px; box-shadow: var(--shadow); }
+.fe-word-btn { min-width: calc(150px * var(--fit)); min-height: 64px; padding: 10px 18px; }
+.fe-face-btn { padding: 8px; }
+html[data-short="yes"] .fe-ask { min-height: 0; }
+html[data-short="yes"] .fe-ask svg { width: 84px !important; height: 84px !important; }
+.fe-hint { font-weight: 700; font-size: calc(18px * var(--fit-text)); margin-top: 6px; }

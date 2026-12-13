@@ -1,0 +1,19 @@
+.sc-wrap { width: 100%; display: flex; flex-direction: column; align-items: center; gap: calc(10px * var(--fit)); }
+.sc-pair { width: 100%; display: flex; flex-direction: column; gap: calc(10px * var(--fit)); align-items: center; }
+.sc-scene {
+  width: 100%; max-width: calc(560px * var(--fit)); height: auto; aspect-ratio: 16 / 10; border-radius: 18px; border: 4px solid #fff;
+  box-shadow: 0 6px 0 rgba(58, 46, 57, 0.12); touch-action: manipulation; user-select: none; -webkit-user-select: none; cursor: pointer;
+}
+@media (min-width: 820px) and (orientation: landscape) {
+  .sc-pair { flex-direction: row; justify-content: center; }
+  .sc-scene { width: calc(50% - 5px); }
+}
+/* Short phone screens: keep both pictures on screen. */
+@media (max-height: 760px) and (max-width: 819px) {
+  .sc-scene { max-width: min(calc(560px * var(--fit)), calc((100dvh - calc(230px * var(--fit))) / 2 * 1.6)); }
+}
+.sc-ring { fill: none; stroke: #ef4444; stroke-width: 2.2; stroke-dasharray: 200; animation: sc-draw 0.5s ease-out; }
+@keyframes sc-draw { from { stroke-dashoffset: 200; } to { stroke-dashoffset: 0; } }
+.sc-hint { fill: rgba(250, 204, 21, 0.35); stroke: #f59e0b; stroke-width: 1.5; animation: sc-pulse 0.7s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes sc-pulse { 50% { transform: scale(1.15); opacity: 0.5; } }
+.sc-hint-text { margin: 0; font-size: calc(20px * var(--fit-text)); text-align: center; }

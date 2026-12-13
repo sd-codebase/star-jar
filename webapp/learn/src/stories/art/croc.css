@@ -1,0 +1,28 @@
+/* Extra moves for "The Monkey and the Crocodile". They run only while the scene is live (see .st-art .anim in stories.css). */
+.st-art .anim.croc-ripple { transform-origin: 50% 50%; animation-name: croc-ripple; animation-duration: 3.2s; animation-direction: alternate; }
+.st-art .anim.croc-bob { transform-origin: 50% 80%; animation-name: croc-bob; animation-duration: 3s; }
+.st-art .anim.croc-swim { transform-origin: 50% 80%; animation-name: croc-swim; animation-duration: 4s; }
+.st-art .anim.croc-tail { transform-origin: 100% 50%; animation-name: croc-tail; animation-duration: 1.8s; }
+.st-art .anim.croc-mtail { transform-origin: 100% 100%; animation-name: croc-mtail; animation-duration: 2.6s; }
+.st-art .anim.croc-toss { transform-origin: 50% 50%; animation-name: croc-toss; animation-duration: 2.4s; animation-timing-function: linear; }
+.st-art .anim.croc-glow { transform-origin: 50% 50%; animation-name: croc-glow; animation-duration: 1.6s; }
+.st-art .anim.croc-wave { animation-name: croc-wave; animation-duration: 3.6s; animation-direction: alternate; }
+.st-art .anim.croc-away { animation-name: croc-away; animation-duration: 6s; animation-direction: alternate; }
+.st-art .anim.croc-splash { transform-origin: 50% 100%; animation-name: croc-splash; animation-duration: 1.4s; animation-timing-function: ease-out; }
+.st-art .anim.croc-think { transform-origin: 50% 50%; animation-name: croc-think; animation-duration: 3.6s; }
+.st-art .anim.croc-shake { transform-origin: 50% 100%; animation-name: croc-shake; animation-duration: 0.5s; }
+
+@keyframes croc-ripple { from { transform: translateX(-12px); } to { transform: translateX(12px); } }
+@keyframes croc-bob { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-5px) rotate(1deg); } }
+@keyframes croc-swim { 0%, 100% { transform: translate(-8px, 0) rotate(-1.5deg); } 50% { transform: translate(8px, -6px) rotate(1.5deg); } }
+@keyframes croc-tail { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@keyframes croc-mtail { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+@keyframes croc-toss { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 8% { opacity: 1; } 35% { transform: translate(40px, -30px) rotate(120deg); } 85% { transform: translate(100px, 196px) rotate(330deg); opacity: 1; } 100% { transform: translate(104px, 212px) rotate(360deg); opacity: 0; } }
+@keyframes croc-glow { 0%, 100% { transform: scale(0.94); opacity: 0.85; } 50% { transform: scale(1.08); opacity: 1; } }
+@keyframes croc-wave { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
+@keyframes croc-away { from { transform: translateX(0); } to { transform: translateX(46px); } }
+@keyframes croc-splash { 0% { transform: translateY(6px) scale(0.5); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-18px) scale(1.1); opacity: 0; } }
+@keyframes croc-think { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-5px) scale(1.03); } }
+@keyframes croc-shake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-2deg); } 75% { transform: rotate(2deg); } }
+
+@media (prefers-reduced-motion: reduce) { .st-art .anim { animation: none; } }

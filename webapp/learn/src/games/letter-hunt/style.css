@@ -1,0 +1,22 @@
+.lh-card { display: flex; flex-direction: column; gap: calc(12px * var(--fit)); align-items: center; max-width: calc(560px * var(--fit)); }
+.lh-ask { display: flex; align-items: center; gap: calc(16px * var(--fit)); background: #fff7ed; border: 3px solid #fdba74; border-radius: 999px; padding: 4px 22px; }
+.lh-target { font-size: clamp(calc(36px * var(--fit-text)), 10vw, calc(52px * var(--fit-text))); font-weight: 800; color: #ea580c; }
+.lh-count { font-size: calc(22px * var(--fit-text)); font-weight: 800; color: var(--muted); }
+.lh-field { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(8px * var(--fit)); width: 100%; }
+.lh-tile {
+  aspect-ratio: 1; min-height: var(--tap); border: none; background: transparent; border-radius: 50%;
+  font-size: clamp(calc(36px * var(--fit-text)), 10vw, calc(54px * var(--fit-text))); font-weight: 800; line-height: 1; cursor: pointer; font-family: inherit;
+}
+.lh-tile.found { background: #dcfce7; color: #15803d; box-shadow: 0 0 0 4px var(--go) inset; }
+@media (min-width: 600px) { .lh-field { grid-template-columns: repeat(5, 1fr); } }
+/* 20 tiles: rows of 5 on phones too, so the field is not too tall. */
+.lh-field.many { grid-template-columns: repeat(5, 1fr); }
+.lh-field.many .lh-tile { min-height: 48px; }
+
+/* Phone turned sideways: the letter to find sits on the left, a wide field on the right. */
+html[data-short="yes"] .lh-card { flex-direction: row; max-width: none; width: auto; padding: 8px 12px; }
+html[data-short="yes"] .lh-ask { flex-direction: column; gap: 2px; padding: 6px 14px; border-radius: 22px; }
+html[data-short="yes"] .lh-field { grid-template-columns: repeat(7, 1fr); gap: 2px 6px; width: min(66vw, calc((100dvh - 120px) * 7 / 3)); }
+html[data-short="yes"] .lh-tile { min-height: 0; font-size: min(calc(42px * var(--fit-text)), calc((100dvh - 130px) / 3 * 0.7)); }
+/* A line under 6 and 9, like on dice and cards, so a turned 6 is not read as 9. */
+.lh-tile.mark, .lh-target.mark { text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.08em; }

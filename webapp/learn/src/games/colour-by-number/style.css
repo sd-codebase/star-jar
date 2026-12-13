@@ -1,0 +1,14 @@
+.cbn-card { display: flex; justify-content: center; padding: 8px; }
+.cbn-svg { width: min(100%, 52dvh, calc(520px * var(--fit))); height: auto; aspect-ratio: 1; touch-action: manipulation; }
+.cbn-region { cursor: pointer; transition: fill .25s; }
+.cbn-region.done { cursor: default; }
+.cbn-region:not(.done):hover { fill: #fef9c3; }
+.cbn-num { font-size: 6.5px; font-weight: 800; fill: #3a2e39; font-family: var(--font); }
+.cbn-wobble { transform-box: fill-box; transform-origin: center; animation: cbn-wob .45s; }
+@keyframes cbn-wob { 25% { transform: rotate(-6deg) scale(.96); } 50% { transform: rotate(6deg); } 75% { transform: rotate(-3deg); } }
+.cbn-key { display: flex; gap: calc(14px * var(--fit)); flex-wrap: wrap; justify-content: center; }
+.cbn-paint { width: calc(72px * var(--fit)); height: calc(72px * var(--fit)); border-radius: 50%; border: 4px solid #fff; box-shadow: 0 5px 0 rgba(58,46,57,.18), 0 0 0 2px #3a2e39; display: grid; place-items: center; }
+.cbn-paint span { width: calc(38px * var(--fit)); height: calc(38px * var(--fit)); border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: calc(26px * var(--fit-text)); font-weight: 800; }
+.cbn-paint.on { box-shadow: 0 5px 0 rgba(58,46,57,.18), 0 0 0 5px #3a2e39; }
+.cbn-paint.used { opacity: .45; }
+@media (max-width: 480px) { .cbn-key { gap: 4px; } .cbn-paint { width: calc(64px * var(--fit)); height: calc(64px * var(--fit)); } .cbn-paint span { width: calc(34px * var(--fit)); height: calc(34px * var(--fit)); font-size: calc(22px * var(--fit-text)); } }

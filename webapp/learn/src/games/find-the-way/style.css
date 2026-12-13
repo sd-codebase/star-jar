@@ -1,0 +1,12 @@
+.ftw-wrap { width: 100%; display: flex; flex-direction: column; align-items: center; gap: calc(10px * var(--fit)); }
+.ftw-maze {
+  width: 100%; height: auto; background: #fff; border-radius: 18px; box-shadow: 0 6px 0 rgba(58, 46, 57, 0.12);
+  padding: 6px; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer;
+}
+.ftw-goal { animation: ftw-bob 1.2s ease-in-out infinite; transform-box: fill-box; }
+@keyframes ftw-bob { 50% { opacity: 0.75; } }
+.ftw-hint { margin: 0; font-size: calc(20px * var(--fit-text)); text-align: center; }
+
+/* Phone turned sideways: the maze uses the height that is left. */
+html[data-short="yes"] .ftw-maze { max-width: min(100%, calc(100dvh - 130px)) !important; }
+html[data-short="yes"] .ftw-hint { font-size: 16px; }

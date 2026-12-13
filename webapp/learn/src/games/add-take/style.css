@@ -1,0 +1,32 @@
+.play-card.at-sum { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: calc(12px * var(--fit)); max-width: calc(760px * var(--fit)); }
+.at-pair { display: flex; align-items: center; gap: calc(10px * var(--fit)); }
+.at-box {
+  --dot: clamp(18px, 5.2vw, 30px);
+  width: calc(var(--dot) * 5 + 4px * 4 + calc(20px * var(--fit))); min-height: calc(var(--dot) * 2 + 4px + calc(20px * var(--fit)));
+  border: 3px solid #e7dcc6; border-radius: 16px; padding: 8px; display: flex; align-items: center; justify-content: center; background: #fffdf7;
+}
+.at-box.answer { border-style: dashed; border-color: #a8a29e; }
+.at-box.answer.solved { border-style: solid; border-color: var(--go); background: #f0fdf4; }
+.at-dots { display: grid; grid-template-columns: repeat(5, var(--dot)); gap: 4px; }
+.at-dot { width: var(--dot); height: var(--dot); border-radius: 50%; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.15); display: block; }
+.at-dot.leaving { outline: 2px dashed #a8a29e; }
+.at-sign { font-size: clamp(calc(36px * var(--fit-text)), 9vw, calc(56px * var(--fit-text))); font-weight: 800; line-height: 1; }
+.at-sign.plus { color: #3b82f6; }
+.at-sign.minus { color: #ef4444; }
+.at-sign.eq { color: #16a34a; }
+.at-q { font-size: clamp(calc(34px * var(--fit-text)), 8vw, calc(48px * var(--fit-text))); font-weight: 800; color: #d6d3d1; }
+.at-num { width: clamp(calc(72px * var(--fit)), 18vw, calc(96px * var(--fit))); height: clamp(calc(72px * var(--fit)), 18vw, calc(96px * var(--fit))); }
+/* Picture sums: a small picture in place of each dot. */
+.at-dot.pic { box-shadow: none; background: none; }
+.at-dot.pic svg { display: block; }
+/* Number sums: "4 + 3 = ?" in big digits. */
+.play-card.at-bare { flex-wrap: nowrap; gap: calc(14px * var(--fit)); font-size: clamp(calc(48px * var(--fit-text)), 13vw, calc(72px * var(--fit-text))); font-weight: 800; max-width: calc(520px * var(--fit)); }
+.at-bare .at-sign { font-size: 1em; }
+.at-bare .at-q { font-size: 1em; min-width: 1.2em; text-align: center; border-bottom: 4px dashed #d6d3d1; }
+.at-bare .at-q.solved { color: #16a34a; border-color: transparent; }
+/* Pictures are bigger than dots. Picture sums only go up to 5, so they still fit. */
+.at-box.pics { --dot: clamp(34px, 10vw, calc(52px * var(--fit))); width: calc(var(--dot) * 3 + 4px * 2 + calc(20px * var(--fit))); }
+.at-box.pics .at-dots { grid-template-columns: repeat(3, var(--dot)); }
+/* Picture sums over 6: 5 in a row, a bit smaller. */
+.at-box.pics.wide { --dot: clamp(26px, 6vw, calc(40px * var(--fit))); width: calc(var(--dot) * 5 + 4px * 4 + calc(20px * var(--fit))); }
+.at-box.pics.wide .at-dots { grid-template-columns: repeat(5, var(--dot)); }

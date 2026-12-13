@@ -1,0 +1,8 @@
+.so-title { margin: 0; font-weight: 800; font-size: clamp(calc(20px * var(--fit-text)), 5vw, calc(28px * var(--fit-text))); display: flex; align-items: center; gap: 8px; text-align: center; }
+.so-strip { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(92px * var(--fit)), 1fr)); gap: calc(10px * var(--fit)); width: min(96vw, calc(720px * var(--fit))); }
+.so-strip li { position: relative; background: #fff; border: 4px solid #efe6d4; border-radius: 18px; padding: 8px 4px; aspect-ratio: 4 / 5; display: grid; place-items: center; box-shadow: var(--shadow); }
+.so-strip .ob-words { font-size: clamp(12px, 2.8vw, calc(15px * var(--fit-text))); }
+.so-go { background: var(--go); color: #fff; }
+@media (max-width: 480px) { .so-strip { grid-template-columns: repeat(3, 1fr); } }
+html[data-short="yes"] .so-strip { grid-template-columns: repeat(6, 1fr); width: min(94vw, 720px); }
+html[data-short="yes"] .so-strip li { aspect-ratio: auto; padding: 4px; }

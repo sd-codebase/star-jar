@@ -36,6 +36,9 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 
+# learning games, built from ../webapp/learn
+/learn-web
+
 # generated native folders
 /ios
 /android

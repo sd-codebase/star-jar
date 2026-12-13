@@ -1,0 +1,5 @@
+.bl-card { display: flex; flex-direction: column; align-items: center; gap: calc(6px * var(--fit)); max-width: calc(440px * var(--fit)); }
+.bl-word { font-size: clamp(calc(36px * var(--fit-text)), 10vw, calc(56px * var(--fit-text))); font-weight: 800; line-height: 1.1; }
+.bl-gap { display: inline-block; text-align: center; color: #fb923c; border-bottom: 5px solid #fb923c; margin-right: 2px; }
+.bl-gap.done { color: #16a34a; border-color: #16a34a; }
+.bl-choice { min-width: clamp(calc(80px * var(--fit)), 22vw, calc(110px * var(--fit))); height: clamp(calc(68px * var(--fit)), 17vw, calc(88px * var(--fit))); font-size: clamp(calc(34px * var(--fit-text)), 9vw, calc(48px * var(--fit-text))); background: #e0f2fe; }

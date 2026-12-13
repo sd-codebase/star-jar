@@ -1,0 +1,8 @@
+.play-card.cr-card { display: flex; align-items: center; justify-content: center; gap: calc(16px * var(--fit)); width: auto; max-width: calc(640px * var(--fit)); }
+.cr-num { font-size: calc(120px * var(--fit-text)); font-weight: 800; line-height: 1; color: #3a2e39; min-width: 1.2em; text-align: center; }
+.cr-dots { display: grid; grid-template-columns: repeat(3, auto); gap: 6px; }
+.cr-dots span { width: calc(36px * var(--fit)); height: calc(36px * var(--fit)); border-radius: 50%; background: #f97316; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.15); }
+.cr-slot { width: calc(130px * var(--fit)); height: calc(130px * var(--fit)); border: 4px dashed #a8a29e; border-radius: 20px; display: grid; place-items: center; font-size: calc(48px * var(--fit-text)); font-weight: 800; color: #d6d3d1; }
+.cr-slot.done { border-color: transparent; }
+.choice.cr-choice { display: inline-flex; flex-direction: column; align-items: center; gap: 0; padding: 6px 14px; }
+.choice.cr-choice b { font-size: calc(26px * var(--fit-text)); line-height: 1; }

@@ -171,6 +171,18 @@ export default function KidPage() {
         </div>
       </motion.div>
 
+      {/* A full page load: the games are their own app. */}
+      <button
+        onClick={() => {
+          sounds.tap();
+          sessionStorage.setItem("starjar.learn", JSON.stringify({ id: kid.id, name: kid.name, avatar: kid.avatar }));
+          window.location.assign("/learn");
+        }}
+        className="btn3d mt-6 w-full bg-teal-500 py-3.5 text-xl text-white"
+      >
+        🎮 Learn &amp; Play
+      </button>
+
       <Section title="Earn Stars ⭐">
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
           {good.map((a, i) => (

@@ -1,0 +1,13 @@
+.ta-grid { display: grid; gap: calc(10px * var(--fit)); justify-content: center; width: 100%; }
+.ta-cell {
+  position: relative; aspect-ratio: 1; width: 100%; min-width: 48px; background: #fff; border: 4px solid #efe6d4; border-radius: 18px;
+  box-shadow: var(--shadow); display: grid; place-items: center; padding: 6%; cursor: pointer;
+}
+.ta-cell svg { width: 100%; height: 100%; }
+.ta-cell.found { border-color: var(--go); background: #dcfce7; }
+.ta-tick {
+  position: absolute; top: -8px; right: -8px; width: calc(28px * var(--fit)); height: calc(28px * var(--fit)); min-width: 22px; min-height: 22px;
+  border-radius: 50%; background: var(--go); color: #fff; display: grid; place-items: center; font-size: calc(16px * var(--fit-text)); font-weight: 800;
+}
+@media (max-width: 480px) { .ta-grid { gap: 8px; } }
+html[data-short="yes"] .ta-cell { width: min(100%, 16vh); justify-self: center; }

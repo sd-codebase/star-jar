@@ -1,0 +1,8 @@
+/* Gentle moves for the Fox and the Grapes cover (covers/grapes.tsx). Same rules as the .st-art .anim moves. */
+.st-art .cov-grapes-twinkle { transform-origin: 50% 50%; animation-name: cov-grapes-twinkle; animation-duration: 2.4s; }
+.st-art .cov-grapes-rays { transform-origin: 50% 50%; animation-name: cov-grapes-rays; animation-duration: 40s; animation-timing-function: linear; }
+
+@keyframes cov-grapes-twinkle { 0%, 100% { transform: scale(0.2) rotate(0); opacity: 0; } 50% { transform: scale(1) rotate(45deg); opacity: 1; } }
+@keyframes cov-grapes-rays { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) { .st-art .anim[class*="cov-grapes-"] { animation: none; } }

@@ -1,0 +1,20 @@
+/* Extra moves for "The Ant and the Dove". They run only while the scene is live (see .st-art .anim in stories.css). */
+.st-art .anim.ant-ripple { transform-origin: 50% 50%; animation-name: ant-ripple; animation-duration: 3s; animation-direction: alternate; }
+.st-art .anim.ant-bob { transform-origin: 50% 80%; animation-name: ant-bob; animation-duration: 2s; }
+.st-art .anim.ant-sail { animation-name: ant-sail; animation-duration: 6s; animation-direction: alternate; }
+.st-art .anim.ant-ring { transform-origin: 50% 50%; animation-name: ant-ring; animation-duration: 2.2s; animation-timing-function: ease-out; }
+.st-art .anim.ant-flap { transform-origin: 50% 100%; animation-name: ant-flap; animation-duration: 0.5s; }
+.st-art .anim.ant-creep { animation-name: ant-creep; animation-duration: 4s; animation-direction: alternate; }
+.st-art .anim.ant-fly-away { transform-origin: 50% 50%; animation-name: ant-fly-away; animation-duration: 4s; }
+.st-art .anim.ant-fall { transform-origin: 50% 50%; animation-name: ant-fall; animation-duration: 3s; animation-timing-function: linear; }
+
+@keyframes ant-ripple { from { transform: translateX(-12px); } to { transform: translateX(12px); } }
+@keyframes ant-bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-6px) rotate(3deg); } }
+@keyframes ant-sail { from { transform: translateX(40px); } to { transform: translateX(-30px); } }
+@keyframes ant-ring { 0% { transform: scale(0.4); opacity: 0.9; } 100% { transform: scale(1.5); opacity: 0; } }
+@keyframes ant-flap { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(-0.5); } }
+@keyframes ant-creep { from { transform: translate(0, 0); } to { transform: translate(26px, -6px); } }
+@keyframes ant-fly-away { 0% { transform: translate(0, 0); opacity: 1; } 75% { opacity: 1; } 100% { transform: translate(150px, -80px); opacity: 0; } }
+@keyframes ant-fall { 0% { transform: translate(0, -90px) rotate(-30deg); opacity: 0; } 10% { opacity: 1; } 35% { transform: translate(18px, -50px) rotate(25deg); } 65% { transform: translate(-14px, -15px) rotate(-20deg); } 90% { transform: translate(0, 0) rotate(0); opacity: 1; } 100% { transform: translate(0, 0) rotate(0); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) { .st-art .anim { animation: none; } }

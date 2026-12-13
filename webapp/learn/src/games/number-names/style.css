@@ -1,0 +1,9 @@
+.nn-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(10px * var(--fit)); max-width: calc(420px * var(--fit)); min-height: calc(150px * var(--fit)); font-weight: 800; color: #15803d; text-align: center; }
+.nn-card.digit { font-size: calc(96px * var(--fit-text)); line-height: 1; }
+.nn-card.word { font-size: calc(46px * var(--fit-text)); line-height: 1.15; color: #7c3aed; }
+.nn-dots { display: grid; grid-template-columns: repeat(5, calc(18px * var(--fit))); gap: 6px; }
+.nn-dots span { width: calc(18px * var(--fit)); height: calc(18px * var(--fit)); border-radius: 50%; background: #facc15; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.15); }
+.nn-choices.words { flex-direction: column; align-items: center; }
+.nn-word { min-width: min(86vw, calc(300px * var(--fit))); min-height: calc(64px * var(--fit)); font-size: calc(30px * var(--fit-text)); font-weight: 800; padding: 6px 18px; }
+.nn-num { width: clamp(calc(72px * var(--fit)), 18vw, calc(100px * var(--fit))); height: clamp(calc(72px * var(--fit)), 18vw, calc(100px * var(--fit))); }
+@media (min-width: 700px) { .nn-choices.words { flex-direction: row; flex-wrap: wrap; justify-content: center; } .nn-word { min-width: calc(220px * var(--fit)); } }

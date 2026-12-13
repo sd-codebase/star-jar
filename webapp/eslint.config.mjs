@@ -14,6 +14,8 @@ const eslintConfig = [
   {
     ignores: [
       "node_modules/**",
+      "learn/**",
+      "public/learn/**",
       ".next/**",
       "out/**",
       "build/**",

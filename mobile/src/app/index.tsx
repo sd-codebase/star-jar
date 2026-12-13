@@ -104,7 +104,8 @@ export default function Home() {
           <Pressable onPress={closePin} style={[StyleSheet.absoluteFill, { alignItems: "center", justifyContent: "center", padding: 16, backgroundColor: "rgba(59,7,100,0.6)" }]}>
             <Animated.View entering={ZoomIn.duration(300).easing(Easing.out(Easing.back(1.3)))} exiting={ZoomOut}>
               <Pressable onPress={() => {}}>
-                <Card style={{ alignItems: "center", padding: 20 }}>
+                {/* Solid, so the title behind does not show through the keypad. */}
+                <Card style={{ alignItems: "center", padding: 20, backgroundColor: tw.white }}>
                   <Pressable onPress={closePin} hitSlop={12} style={{ position: "absolute", right: 16, top: 12 }}>
                     <T style={{ fontSize: fs["3xl"], color: tw.purple400 }}>✕</T>
                   </Pressable>
@@ -115,7 +116,7 @@ export default function Home() {
                     Hi {picked.name}!
                   </T>
                   <View style={{ marginTop: 16 }}>
-                    <PinPad onSubmit={submit} onUnlock={enter} hint="Your secret code: birthday day + month 🎂" />
+                    <PinPad onSubmit={submit} onUnlock={enter} hint="Code: birthday day + month 🎂" />
                   </View>
                 </Card>
               </Pressable>

@@ -1,0 +1,8 @@
+/* Gentle moves for the "Thirsty Crow" cover. They run only while the cover is on screen. */
+.st-art .anim.cov-crow-twinkle { transform-origin: 50% 50%; animation-name: cov-crow-twinkle; animation-duration: 2.6s; }
+.st-art .anim.cov-crow-rays { transform-origin: 50% 50%; animation-name: cov-crow-rays; animation-duration: 90s; animation-timing-function: linear; }
+
+@keyframes cov-crow-twinkle { 0%, 100% { transform: scale(0.45); opacity: 0.35; } 50% { transform: scale(1.1) rotate(20deg); opacity: 1; } }
+@keyframes cov-crow-rays { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) { .st-art .anim.cov-crow-twinkle, .st-art .anim.cov-crow-rays { animation: none; } }

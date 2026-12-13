@@ -1,0 +1,8 @@
+/* Gentle moves for "The Dog and the Bone" cover (covers/bone.tsx). They run only while the cover is on screen. */
+.st-art .anim.cov-bone-twinkle { transform-origin: 50% 50%; animation-name: cov-bone-twinkle; animation-duration: 2.4s; }
+.st-art .anim.cov-bone-rays { transform-origin: 50% 50%; animation-name: cov-bone-rays; animation-duration: 60s; animation-timing-function: linear; }
+
+@keyframes cov-bone-twinkle { 0%, 100% { transform: scale(0.2) rotate(0); opacity: 0; } 50% { transform: scale(1) rotate(45deg); opacity: 1; } }
+@keyframes cov-bone-rays { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) { .st-art .anim[class*="cov-bone-"] { animation: none; } }

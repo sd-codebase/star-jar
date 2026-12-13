@@ -1,0 +1,9 @@
+.en-ask { margin: 0; font-size: calc(24px * var(--fit-text)); font-weight: 800; text-align: center; }
+.play-card.en-card { display: flex; flex-direction: column; gap: calc(16px * var(--fit)); align-items: flex-start; width: auto; max-width: calc(900px * var(--fit)); }
+.en-row { display: flex; flex-wrap: wrap; gap: calc(6px * var(--fit)); }
+.en-row.what { padding-left: calc(18px * var(--fit)); }
+.en-row.spread .en-item:nth-child(odd) { margin-top: calc(14px * var(--fit)); }
+.en-item { display: inline-grid; place-items: center; border-radius: 14px; padding: 2px; transition: background 0.3s; }
+.en-item svg { width: calc(56px * var(--fit)) !important; height: calc(56px * var(--fit)) !important; }
+.en-item.left-over { outline: 3px dashed #ef4444; }
+.choice.en-yes, .choice.en-no { min-width: calc(140px * var(--fit)); min-height: 56px; font-size: calc(26px * var(--fit-text)); font-weight: 800; }

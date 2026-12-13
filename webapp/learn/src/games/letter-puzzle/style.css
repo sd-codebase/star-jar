@@ -1,0 +1,26 @@
+.lp-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(12px * var(--fit)); width: 100%; max-width: calc(520px * var(--fit)); }
+.lp-card { display: flex; height: calc(96px * var(--fit)); border-radius: 20px; box-shadow: var(--shadow); background: #fff; }
+.lp-left {
+  position: relative; flex: 1; display: flex; align-items: center; justify-content: center; gap: 2px;
+  background: #fb923c; border-radius: 20px 0 0 20px; color: #fff;
+}
+/* The puzzle tab that sticks out to the right. */
+.lp-left::after { content: ""; position: absolute; right: -11px; top: 50%; width: calc(22px * var(--fit)); height: calc(22px * var(--fit)); margin-top: -11px; border-radius: 50%; background: #fb923c; z-index: 1; }
+.lp-big { font-size: calc(46px * var(--fit-text)); font-weight: 800; line-height: 1; }
+.lp-slot { flex: 1; display: grid; place-items: center; border-radius: 0 20px 20px 0; border: 3px dashed #fdba74; border-left: none; }
+.lp-hole { width: calc(30px * var(--fit)); height: calc(30px * var(--fit)); }
+.lp-card.joined .lp-slot { border: none; background: #fde68a; animation: lp-pop .4s; }
+.lp-card.joined .lp-left, .lp-card.joined .lp-left::after { background: #22c55e; }
+.lp-small { font-size: calc(46px * var(--fit-text)); font-weight: 800; line-height: 1; color: var(--ink, #3a2e39); }
+.lp-pieces { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(12px * var(--fit)); margin-top: 8px; }
+.lp-piece {
+  width: calc(84px * var(--fit)); height: calc(84px * var(--fit)); border-radius: 18px; background: #fde68a; box-shadow: 0 5px 0 #f59e0b;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative;
+}
+/* The socket where the tab fits. */
+.lp-piece::before { content: ""; position: absolute; left: -9px; top: 50%; width: calc(18px * var(--fit)); height: calc(18px * var(--fit)); margin-top: -9px; border-radius: 50%; background: var(--bg, #fff8e7); }
+.lp-piece.gone { visibility: hidden; }
+.lp-shake { animation: lp-wobble .45s; }
+@keyframes lp-pop { 50% { transform: scale(1.08); } }
+@keyframes lp-wobble { 25% { transform: translateX(-8px); } 50% { transform: translateX(8px); } 75% { transform: translateX(-4px); } }
+@media (max-width: 380px) { .lp-big, .lp-small { font-size: calc(38px * var(--fit-text)); } .lp-card { height: calc(84px * var(--fit)); } }

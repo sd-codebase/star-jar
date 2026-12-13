@@ -1,0 +1,13 @@
+.ap-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(14px * var(--fit)) calc(10px * var(--fit)); width: 100%; max-width: calc(440px * var(--fit)); }
+.ap-stone {
+  position: relative; aspect-ratio: 1; border-radius: 50%; background: #e7dcc6; box-shadow: 0 5px 0 #d6c7a8;
+  display: grid; place-items: center; font-size: clamp(calc(30px * var(--fit-text)), 8vw, calc(44px * var(--fit-text))); font-weight: 800; color: #a8a29e;
+}
+.ap-stone.known { background: #fde68a; box-shadow: 0 5px 0 #f59e0b; color: var(--ink, #3a2e39); }
+.ap-stone.next { background: #fff; border: 4px dashed #fb923c; color: #fb923c; }
+.ap-stone.flower { background: #dcfce7; box-shadow: 0 5px 0 #86efac; font-size: clamp(calc(34px * var(--fit-text)), 9vw, calc(48px * var(--fit-text))); }
+.ap-bee { position: absolute; top: -24px; right: -18px; line-height: 0; font-size: clamp(calc(28px * var(--fit-text)), 7vw, calc(38px * var(--fit-text))); filter: drop-shadow(0 2px 2px rgba(0,0,0,.2)); }
+.ap-choice { width: clamp(calc(72px * var(--fit)), 19vw, calc(100px * var(--fit))); height: clamp(calc(72px * var(--fit)), 19vw, calc(100px * var(--fit))); font-size: clamp(calc(40px * var(--fit-text)), 10vw, calc(56px * var(--fit-text))); }
+/* Numbers with two digits need smaller text on the stones and wider buttons. */
+.ap-board.long .ap-stone { font-size: clamp(calc(22px * var(--fit-text)), 6vw, calc(34px * var(--fit-text))); }
+.ap-choice.long { font-size: clamp(calc(32px * var(--fit-text)), 8vw, calc(46px * var(--fit-text))); }

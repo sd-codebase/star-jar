@@ -1,5 +1,5 @@
 import "server-only";
-import { MongoClient, type Db } from "mongodb";
+import { MongoClient, type Binary, type Db } from "mongodb";
 import type { Activity, Entry, Features, Kid, Milestone, Settings, Video } from "../types";
 import { env } from "./env";
 
@@ -54,6 +54,27 @@ export interface InviteDoc {
 }
 
 /** `id` is unique per family, so the same backup can be imported into two families. */
+/** One story, ready to show. Written by scripts/publish-stories.mjs. */
+export interface StoryDoc {
+  _id: string;
+  order: number;
+  story: Record<string, unknown>;
+}
+
+/** One row ("library"): the styles, extra pictures and word clips that all stories share. */
+export interface StoryMetaDoc {
+  _id: string;
+  css: string;
+  pics: Record<string, string>;
+  words: Record<string, string>;
+}
+
+/** One sound clip. `_id` is the hash of its bytes. */
+export interface StoryAudioDoc {
+  _id: string;
+  data: Binary;
+}
+
 export type KidDoc = Kid & { _id?: unknown; familyId: string; lastTapAt?: number | null };
 export type EntryDoc = Entry & { _id?: unknown; familyId: string; byUserId: string | null };
 
@@ -78,6 +99,9 @@ export async function cols() {
     invites: db.collection<InviteDoc>("invites"),
     kids: db.collection<KidDoc>("kids"),
     entries: db.collection<EntryDoc>("entries"),
+    stories: db.collection<StoryDoc>("stories"),
+    storyMeta: db.collection<StoryMetaDoc>("story_meta"),
+    storyAudio: db.collection<StoryAudioDoc>("story_audio"),
   };
   g._indexes ??= Promise.all([
     c.users.createIndex({ phone: 1 }, { unique: true }),

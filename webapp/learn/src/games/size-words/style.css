@@ -1,0 +1,7 @@
+.sw-ask { margin: 0; font-weight: 800; font-size: clamp(calc(24px * var(--fit-text)), 6.4vw, calc(34px * var(--fit-text))); }
+.sw-ask b { color: #ea580c; }
+.sw-row { align-items: stretch; }
+.sw-choice { width: clamp(calc(96px * var(--fit)), 27vw, calc(160px * var(--fit))); aspect-ratio: 1; padding: 10px; display: grid; place-items: end center; }
+.sw-thing { display: block; width: 100%; height: 100%; }
+.sw-glass { width: 70%; height: 100%; }
+html[data-short="yes"] .sw-choice { width: 110px; }

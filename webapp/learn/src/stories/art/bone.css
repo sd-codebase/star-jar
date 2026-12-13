@@ -1,0 +1,32 @@
+/* Moves for "The Dog and the Bone". They run only while the scene is on screen. */
+.st-art .bone-step { transform-origin: 50% 0%; animation-name: bone-step; animation-duration: 0.6s; }
+.st-art .bone-trot { animation-name: bone-trot; animation-duration: 0.6s; }
+.st-art .bone-flap { transform-origin: 50% 0%; animation-name: bone-flap; animation-duration: 0.6s; }
+.st-art .bone-ripple { transform-origin: 50% 50%; animation-name: bone-ripple; animation-duration: 3.2s; }
+.st-art .bone-shimmer { transform-origin: 50% 0%; animation-name: bone-shimmer; animation-duration: 2.6s; }
+.st-art .bone-slip { transform-origin: 50% 50%; animation-name: bone-slip; animation-duration: 1.6s; }
+.st-art .bone-pop { transform-origin: 50% 50%; animation-name: bone-pop; animation-duration: 1.2s; }
+.st-art .bone-sink { transform-origin: 50% 50%; animation-name: bone-sink; animation-duration: 3.6s; animation-timing-function: ease-in-out; }
+.st-art .bone-bubble { transform-origin: 50% 50%; animation-name: bone-bubble; animation-duration: 2.2s; animation-timing-function: ease-out; }
+.st-art .bone-ring { transform-origin: 50% 50%; animation-name: bone-ring; animation-duration: 1.8s; animation-timing-function: ease-out; }
+.st-art .bone-splash { transform-origin: 50% 100%; animation-name: bone-splash; animation-duration: 1.8s; }
+
+@keyframes bone-step { 0%, 100% { transform: rotate(-18deg); } 50% { transform: rotate(18deg); } }
+@keyframes bone-trot { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes bone-flap { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(10deg); } }
+@keyframes bone-ripple { 0%, 100% { transform: translateX(-10px) scaleX(0.8); opacity: 0.35; } 50% { transform: translateX(10px) scaleX(1.1); opacity: 0.9; } }
+@keyframes bone-shimmer { 0%, 100% { transform: skewX(-2deg) scaleY(1); opacity: 0.85; } 50% { transform: skewX(2deg) scaleY(0.97); opacity: 1; } }
+@keyframes bone-slip { 0%, 100% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(4px, 10px) rotate(10deg); } }
+@keyframes bone-pop { 0%, 100% { transform: scale(0.85); opacity: 0.6; } 40% { transform: scale(1.08); opacity: 1; } }
+@keyframes bone-sink {
+  0% { transform: translate(0, -24px) rotate(-8deg); opacity: 0; }
+  15% { opacity: 1; }
+  50% { transform: translate(-8px, 20px) rotate(8deg); }
+  85% { opacity: 1; }
+  100% { transform: translate(4px, 60px) rotate(-6deg); opacity: 0; }
+}
+@keyframes bone-bubble { 0% { transform: translate(0, 0) scale(0.5); opacity: 0; } 20% { opacity: 1; } 100% { transform: translate(4px, -80px) scale(1.1); opacity: 0; } }
+@keyframes bone-ring { 0% { transform: scale(0.3); opacity: 0; } 20% { opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+@keyframes bone-splash { 0%, 100% { transform: translateY(6px) scale(0.6); opacity: 0.4; } 40% { transform: translateY(-8px) scale(1.05); opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) { .st-art .anim[class*="bone-"] { animation: none; } }

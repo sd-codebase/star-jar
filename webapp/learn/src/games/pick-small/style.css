@@ -1,0 +1,3 @@
+.play-card.ps-card { border: none; display: flex; align-items: center; justify-content: center; gap: clamp(calc(12px * var(--fit)), 6vw, calc(40px * var(--fit))); max-width: calc(560px * var(--fit)); }
+.ps-big { font-size: clamp(calc(96px * var(--fit-text)), 26vw, calc(180px * var(--fit-text))); font-weight: 800; line-height: 1; color: #fb923c; }
+.ps-letter { width: clamp(calc(72px * var(--fit)), 19vw, calc(124px * var(--fit))); height: clamp(calc(72px * var(--fit)), 19vw, calc(124px * var(--fit))); font-size: clamp(calc(48px * var(--fit-text)), 12vw, calc(76px * var(--fit-text))); }

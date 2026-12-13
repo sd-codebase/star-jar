@@ -1,0 +1,4 @@
+.play-card.fs-picture { border: none; display: flex; flex-direction: column; align-items: center; gap: 4px; max-width: calc(420px * var(--fit)); }
+.fs-word { font-size: clamp(calc(30px * var(--fit-text)), 8vw, calc(44px * var(--fit-text))); font-weight: 800; letter-spacing: 2px; }
+.fs-blank { display: inline-block; min-width: 1em; color: #fb923c; border-bottom: 4px solid #fb923c; text-align: center; }
+.fs-letter { width: clamp(calc(72px * var(--fit)), 19vw, calc(104px * var(--fit))); height: clamp(calc(72px * var(--fit)), 19vw, calc(104px * var(--fit))); font-size: clamp(calc(40px * var(--fit-text)), 10vw, calc(56px * var(--fit-text))); }

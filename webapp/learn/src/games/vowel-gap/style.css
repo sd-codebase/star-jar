@@ -1,0 +1,6 @@
+.vg-card { display: flex; flex-direction: column; align-items: center; gap: calc(6px * var(--fit)); max-width: calc(420px * var(--fit)); }
+.vg-word { font-size: clamp(calc(40px * var(--fit-text)), 11vw, calc(60px * var(--fit-text))); font-weight: 800; letter-spacing: 3px; line-height: 1.1; }
+.vg-gap { display: inline-block; min-width: 0.8em; text-align: center; color: #fb923c; border-bottom: 5px solid #fb923c; }
+.vg-gap.done { color: #16a34a; border-color: #16a34a; }
+.vg-vowels { gap: calc(10px * var(--fit)); }
+.vg-vowel { width: clamp(calc(58px * var(--fit)), 16vw, calc(84px * var(--fit))); height: clamp(calc(58px * var(--fit)), 16vw, calc(84px * var(--fit))); font-size: clamp(calc(36px * var(--fit-text)), 9vw, calc(50px * var(--fit-text))); background: #fef3c7; }

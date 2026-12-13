@@ -1,0 +1,8 @@
+/* Gentle moves for the Ugly Duckling cover (covers/duck.tsx). Same rules as the .st-art .anim moves. */
+.st-art .cov-duck-feather { transform-origin: 50% 0%; animation-name: cov-duck-feather; animation-duration: 7s; }
+.st-art .cov-duck-glint { animation-name: cov-duck-glint; animation-duration: 3s; }
+
+@keyframes cov-duck-feather { 0%, 100% { transform: translate(0, 0) rotate(-14deg); } 50% { transform: translate(10px, 12px) rotate(14deg); } }
+@keyframes cov-duck-glint { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.95; } }
+
+@media (prefers-reduced-motion: reduce) { .st-art .anim[class*="cov-duck-"] { animation: none; } }

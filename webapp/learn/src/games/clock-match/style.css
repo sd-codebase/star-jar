@@ -1,0 +1,10 @@
+.play-card.cm-ask { display: flex; justify-content: center; align-items: center; width: auto; padding: calc(10px * var(--fit)); }
+.cm-big { width: calc(230px * var(--fit)); height: auto; }
+.cm-choices { gap: calc(12px * var(--fit)); }
+.choice.cm-digi { padding: calc(8px * var(--fit)); min-width: calc(120px * var(--fit)); }
+.choice.cm-face { padding: calc(6px * var(--fit)); }
+.cm-small { width: calc(120px * var(--fit)); height: auto; pointer-events: none; }
+.cm-choices.analog { display: grid; grid-template-columns: repeat(2, auto); justify-content: center; }
+@media (min-width: 700px) { .cm-choices.analog { grid-template-columns: repeat(4, auto); } }
+html[data-short="yes"] .cm-choices.analog { grid-template-columns: repeat(4, auto); }
+html[data-short="yes"] .cm-choices.digital { display: grid; grid-template-columns: repeat(2, auto); }

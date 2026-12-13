@@ -124,14 +124,16 @@ export default function ParentScreen() {
 
   return (
     <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1 }}>
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ width: "100%", maxWidth: 896, alignSelf: "center", paddingHorizontal: 16, paddingTop: insets.top + 16, paddingBottom: insets.bottom + 80 }}>
+      <ScrollView keyboardShouldPersistTaps="handled" style={{ marginTop: insets.top }} contentContainerStyle={{ width: "100%", maxWidth: 896, alignSelf: "center", paddingHorizontal: 16, paddingTop: 16, paddingBottom: insets.bottom + 80 }}>
         <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
           <OutlineText style={{ fontSize: fs["3xl"], lineHeight: fs["3xl"] * 1.3, color: tw.white }}>Parent Zone</OutlineText>
           <View style={{ flexDirection: "row", gap: 8 }}>
-            <Btn bg={tw.purple600} label="🏠 Home" onPress={() => router.back()} />
+            <Btn bg={tw.purple600} label="🏠 Home" onPress={() => router.back()} style={{ paddingHorizontal: 10 }} textStyle={{ fontSize: fs.sm }} />
             <Btn
               bg={tw.slate500}
               label="🔒 Lock"
+              style={{ paddingHorizontal: 10 }}
+              textStyle={{ fontSize: fs.sm }}
               onPress={() => {
                 void flushFamily();
                 lockParent();
@@ -140,9 +142,10 @@ export default function ParentScreen() {
           </View>
         </View>
 
+        {/* Equal tabs, three to a row, so the rows line up. */}
         <View style={{ marginTop: 16, flexDirection: "row", flexWrap: "wrap", gap: 8, paddingBottom: 8 }}>
           {TABS.map((t) => (
-            <Btn3D key={t} bg={tab === t ? tw.yellow300 : "rgba(255,255,255,0.9)"} onPress={() => setTab(t)} style={{ paddingHorizontal: 12, paddingVertical: 8 }}>
+            <Btn3D key={t} bg={tab === t ? tw.yellow300 : "rgba(255,255,255,0.9)"} onPress={() => setTab(t)} style={{ flexBasis: "30%", flexGrow: 1, paddingHorizontal: 4, paddingVertical: 8 }}>
               <BtnText color={tab === t ? tw.purple900 : tw.purple700} style={{ fontSize: fs.sm }}>
                 {t}
               </BtnText>
@@ -227,9 +230,12 @@ const parseIso = (s: string) => {
   return y ? new Date(y, m - 1, d) : new Date(new Date().getFullYear() - 5, 0, 1);
 };
 
+const CALENDAR_WIDTH = 320;
+
 /** Native date input (web: `<input type="date">`). */
 function BirthdateField({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   const [iosOpen, setIosOpen] = useState(false);
+  const [room, setRoom] = useState(0);
   const open = () => {
     if (Platform.OS === "android") {
       DateTimePickerAndroid.open({ value: parseIso(value), mode: "date", maximumDate: new Date(), onValueChange: (_, d) => onChange(iso(d)) });
@@ -241,7 +247,12 @@ function BirthdateField({ value, onChange }: { value: string; onChange: (v: stri
         <T style={{ color: value ? undefined : tw.slate400 }}>{value ? parseIso(value).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }) : "Pick a date"}</T>
       </Pressable>
       {iosOpen && Platform.OS === "ios" && (
-        <DateTimePicker value={parseIso(value)} mode="date" display="inline" maximumDate={new Date()} onValueChange={(_, d) => onChange(iso(d))} />
+        // The iOS calendar will not go narrower than this, so shrink it to fit a narrow form.
+        <View onLayout={(e) => setRoom(e.nativeEvent.layout.width)}>
+          <View style={{ width: CALENDAR_WIDTH, transformOrigin: "top left", transform: [{ scale: room ? Math.min(1, room / CALENDAR_WIDTH) : 1 }] }}>
+            <DateTimePicker value={parseIso(value)} mode="date" display="inline" maximumDate={new Date()} onValueChange={(_, d) => onChange(iso(d))} />
+          </View>
+        </View>
       )}
     </View>
   );
@@ -596,7 +607,7 @@ function LogTab({ data }: { data: AppData }) {
       </View>
 
       <H3>🎉 Give a Bonus</H3>
-      <View style={{ marginTop: 8, flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+      <View style={{ marginTop: 8, flexDirection: "row", gap: 8 }}>
         {[5, 10, 20, 50].map((n) => (
           <Btn3D
             key={n}
@@ -604,7 +615,7 @@ function LogTab({ data }: { data: AppData }) {
             onPress={async () => {
               if (await giveBonus(kid.id, n)) setBonusMsg(`✅ +${n} bonus stars for ${kid.name}!`);
             }}
-            style={{ paddingHorizontal: 16, paddingVertical: 8, backgroundImage: "linear-gradient(to bottom right, #facc15, #f97316)" }}
+            style={{ flex: 1, paddingHorizontal: 4, paddingVertical: 8, backgroundImage: "linear-gradient(to bottom right, #facc15, #f97316)" }}
           >
             <BtnText style={{ fontSize: fs.lg }}>+{n} ⭐</BtnText>
           </Btn3D>

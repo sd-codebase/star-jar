@@ -60,6 +60,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     // Release builds are signed locally with the upload key (no EAS).
     "./plugins/withReleaseSigning",
     "./plugins/withPortraitOptional",
+    "./plugins/withLearnGames",
   ],
   experiments: { typedRoutes: true },
   extra: { apiUrl: API_URL },

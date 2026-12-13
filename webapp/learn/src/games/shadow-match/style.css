@@ -1,0 +1,23 @@
+.sm-board { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(calc(24px * var(--fit)), 10vw, calc(120px * var(--fit))); width: 100%; max-width: calc(560px * var(--fit)); }
+.sm-col { display: flex; flex-direction: column; gap: calc(10px * var(--fit)); align-items: center; }
+.sm-cell { width: clamp(calc(64px * var(--fit)), 18vw, calc(96px * var(--fit))); height: clamp(calc(64px * var(--fit)), 18vw, calc(96px * var(--fit))); }
+.sm-cell.gone { visibility: hidden; }
+.sm-item { background: #fff; border-radius: 18px; box-shadow: 0 5px 0 rgba(58,46,57,.12); padding: 6px; }
+.sm-shadow { background: #f5efe0; border-radius: 18px; padding: 6px; border: 3px dashed #e7dcc6; }
+.sm-pop { animation: sm-pop .4s; }
+@keyframes sm-pop { 50% { transform: scale(1.2); } }
+.sm-shake { animation: sm-wobble .45s; }
+@keyframes sm-wobble { 25% { transform: translateX(-8px); } 50% { transform: translateX(8px); } 75% { transform: translateX(-4px); } }
+.sm-page { display: flex; align-items: center; gap: calc(8px * var(--fit)); font-size: clamp(calc(22px * var(--fit-text)), 6vw, calc(30px * var(--fit-text))); font-weight: 800; background: #dbeafe; border-radius: 999px; padding: 2px 18px 2px 8px; margin-bottom: 8px; }
+.sm-shadow { position: relative; }
+.sm-name { position: absolute; left: -10px; right: -10px; bottom: -19px; text-align: center; font-size: calc(13px * var(--fit-text)); font-weight: 800; color: #3f3f46; line-height: 1; }
+.sm-board.named .sm-col { gap: calc(22px * var(--fit)); }
+/* Many pairs: smaller boxes, so the whole board fits on a phone without scrolling. */
+.sm-board.many .sm-cell { width: clamp(calc(54px * var(--fit)), 13.5vw, calc(84px * var(--fit))); height: clamp(calc(54px * var(--fit)), 13.5vw, calc(84px * var(--fit))); }
+.sm-board.many.named .sm-col { gap: calc(19px * var(--fit)); }
+
+/* Phone turned sideways: pictures in one row, shadows in the row under it. */
+html[data-short="yes"] .sm-board { grid-template-columns: 1fr; gap: 26px; max-width: 94vw; }
+html[data-short="yes"] .sm-col { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+html[data-short="yes"] .sm-cell { width: min(calc(80px * var(--fit)), calc((100dvh - 160px) / 2)); height: min(calc(80px * var(--fit)), calc((100dvh - 160px) / 2)); }
+html[data-short="yes"] .sm-page { margin-bottom: 0; }

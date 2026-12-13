@@ -1,0 +1,2 @@
+.ln-tile { font-size: clamp(calc(34px * var(--fit-text)), 9vw, calc(48px * var(--fit-text))); font-weight: 800; line-height: 1; color: #3b2f4a; }
+.sb-in .ln-tile { font-size: calc(26px * var(--fit-text)); padding: 0 4px; }

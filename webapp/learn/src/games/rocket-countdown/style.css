@@ -1,0 +1,21 @@
+.rc-card { display: flex; flex-direction: column; align-items: center; gap: calc(10px * var(--fit)); max-width: calc(600px * var(--fit)); background: linear-gradient(#1e3a8a, #312e81); color: #fff; }
+.rc-pad { position: relative; height: calc(72px * var(--fit)); display: flex; align-items: flex-end; justify-content: center; }
+.rc-rocket { display: inline-block; font-size: calc(58px * var(--fit-text)); line-height: 1; }
+.rc-smoke { position: absolute; bottom: 0; font-size: calc(36px * var(--fit-text)); }
+.rc-trail { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(6px * var(--fit)); font-size: calc(20px * var(--fit-text)); font-weight: 800; min-height: calc(28px * var(--fit)); }
+.rc-trail span { min-width: 1.3em; text-align: center; color: #94a3b8; }
+.rc-trail span.on { color: #fde68a; }
+.rc-trail span.next { color: #fff; }
+.rc-field { display: grid; grid-template-columns: repeat(5, 1fr); gap: calc(8px * var(--fit)); width: 100%; }
+/* Round glowing stars, so two-digit numbers are easy to read. */
+.rc-star {
+  aspect-ratio: 1; min-width: 44px; min-height: 44px; border: none; padding: 0; cursor: pointer; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, #fef9c3, #facc15 60%, #eab308); box-shadow: 0 0 calc(12px * var(--fit)) rgba(250, 204, 21, 0.7);
+}
+.rc-star span { font-size: calc(26px * var(--fit-text)); font-weight: 800; color: #3a2e39; }
+.rc-star.lit { background: #475569; box-shadow: none; }
+.rc-star.lit span { color: #cbd5e1; }
+html[data-short="yes"] .rc-card { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; padding: 8px 12px; width: min(94vw, 720px); }
+html[data-short="yes"] .rc-pad { grid-row: 1 / span 2; }
+html[data-short="yes"] .rc-field { grid-template-columns: repeat(10, minmax(44px, 1fr)); gap: 6px; }
+html[data-short="yes"] .rc-star span { font-size: 20px; }

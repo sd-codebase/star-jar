@@ -1,0 +1,9 @@
+.nb-ask { margin: 0; font-size: calc(26px * var(--fit-text)); font-weight: 800; text-align: center; }
+.nb-row { display: flex; gap: calc(12px * var(--fit)); justify-content: center; }
+.nb-stone {
+  width: calc(130px * var(--fit)); height: calc(130px * var(--fit)); border-radius: 50%; display: grid; place-items: center;
+  font-size: calc(52px * var(--fit-text)); font-weight: 800; background: #e7dcc6; color: #a8a29e; box-shadow: 0 5px 0 #d6c7a8;
+}
+.nb-stone.known { background: #fde68a; color: var(--ink, #3a2e39); box-shadow: 0 5px 0 #f59e0b; }
+.nb-stone.now { background: #fff; border: 4px dashed #fb923c; color: #fb923c; }
+@media (max-width: 480px) { .nb-stone { width: calc(76px * var(--fit)); height: calc(76px * var(--fit)); font-size: calc(32px * var(--fit-text)); } }

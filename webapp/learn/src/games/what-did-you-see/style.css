@@ -1,0 +1,7 @@
+.wd-go { background: var(--go); color: #fff; }
+.wd-grid { display: grid; grid-template-columns: repeat(3, minmax(0, calc(120px * var(--fit)))); gap: calc(10px * var(--fit)); }
+.wd-card { aspect-ratio: 1; background: #fff; border-radius: 18px; box-shadow: var(--shadow); padding: 8px; display: grid; place-items: center; }
+.wd-timer { width: min(80vw, calc(380px * var(--fit))); height: 12px; background: #e7e5e4; border-radius: 6px; overflow: hidden; }
+.wd-timer span { display: block; height: 100%; background: var(--sun); }
+.wd-ask { margin: 0; font-weight: 800; font-size: clamp(calc(24px * var(--fit-text)), 6.4vw, calc(34px * var(--fit-text))); text-align: center; }
+.wd-choice { padding: 6px; }

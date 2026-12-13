@@ -1,0 +1,10 @@
+.cl-card { display: flex; justify-content: center; padding: 8px; max-width: calc(620px * var(--fit)); }
+.cl-svg { width: 100%; height: auto; max-height: 48dvh; touch-action: manipulation; font-family: var(--font); font-weight: 800; }
+.cl-part { cursor: pointer; transition: fill .25s; }
+.cl-cut { stroke: #3a2e39; stroke-width: 0.6; stroke-dasharray: 2 2; opacity: .35; pointer-events: none; }
+.cl-wobble { animation: cl-wob .45s; transform-box: fill-box; transform-origin: center; }
+@keyframes cl-wob { 25% { transform: translateX(-3px); } 50% { transform: translateX(3px); } 75% { transform: translateX(-2px); } }
+.cl-paints { display: flex; flex-wrap: wrap; gap: calc(12px * var(--fit)); justify-content: center; max-width: calc(520px * var(--fit)); }
+.cl-paint { width: calc(60px * var(--fit)); height: calc(60px * var(--fit)); border-radius: 50%; border: 4px solid #fff; box-shadow: 0 5px 0 rgba(58,46,57,.18), 0 0 0 2px #3a2e39; cursor: pointer; }
+.cl-paint.on { box-shadow: 0 5px 0 rgba(58,46,57,.18), 0 0 0 5px #3a2e39; transform: scale(1.1); }
+@media (max-width: 480px) { .cl-paints { gap: 5px; } .cl-paint { width: max(42px, calc(40px * var(--fit))); height: max(42px, calc(40px * var(--fit))); border-width: 3px; } }

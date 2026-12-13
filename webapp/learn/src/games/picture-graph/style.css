@@ -1,0 +1,22 @@
+.pg-wrap { display: flex; flex-wrap: wrap; gap: calc(12px * var(--fit)); justify-content: center; align-items: flex-start; width: 100%; }
+.play-card.pg-scene { display: flex; flex-wrap: wrap; gap: 2px; justify-content: center; align-content: center; width: auto; max-width: calc(380px * var(--fit)); padding: 8px; }
+.pg-thing { width: max(40px, calc(48px * var(--fit))); height: max(40px, calc(48px * var(--fit))); border: none; background: none; padding: 2px; border-radius: 10px; }
+.pg-thing.ticked { background: #dcfce7; box-shadow: inset 0 0 0 3px #22c55e; }
+.play-card.pg-graph { display: grid; gap: 3px; width: auto; padding: 8px; align-items: center; }
+.pg-axis { font-size: calc(14px * var(--fit-text)); font-weight: 800; color: var(--muted); padding-right: 4px; text-align: right; }
+.pg-cell { width: max(44px, calc(52px * var(--fit))); height: calc(30px * var(--fit)); min-height: 24px; border: 2px solid #e7dcc6; border-radius: 6px; background: #fff; padding: 0; }
+.pg-key { width: max(44px, calc(52px * var(--fit))); height: max(44px, calc(48px * var(--fit))); display: grid; place-items: center; border: 2px dashed #e7dcc6; border-radius: 10px; background: #fff; padding: 3px; cursor: pointer; }
+.pg-check { min-width: calc(120px * var(--fit)); font-size: calc(32px * var(--fit-text)); }
+.choice.pg-most { width: calc(76px * var(--fit)); height: calc(76px * var(--fit)); padding: 8px; }
+html[data-short="yes"] .pg-wrap { flex-wrap: nowrap; width: auto; }
+html[data-short="yes"] .pg-cell { height: max(14px, calc((100dvh - 190px) / 9)); min-height: 0; }
+/* Phones: the pictures and the graph side by side, so the page does not scroll. */
+@media (max-width: 480px) {
+  .pg-wrap { flex-wrap: nowrap; gap: 8px; }
+  .play-card.pg-scene { max-width: 41vw; padding: 4px; }
+  .pg-thing { width: 34px; height: 34px; padding: 1px; }
+  .play-card.pg-graph { padding: 4px; gap: 2px; }
+  .pg-cell { width: 40px; }
+  .pg-key { width: 40px; }
+  .pg-axis { font-size: 11px; padding-right: 2px; }
+}

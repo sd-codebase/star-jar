@@ -1,0 +1,10 @@
+.ws-bubble {
+  position: relative; background: #fff; border: 4px solid var(--line); border-radius: 32px; padding: 14px 28px;
+  font-size: clamp(calc(30px * var(--fit-text)), 8vw, calc(46px * var(--fit-text))); font-weight: 800; box-shadow: var(--shadow); max-width: 90vw; text-align: center;
+}
+.ws-bubble::after {
+  content: ""; position: absolute; left: 50%; bottom: -18px; width: calc(28px * var(--fit)); height: calc(28px * var(--fit)); background: #fff;
+  border-right: 4px solid var(--line); border-bottom: 4px solid var(--line); transform: translateX(-50%) rotate(45deg);
+}
+.ws-choices { margin-top: 18px; max-width: calc(520px * var(--fit)); }
+.ws-animal { width: clamp(calc(120px * var(--fit)), 38vw, calc(150px * var(--fit))); height: clamp(calc(120px * var(--fit)), 38vw, calc(150px * var(--fit))); padding: 8px; }

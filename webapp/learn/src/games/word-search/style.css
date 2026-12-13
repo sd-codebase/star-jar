@@ -1,0 +1,37 @@
+.ws-wrap { display: flex; flex-wrap: wrap; gap: calc(16px * var(--fit)); justify-content: center; align-items: flex-start; width: 100%; }
+.play-card.ws-grid {
+  display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; padding: 8px;
+  width: min(100%, calc(560px * var(--fit)), max(calc(300px * var(--fit)), calc(100dvh - 230px))); box-sizing: border-box;
+  touch-action: none; user-select: none; -webkit-user-select: none; background: #ccfbf1;
+}
+.ws-grid.miss { animation: ws-shake 0.4s; }
+@keyframes ws-shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.ws-cell {
+  aspect-ratio: 1; display: flex; align-items: center; justify-content: center; background: #fff; border-radius: 8px;
+  font-weight: 800; font-size: clamp(calc(16px * var(--fit-text)), calc(min(100vw, calc(560px * var(--fit-text))) / var(--n) * 0.5), calc(38px * var(--fit-text))); cursor: pointer;
+}
+.ws-cell.sel { background: #fb923c !important; color: #fff; transform: scale(1.06); }
+.ws-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: calc(8px * var(--fit)); justify-content: center; max-width: calc(560px * var(--fit)); }
+@media (min-width: 900px) { .ws-list { flex-direction: column; max-width: calc(220px * var(--fit)); } }
+.ws-word {
+  display: flex; align-items: center; gap: calc(6px * var(--fit)); min-height: calc(56px * var(--fit)); padding: 4px 12px 4px 4px; border-radius: 16px;
+  border: 3px solid #e7dcc6; background: #fff; font-weight: 800; font-size: calc(20px * var(--fit-text)); letter-spacing: 1px;
+}
+.ws-word.found { border-color: #22c55e; background: #dcfce7; }
+.ws-word.found span { text-decoration: line-through; text-decoration-thickness: 3px; color: #15803d; }
+.ws-theme { display: flex; align-items: center; gap: calc(8px * var(--fit)); font-size: clamp(calc(24px * var(--fit-text)), 6vw, calc(32px * var(--fit-text))); font-weight: 800; background: #ccfbf1; border-radius: 999px; padding: 2px 20px 2px 10px; }
+
+/* Phone turned sideways: theme and word list on the left, the grid on the right, sized by height. */
+html[data-short="yes"] .ws-wrap { display: grid; grid-template-columns: auto auto; align-items: start; justify-content: center; column-gap: 14px; row-gap: 8px; }
+html[data-short="yes"] .ws-theme { grid-column: 1; justify-self: center; }
+html[data-short="yes"] .play-card.ws-grid { grid-column: 2; grid-row: 1 / span 2; width: calc(100dvh - 90px); padding: 4px; gap: 2px; }
+html[data-short="yes"] .ws-cell { font-size: calc((100dvh - 90px) / var(--n) * 0.5); border-radius: 5px; }
+html[data-short="yes"] .ws-list { grid-column: 1; flex-direction: row; max-width: 38vw; gap: 6px; }
+html[data-short="yes"] .ws-word { min-height: 44px; font-size: 16px; padding: 2px 8px 2px 2px; }
+
+/* Small phones: smaller word chips, so the list fits under the grid. The chips are not buttons. */
+@media (max-width: 480px) {
+  .ws-list { gap: 4px 6px; }
+  .ws-word { min-height: 34px; font-size: 15px; padding: 1px 8px 1px 2px; border-width: 2px; border-radius: 12px; }
+  .ws-word svg { width: 26px !important; height: 26px !important; }
+}

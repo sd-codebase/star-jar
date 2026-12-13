@@ -225,7 +225,7 @@ export default function VideosScreen() {
   }
 
   return (
-    <ScrollView contentContainerStyle={{ width: "100%", maxWidth: 768, alignSelf: "center", paddingHorizontal: 16, paddingTop: insets.top + 16, paddingBottom: insets.bottom + 40 }}>
+    <ScrollView style={{ marginTop: insets.top }} contentContainerStyle={{ width: "100%", maxWidth: 768, alignSelf: "center", paddingHorizontal: 16, paddingTop: 16, paddingBottom: insets.bottom + 40 }}>
       {header}
       {data.videos.length === 0 ? (
         <Card style={{ marginTop: 16, padding: 24, alignItems: "center" }}>
