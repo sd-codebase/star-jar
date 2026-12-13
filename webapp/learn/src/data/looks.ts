@@ -43,7 +43,7 @@ export const CHOICES: { pics: string[]; words: string; good: boolean }[] = [
   { pics: ["candy", "lollipop"], words: "Eat lots of sweets", good: false },
   { pics: ["tree", "axe"], words: "Cut down trees", good: false },
   { pics: ["dog", "fist"], words: "Hurt an animal", good: false },
-  { pics: ["game-pad", "moon"], words: "Play games all night", good: false },
+  { pics: ["game-pad", "moon"], words: "Play on screens all night", good: false },
 ];
 
 /** Who Said It? Lines from our short retells of the e-books. `who` is a picture id. */

@@ -520,7 +520,7 @@ export const PICS: Record<string, PicDef> = {
   "set-square": { label: "set square", emoji: "📐" },
   paintbrush: { label: "paintbrush", emoji: "🖌️" },
   doll: { label: "doll", emoji: "🪆" },
-  "game-pad": { label: "game", emoji: "🎮" },
+  "game-pad": { label: "controller", emoji: "🎮" },
   piano: { label: "piano", emoji: "🎹" },
   saxophone: { label: "saxophone", emoji: "🎷" },
   banjo: { label: "banjo", emoji: "🪕" },
