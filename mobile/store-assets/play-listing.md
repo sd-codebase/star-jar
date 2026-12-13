@@ -1,4 +1,4 @@
-# Star Jar: Google Play Console answers
+# Star Jar: store listing and console answers
 
 Everything the Play Console asks for, in one place. Keep it in step with the app and with
 `webapp/src/app/privacy/page.tsx` when either changes.
@@ -15,13 +15,18 @@ Everything the Play Console asks for, in one place. Keep it in step with the app
 
 ## Store listing
 
-- **App name:** Star Jar
+- **App name (both stores):** Star Jar: Learn, Play, Reward
 - **Category:** Parenting
 - **Short description** (80 max):
-  A star chart for kids: earn stars for good habits and unlock real rewards.
+  Learning games, stories and a star jar that rewards good habits.
 - **Full description:**
 
-  Star Jar turns good habits into a game your kids will love.
+  Star Jar brings learning games, stories and rewards together in one app your kids will love.
+
+  🎮 LEARN & PLAY
+  • Over 100 learning games: letters, words, numbers, shapes and more
+  • A story library with read-aloud
+  • Games work without internet
 
   Every child gets their own jar. Woke up early? Brushed teeth? Finished homework? One tap
   drops a star into the jar, with happy sounds, confetti and a cheering voice. Kids watch the
@@ -56,12 +61,23 @@ Everything the Play Console asks for, in one place. Keep it in step with the app
 - **AI asset declaration:** Don't label assets. The screenshots are real captures and the
   graphics are drawn by scripts (`scripts/frame-screenshots.mjs`), not a generative model.
 
+## What's New in 1.1.0 (both stores)
+
+  New: Learn & Play! Over 100 learning games and a story library with read-aloud.
+  Games work without internet. We also tidied up screen layouts.
+
+## App Store only
+
+- **Subtitle** (30 max): Games, stories & good habits
+- **Keywords** (100 max): kids,games,learning,abc,numbers,stories,phonics,rewards,habits,chores,star chart,preschool
+
 ## App access (for the review team)
 
 All functionality sits behind a login, so give reviewers the demo account. It logs in
 without WhatsApp, and the server refuses to delete it.
 
 - Instructions: "Enter the mobile number, tap Send WhatsApp code, then enter the code. The Parent Zone PIN is 1234."
+- Games and stories: open a child (PIN is the child's birth day and month), then tap Learn & Play.
 - The number and code are the server's `DEMO_WHATSAPP_NUMBER` and `DEMO_OTP` (not committed here).
 
 ## Ads

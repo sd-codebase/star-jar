@@ -9,9 +9,11 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { svgText } from "./svg-text.mjs";
 
-const [raw, flag] = process.argv.slice(2);
+const [raw, ...flags] = process.argv.slice(2);
 if (!raw) throw new Error("usage: node scripts/frame-screenshots.mjs <raw dir> [--ios]");
-const ios = flag === "--ios";
+const ios = flags.includes("--ios");
+// --games frames the learning-game captures instead (720x1440, no status bar).
+const games = flags.includes("--games");
 const out = join(dirname(fileURLToPath(import.meta.url)), "..", "store-assets", ios ? "screenshots-ios" : "screenshots");
 mkdirSync(out, { recursive: true });
 
@@ -26,7 +28,7 @@ const RADIUS = Math.round(44 * K);
 const BORDER = Math.round(10 * K);
 
 // [raw file, crop top, caption]
-const SHOTS = [
+const REWARD_SHOTS = [
   ["1-jar.png", 80, "Watch the jar\nfill with stars"],
   ["2-earn.png", 105, "Tap a good habit,\nearn a star"],
   ["3-road.png", 100, "Walk the road\nto treasure"],
@@ -34,6 +36,13 @@ const SHOTS = [
   ["5-milestones.png", 80, "Set badges and\nreal rewards"],
   ["6-log.png", 80, "Parents stay\nin control"],
 ];
+
+const GAME_SHOTS = [
+  ["7-games.png", 0, "Over 100\nlearning games"],
+  ["8-play.png", 0, "Play and learn\nlevel by level"],
+  ["9-stories.png", 0, "Stories that\nread aloud"],
+];
+const SHOTS = games ? GAME_SHOTS : REWARD_SHOTS;
 
 function rays(cx, cy, r, n = 16) {
   let d = "";

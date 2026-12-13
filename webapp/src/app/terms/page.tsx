@@ -26,6 +26,12 @@ export default function TermsPage() {
       </p>
       <p>Don&apos;t use {APP_NAME} for anything unlawful, to harm others, or to interfere with the service (for example by abusing the login code system).</p>
 
+      <h2>Games and stories</h2>
+      <p>
+        The learning games and stories are for your family&apos;s personal use. Please don&apos;t copy or sell them. We may add, change or remove games and
+        stories. They are a help to learning, not a promise of any particular result.
+      </p>
+
       <h2>Rewards are between you and your family</h2>
       <p>
         Stars and badges are virtual and have no money value. Real-world gifts are promises a parent makes to their own child; {APP_NAME} only reminds you about

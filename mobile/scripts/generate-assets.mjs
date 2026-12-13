@@ -135,6 +135,6 @@ await out(
   background(1024, 500, 250, 250) +
     placed(250, 255, 430) +
     svgText("Star Jar", { x: 472, y: 250, size: 128, fill: "#fde047", shadow: { color: INK, dx: 6, dy: 8 } }) +
-    svgText("Stars for good habits", { x: 480, y: 340, size: 44, fill: "#ffffff" }),
+    svgText("Learn, Play, Reward", { x: 480, y: 340, size: 44, fill: "#ffffff" }),
   { opaque: true },
 );

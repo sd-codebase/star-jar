@@ -10,8 +10,8 @@ const fredoka = Fredoka({
 });
 
 export const metadata: Metadata = {
-  title: "Star Jar",
-  description: "Collect stars for good habits and unlock treasures!",
+  title: "Star Jar: Learn, Play, Reward",
+  description: "Learning games, stories and a star jar that rewards good habits.",
 };
 
 export const viewport: Viewport = {
