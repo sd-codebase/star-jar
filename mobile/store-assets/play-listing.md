@@ -103,7 +103,7 @@ B. Optional: save and share the family online
     This is a demo number: no WhatsApp message is sent.
 12. Enter the code <CODE> and tap "Verify".
 13. If asked which family to keep, choose "Keep the saved family".
-14. The saved demo family has its own parent PIN and child code: 1203.
+14. The saved demo family has its own parent PIN, 1203 (also the child Aru's code).
 15. "More" then "Family" now shows the family name, co-parent invite, "Log out" and
     "Delete my account".
 
@@ -114,14 +114,7 @@ The app has no ads, no in-app purchases, no chat, and no analytics or tracking.
 Play (App content, Sign in details, 500 characters), number and code in the username and password fields:
 
 ```
-No login needed; the app works without an account.
-1. Tap "Set up Star Jar", create parent PIN 1234.
-2. Tap "+ Add child": name, birthdate 1 Jan 2021, Save.
-3. House icon, tap the child, enter 0101.
-Optional online account:
-4. First screen: "Grown-ups", 1234, More, Family.
-5. Enter the number above (+91 preset), "Send code on WhatsApp" (nothing is sent), enter the password above as code, "Verify".
-6. Choose "Keep the saved family". Its parent PIN and child code are 1203.
+No login needed. 1) Tap 'Set up Star Jar', create parent PIN 1234. 2) Add child, birthdate 1 Jan 2021, Save. 3) Tap house icon, tap child, code 0101. 4) Tick a habit; open Learn and Stories. Parent tools: 'Grown-ups', 1234. OPTIONAL online: More > Family, enter number above (without +91), 'Send code on WhatsApp' (no message sent), enter Password code, 'Verify', 'Keep the saved family'. Its parent PIN is 1203, child Aru's code 1203.
 ```
 
 ## Ads
