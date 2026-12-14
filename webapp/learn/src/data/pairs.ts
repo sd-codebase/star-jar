@@ -1,5 +1,5 @@
 import { PICS } from "./pics";
-import type { BinSet } from "../shared/sortGame";
+import type { BinSet } from "../shared/sort-rounds";
 
 /**
  * Pairs for the matching games. Each pair is [the thing you drag, the thing it goes with].
@@ -8,9 +8,12 @@ import type { BinSet } from "../shared/sortGame";
  */
 type Pair = [thing: string, partner: string];
 
+/** Names for boxes where the picture's own name is a different word: the padlock is called "closed" for Opposites. */
+const NAMES: Record<string, string> = { closed: "lock" };
+
 /** Turn pairs into boxes. Each box is the partner and holds one thing. */
 export function pairSet(pairs: Pair[], from = 1): BinSet {
-  return { from, bins: pairs.map(([thing, partner]) => ({ id: partner, label: PICS[partner]?.label ?? partner, pic: partner, items: [thing] })) };
+  return { from, bins: pairs.map(([thing, partner]) => ({ id: partner, label: NAMES[partner] ?? PICS[partner]?.label ?? partner, pic: partner, items: [thing] })) };
 }
 
 // Go Together. Things That Go Together p2-p13, Matching Worksheets p30-p36, Puzzles and Mazes p25-p29.

@@ -1,3 +1,4 @@
+import { aThing } from "../../shared/words";
 import { useMemo, useRef, useState, type PointerEvent } from "react";
 import type { PlayProps } from "../types";
 import { generate } from "./generator";
@@ -71,7 +72,7 @@ function Dots({ seed, difficulty, onDone, labels }: PlayProps & { labels: DotLab
     setJoined(n);
     if (n >= dots.length) {
       sounds.good();
-      window.setTimeout(() => notify(`It is a ${shape.name}!`, "success"), 300);
+      window.setTimeout(() => notify(`It is ${aThing(shape.name)}!`, "success"), 300);
       window.setTimeout(() => onDone({ mistakes: mistakes.current }), 2000);
     } else {
       sounds.pop();

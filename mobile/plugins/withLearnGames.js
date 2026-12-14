@@ -1,16 +1,12 @@
-// Packs the learning games (mobile/learn-web, built from webapp/learn) inside the app, so they work offline.
-// Build them first: `npm --prefix ../webapp run build:learn:mobile`.
+// Learn & Play used to be web pages packed at this address, and kept each child's stars in that page's
+// storage. One small page (mobile/legacy) stays at the same address, so the stars can be read once.
 const fs = require("fs");
 const path = require("path");
 const { withDangerousMod, withXcodeProject } = require("expo/config-plugins");
 
-const source = (root) => {
-  const dir = path.join(root, "learn-web");
-  if (!fs.existsSync(path.join(dir, "index.html"))) throw new Error("Games are not built. Run: npm --prefix ../webapp run build:learn:mobile");
-  return dir;
-};
+const source = (root) => path.join(root, "legacy");
 
-const PHASE = "Copy learning games";
+const PHASE = "Copy old learning page";
 
 module.exports = (config) => {
   // Android: files in assets are at file:///android_asset/learn/.
@@ -25,7 +21,6 @@ module.exports = (config) => {
   ]);
   // iOS: copy the folder into the app bundle on every build, so a rebuilt game needs no prebuild.
   return withXcodeProject(config, (c) => {
-    source(c.modRequest.projectRoot);
     const project = c.modResults;
     const phases = project.hash.project.objects.PBXShellScriptBuildPhase ?? {};
     if (!Object.values(phases).some((p) => p.name === `"${PHASE}"`)) {
@@ -33,8 +28,7 @@ module.exports = (config) => {
         shellPath: "/bin/sh",
         shellScript:
           'DEST="$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/learn"\n' +
-          'test -f "$SRCROOT/../learn-web/index.html" || { echo "error: games are not built (npm --prefix ../webapp run build:learn:mobile)"; exit 1; }\n' +
-          'rm -rf "$DEST" && cp -R "$SRCROOT/../learn-web" "$DEST"\n',
+          'rm -rf "$DEST" && cp -R "$SRCROOT/../legacy" "$DEST"\n',
       });
     }
     return c;

@@ -1,10 +1,10 @@
-// Fredoka text as SVG paths, so store graphics don't depend on the fonts installed on the
+// Playpen Sans text as SVG paths, so store graphics don't depend on the fonts installed on the
 // build machine (sharp's own text renderer falls back to a system font on macOS).
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { parse } from "opentype.js";
 
-const file = createRequire(import.meta.url).resolve("@expo-google-fonts/fredoka/700Bold/Fredoka_700Bold.ttf");
+const file = createRequire(import.meta.url).resolve("@expo-google-fonts/playpen-sans/800ExtraBold/PlaypenSans_800ExtraBold.ttf");
 const buf = readFileSync(file);
 const font = parse(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));
 

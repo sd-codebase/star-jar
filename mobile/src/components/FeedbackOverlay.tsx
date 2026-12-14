@@ -1,11 +1,13 @@
 import { useEffect } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import Animated, { FadeIn, FadeOut, useAnimatedStyle, useSharedValue, withDelay, withSequence, withSpring, withTiming } from "react-native-reanimated";
+import Art, { plain } from "@/art";
+import { useTheme } from "@/lib/theme";
 import { kf, useEnter, useLoop } from "@/lib/anim";
 import { sounds } from "@/lib/fx";
 import { fs, spring, tw } from "@/theme";
 import Rays from "./Rays";
-import { Btn3D, Card, OutlineText, T } from "./ui";
+import { Btn3D, Card, Stars, T } from "./ui";
 
 export type Feedback = {
   id: string;
@@ -34,7 +36,7 @@ export default function FeedbackOverlay({ feedback, onClose }: { feedback: Feedb
               sounds.close();
               onClose();
             }}
-            style={[StyleSheet.absoluteFill, { alignItems: "center", justifyContent: "center", overflow: "hidden", padding: 16, backgroundColor: feedback.kind === "bad" ? "rgba(15,23,42,0.7)" : "rgba(59,7,100,0.5)" }]}
+            style={[StyleSheet.absoluteFill, { alignItems: "center", justifyContent: "center", overflow: "hidden", padding: 16, backgroundColor: feedback.kind === "bad" ? "rgba(15,23,42,0.9)" : "rgba(59,7,100,0.88)" }]}
           >
             {feedback.kind === "good" && <Good f={feedback} />}
             {feedback.kind === "bad" && <Bad f={feedback} />}
@@ -64,32 +66,32 @@ function Good({ f }: { f: Feedback }) {
       <Rays size={320} style={{ top: -64 }} />
       <View style={{ width: 192, height: 192, alignItems: "center", justifyContent: "center" }}>
         {RING.map((a, i) => (
-          <RingStar key={i} angle={a} emoji={i % 2 ? "⭐" : "✨"} />
+          <RingStar key={i} angle={a} name={i % 2 ? "star" : "sparkles"} />
         ))}
         <Animated.View style={emojiStyle}>
-          <T style={{ fontSize: 104, lineHeight: 125 }}>{f.emoji}</T>
+          <Art emoji={f.emoji} size={130} />
         </Animated.View>
       </View>
       <Animated.View style={[{ marginTop: 8 }, titleStyle]}>
-        <OutlineText shadow={6} style={{ fontSize: fs["5xl"], lineHeight: fs["5xl"] * 1.15, color: tw.yellow300, textAlign: "center" }}>
-          {f.title}
-        </OutlineText>
+        <T w={700} style={{ fontSize: fs["5xl"], lineHeight: fs["5xl"] * 1.25, color: tw.yellow300, textAlign: "center" }}>
+          {plain(f.title)}
+        </T>
       </Animated.View>
       <Animated.View style={[{ marginTop: 16 }, ptsStyle]}>
         <Btn3D bg={tw.yellow300} silent style={{ paddingHorizontal: 24, paddingVertical: 8 }}>
-          <T w={700} style={{ fontSize: fs["3xl"], color: tw.purple900 }}>
-            +{f.points} ⭐
-          </T>
+          <Stars size={fs["3xl"]} color={tw.purple900}>
+            +{f.points}
+          </Stars>
         </Btn3D>
       </Animated.View>
       <T w={600} style={{ marginTop: 20, maxWidth: 384, textAlign: "center", fontSize: fs.xl, color: tw.white, textShadowColor: "rgba(0,0,0,0.25)", textShadowOffset: { width: 0, height: 4 }, textShadowRadius: 6 }}>
-        {f.text}
+        {plain(f.text)}
       </T>
     </Animated.View>
   );
 }
 
-function RingStar({ angle, emoji }: { angle: number; emoji: string }) {
+function RingStar({ angle, name }: { angle: number; name: string }) {
   const p = useSharedValue(0);
   useEffect(() => {
     p.value = withDelay(150, withTiming(1, { duration: 1000 }));
@@ -104,7 +106,7 @@ function RingStar({ angle, emoji }: { angle: number; emoji: string }) {
   }));
   return (
     <Animated.View style={[{ position: "absolute" }, style]}>
-      <T style={{ fontSize: fs["3xl"], lineHeight: fs["3xl"] * 1.2 }}>{emoji}</T>
+      <Art name={name} size={36} />
     </Animated.View>
   );
 }
@@ -123,7 +125,7 @@ function Bad({ f }: { f: Feedback }) {
   useEffect(() => {
     fall.value = withDelay(500, withTiming(1, { duration: 1200 }));
   }, [fall]);
-  const ptsStyle = useAnimatedStyle(() => ({ opacity: 1 - fall.value * 0.4, transform: [{ translateY: fall.value * 60 }] }));
+  const ptsStyle = useAnimatedStyle(() => ({ opacity: 1 - fall.value * 0.4, transform: [{ translateY: fall.value * 8 }] }));
 
   return (
     <Animated.View
@@ -133,26 +135,26 @@ function Bad({ f }: { f: Feedback }) {
       ]}
     >
       <Animated.View style={cloudStyle}>
-        <T style={{ fontSize: fs["8xl"], lineHeight: fs["8xl"] * 1.15 }}>🌧️</T>
+        <Art name="rain" size={110} />
         {[0, 1, 2, 3, 4].map((i) => (
           <Drop key={i} i={i} />
         ))}
       </Animated.View>
       <Animated.View style={[{ marginTop: 24 }, emojiStyle]}>
-        <T style={{ fontSize: fs["7xl"], lineHeight: fs["7xl"] * 1.15 }}>{f.emoji}</T>
+        <Art emoji={f.emoji} size={88} />
       </Animated.View>
       <T w={700} style={{ marginTop: 12, fontSize: fs["5xl"], color: tw.white }}>
-        {f.title}
+        {plain(f.title)}
       </T>
       <Animated.View style={[{ marginTop: 12, borderRadius: 999, backgroundColor: "rgba(255,255,255,0.25)", paddingHorizontal: 20, paddingVertical: 4 }, ptsStyle]}>
-        <T w={700} style={{ fontSize: fs["3xl"], color: tw.white }}>
-          {f.points} ⭐
-        </T>
+        <Stars size={fs["3xl"]} color={tw.white}>
+          {f.points}
+        </Stars>
       </Animated.View>
       <T w={600} style={{ marginTop: 16, textAlign: "center", fontSize: fs.xl, color: tw.white }}>
-        {f.text}
+        {plain(f.text)}
       </T>
-      <T style={{ marginTop: 12, fontSize: fs.lg, color: tw.sky100 }}>You can do it! 💪💙</T>
+      <T style={{ marginTop: 12, fontSize: fs.lg, color: tw.sky100 }}>You can do it!</T>
     </Animated.View>
   );
 }
@@ -162,12 +164,13 @@ function Drop({ i }: { i: number }) {
   const style = useAnimatedStyle(() => ({ opacity: 1 - p.value, transform: [{ translateY: p.value * 90 }] }));
   return (
     <Animated.View style={[{ position: "absolute", top: 80, left: 10 + i * 18 }, style]}>
-      <T style={{ fontSize: fs["2xl"] }}>💧</T>
+      <Art name="water" size={22} />
     </Animated.View>
   );
 }
 
 function Blocked({ f }: { f: Feedback }) {
+  const theme = useTheme();
   const enter = useEnter(0.6);
   const wiggle = useSharedValue(0);
   useEffect(() => {
@@ -181,13 +184,13 @@ function Blocked({ f }: { f: Feedback }) {
     <Animated.View style={[{ maxWidth: 384 }, style]}>
       <Card style={{ alignItems: "center", padding: 24 }}>
         <Animated.View style={spinStyle}>
-          <T style={{ fontSize: fs["7xl"], lineHeight: fs["7xl"] * 1.15 }}>{f.emoji}</T>
+          <Art emoji={f.emoji} size={88} />
         </Animated.View>
-        <T w={700} style={{ marginTop: 12, fontSize: fs["4xl"], color: tw.purple700, textAlign: "center" }}>
-          {f.title}
+        <T w={700} style={{ marginTop: 12, fontSize: fs["4xl"], color: theme.ink, textAlign: "center" }}>
+          {plain(f.title)}
         </T>
         <T w={600} style={{ marginTop: 8, fontSize: fs.xl, textAlign: "center" }}>
-          {f.text}
+          {plain(f.text)}
         </T>
       </Card>
     </Animated.View>

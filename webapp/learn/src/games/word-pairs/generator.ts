@@ -22,6 +22,13 @@ const alike = (a: string, b: string) => (a[0].toLowerCase() === b[0].toLowerCase
  * Level 1-2: 3 pairs, a word and its picture. 3-4: 4 pairs. 5-6: 6 pairs.
  * Level 7-8: 4 pairs of the same word twice (no pictures). 9-10: 6 pairs of look-alike words.
  */
+/** Deal the cards face down. A deal with every pair side by side is no memory game, so deal again. */
+function deal(cards: Omit<PairCard, "id">[], shuffle: <T>(list: readonly T[]) => T[]): PairCard[] {
+  let out = shuffle(cards);
+  while (out.every((c, i) => i % 2 === 1 || c.word === out[i + 1].word)) out = shuffle(cards);
+  return out.map((c, id) => ({ ...c, id }));
+}
+
 export function generate(seed: number, difficulty: number): PairsPuzzle {
   const rng = makeRng(seed);
   const withPics = difficulty <= 6;
@@ -30,7 +37,7 @@ export function generate(seed: number, difficulty: number): PairsPuzzle {
   // One puzzle in three at levels 1-6 is a picture pack: the same picture twice.
   if (withPics && seed % 3 === 0) {
     words = rng.sample(rng.pick(PICTURE_PACKS), pairs);
-    const cards = rng.shuffle(words.flatMap((w) => [{ word: w, face: "same" as const }, { word: w, face: "same" as const }])).map((c, id) => ({ ...c, id }));
+    const cards = deal(words.flatMap((w) => [{ word: w, face: "same" as const }, { word: w, face: "same" as const }]), rng.shuffle);
     return { cards, pairs, cols: pairs * 2 <= 6 ? 3 : 4 };
   }
   if (withPics) {
@@ -42,6 +49,6 @@ export function generate(seed: number, difficulty: number): PairsPuzzle {
     const rest = difficulty >= 9 ? rng.shuffle(pool.filter((w) => w !== first)).sort((a, b) => alike(first, b) - alike(first, a)) : rng.shuffle(pool.filter((w) => w !== first));
     words = [first, ...rest.slice(0, pairs - 1)];
   }
-  const cards = rng.shuffle(words.flatMap((w) => [{ word: w, face: "word" as const }, { word: w, face: withPics ? ("pic" as const) : ("word" as const) }])).map((c, id) => ({ ...c, id }));
+  const cards = deal(words.flatMap((w) => [{ word: w, face: "word" as const }, { word: w, face: withPics ? ("pic" as const) : ("word" as const) }]), rng.shuffle);
   return { cards, pairs, cols: pairs * 2 <= 6 ? 3 : 4 };
 }

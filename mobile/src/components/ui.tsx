@@ -1,42 +1,32 @@
-import { useState } from "react";
+import { createContext, useContext, useState } from "react";
 import { Platform, Pressable, StyleSheet, Text, TextInput, View, type PressableProps, type StyleProp, type TextInputProps, type TextProps, type TextStyle, type ViewStyle } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from "react-native-reanimated";
+import Art, { Icon } from "@/art";
 import { sounds } from "@/lib/fx";
-import { btn3dShadow, btn3dShadowPressed, cardShadow, font, fs, ink, tw, type Weight } from "@/theme";
+import { useTheme } from "@/lib/theme";
+import { btn3dShadow, btn3dShadowPressed, font, fs, tw, type Weight } from "@/theme";
 
-/** Text in Fredoka (the web font) with Tailwind-like weight. */
+/** The colour of text that names none. A pale page inside a dark theme sets its own. */
+export const TextColor = createContext<string | null>(null);
+
+/** Text in Playpen Sans with Tailwind-like weight. */
 export function T({ w = 400, style, ...p }: TextProps & { w?: Weight }) {
-  return <Text {...p} allowFontScaling={false} style={[{ fontFamily: font[w], color: ink, fontSize: fs.base }, style]} />;
+  const theme = useTheme();
+  const over = useContext(TextColor);
+  // Playpen Sans has long tails: a tighter line than this cuts the bottom off g, j, p and y on Android.
+  const flat = StyleSheet.flatten(style);
+  const least = Math.ceil((flat?.fontSize ?? fs.base) * 1.45);
+  const room = flat?.lineHeight && flat.lineHeight < least ? { lineHeight: least } : null;
+  return <Text {...p} allowFontScaling={false} style={[{ fontFamily: font[w], color: over ?? theme.ink, fontSize: fs.base }, style, room]} />;
 }
 
-const OUTLINE = [
-  [-1.5, 0], [1.5, 0], [0, -1.5], [0, 1.5], [-1.1, -1.1], [1.1, -1.1], [-1.1, 1.1], [1.1, 1.1],
-];
-
-/**
- * `.text-outline`: a 2px ink stroke behind the fill, plus an optional hard drop shadow
- * (`drop-shadow-[0_6px_0_rgba(0,0,0,0.25)]`). React Native has no text stroke, so
- * offset copies draw it.
- */
-export function OutlineText({ children, style, shadow = 0, numberOfLines }: { children: React.ReactNode; style?: StyleProp<TextStyle>; shadow?: number; numberOfLines?: number }) {
-  const flat = StyleSheet.flatten(style) ?? {};
-  const base: TextStyle = { ...flat, color: ink, position: "absolute", left: 0, right: 0, top: 0 };
+/** A page or section heading, in the theme's ink whatever colour the style asks for. */
+export function OutlineText({ children, style, numberOfLines }: { children: React.ReactNode; style?: StyleProp<TextStyle>; shadow?: number; numberOfLines?: number }) {
+  const theme = useTheme();
   return (
-    <View>
-      {shadow > 0 && (
-        <T w={700} numberOfLines={numberOfLines} style={[base, { color: "rgba(0,0,0,0.25)", transform: [{ translateY: shadow }] }]}>
-          {children}
-        </T>
-      )}
-      {OUTLINE.map(([x, y], i) => (
-        <T key={i} w={700} numberOfLines={numberOfLines} style={[base, { transform: [{ translateX: x }, { translateY: y }] }]}>
-          {children}
-        </T>
-      ))}
-      <T w={700} numberOfLines={numberOfLines} style={style}>
-        {children}
-      </T>
-    </View>
+    <T w={700} numberOfLines={numberOfLines} style={[style, { color: theme.ink }]}>
+      {children}
+    </T>
   );
 }
 
@@ -129,15 +119,19 @@ export function Btn({ bg, label, onPress, disabled, style, textStyle }: { bg: st
 }
 
 export function Card({ style, children }: { style?: StyleProp<ViewStyle>; children: React.ReactNode }) {
-  return <View style={[s.card, style]}>{children}</View>;
+  const t = useTheme();
+  // Candy sits on a chunky edge, Ocean on a soft shadow, Space has a lit rim.
+  const edge = t.name === "candy" ? { boxShadow: `0 6px 0 ${t.line}` } : t.name === "ocean" ? { boxShadow: "0 8px 18px rgba(4,108,142,0.18)" } : { borderWidth: 2, borderColor: t.line };
+  return <View style={[s.card, { backgroundColor: t.card }, edge, style]}>{children}</View>;
 }
 
 /** `rounded-xl border-2 border-purple-200 bg-white px-3 py-2 focus:border-purple-500` */
 export function Input({ style, onFocus, onBlur, ...p }: TextInputProps) {
   const [focused, setFocused] = useState(false);
+  const t = useTheme();
   return (
     <TextInput
-      placeholderTextColor={tw.slate400}
+      placeholderTextColor={t.soft}
       allowFontScaling={false}
       // Android scrolls an unfocused long value to its end; keep the start in view like the web.
       selection={focused || Platform.OS !== "android" ? undefined : { start: 0 }}
@@ -150,12 +144,13 @@ export function Input({ style, onFocus, onBlur, ...p }: TextInputProps) {
         setFocused(false);
         onBlur?.(e);
       }}
-      style={[s.input, focused && { borderColor: tw.purple500 }, style]}
+      style={[s.input, { backgroundColor: t.card, color: t.ink, borderColor: focused ? t.main : t.line }, style]}
     />
   );
 }
 
 export function Checkbox({ checked, onChange, label, size = 20 }: { checked: boolean; onChange: (v: boolean) => void; label: React.ReactNode; size?: number }) {
+  const t = useTheme();
   return (
     <Pressable
       onPress={() => {
@@ -171,13 +166,13 @@ export function Checkbox({ checked, onChange, label, size = 20 }: { checked: boo
           height: size,
           borderRadius: 4,
           borderWidth: 2,
-          borderColor: checked ? tw.purple600 : tw.slate400,
-          backgroundColor: checked ? tw.purple600 : tw.white,
+          borderColor: checked ? t.main : t.soft,
+          backgroundColor: checked ? t.main : t.card,
           alignItems: "center",
           justifyContent: "center",
         }}
       >
-        {checked && <T style={{ color: tw.white, fontSize: size * 0.7, lineHeight: size * 0.9 }}>✓</T>}
+        {checked && <Icon name="check" size={size * 0.7} color={t.onMain} />}
       </View>
       <View style={{ flexShrink: 1 }}>{typeof label === "string" ? <T>{label}</T> : label}</View>
     </Pressable>
@@ -186,16 +181,25 @@ export function Checkbox({ checked, onChange, label, size = 20 }: { checked: boo
 
 const s = StyleSheet.create({
   btn: { borderRadius: 24, alignItems: "center", justifyContent: "center" },
-  card: { backgroundColor: "rgba(255,255,255,0.92)", borderRadius: 32, boxShadow: cardShadow },
+  card: { borderRadius: 28 },
   input: {
-    borderRadius: 12,
+    borderRadius: 14,
     borderWidth: 2,
-    borderColor: tw.purple200,
-    backgroundColor: tw.white,
     paddingHorizontal: 12,
     paddingVertical: 8,
     fontFamily: font[400],
     fontSize: fs.base,
-    color: ink,
   },
 });
+
+/** "12" with our star drawing after it. */
+export function Stars({ children, size = 16, color, w = 700, style }: { children: React.ReactNode; size?: number; color?: string; w?: Weight; style?: StyleProp<ViewStyle> }) {
+  return (
+    <View style={[{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 4 }, style]}>
+      <T w={w} style={[{ fontSize: size, lineHeight: size * 1.35 }, color ? { color } : null]}>
+        {children}
+      </T>
+      <Art name="star" size={size * 1.15} />
+    </View>
+  );
+}

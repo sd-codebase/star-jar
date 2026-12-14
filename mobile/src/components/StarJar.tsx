@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { View } from "react-native";
 import Animated, { useAnimatedProps, useAnimatedStyle, useSharedValue, withDelay, withSpring } from "react-native-reanimated";
 import Svg, { ClipPath, Defs, G, LinearGradient, Path, Rect, Stop } from "react-native-svg";
+import Art from "@/art";
 import { kf, useLoop } from "@/lib/anim";
 import { spring } from "@/theme";
 import { T } from "./ui";
@@ -92,10 +93,9 @@ function JarStar({ x, y, size, i }: { x: number; y: number; size: number; i: num
   }, [s, i]);
   const wobble = useLoop(3000, i * 200);
   const style = useAnimatedStyle(() => ({ transform: [{ scale: s.value }, { rotate: `${kf(wobble.value, [0, 15, -15, 0])}deg` }] }));
-  // SVG text sits on its baseline at (x, y); centre the emoji box on the same spot.
   return (
     <Animated.View pointerEvents="none" style={[{ position: "absolute", left: x - size * 0.7, top: y - size * 1.05, width: size * 1.4, alignItems: "center" }, style]}>
-      <T style={{ fontSize: size, lineHeight: size * 1.3 }}>⭐</T>
+      <Art name="star" size={size * 1.2} />
     </Animated.View>
   );
 }

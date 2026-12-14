@@ -20,7 +20,13 @@ The internal disk is small. Everything written by the work goes on `/Volumes/Dev
 
 - Test on the Android emulator first (`adb -s emulator-5554`), then the iOS simulator.
 - Touch the physical Android phone only when the owner asks for it.
+- Only one emulator or simulator running at a time. Shut the other down first; if one is already up, use it.
 - Test it yourself, with real screenshots of the real app.
+- iOS debug build after a release archive: the React libraries in `ios/Pods` are still release copies
+  (link errors, or a crash at launch). Delete `Pods/{React-Core-prebuilt,ReactNativeDependencies,hermes-engine}`
+  and run `pod install`.
+- Native Learn & Play work: plan and decisions are in `docs/native-plan.md`. Other sessions may use
+  emulator-5554 and port 8081: share that emulator (one at a time), use your own dev server port.
 - Shut down every emulator or simulator you started. Stop only processes you started, by process id.
 
 ## Git, deploy, production
@@ -46,7 +52,9 @@ Keep them short. Report failures first.
 
 ## Product notes
 
-- Learning games are a WebView with the games packed inside the app (first version). A native rebuild
-  comes later; do not start it until asked.
+- Learning activities are native screens (`mobile/src/learn`); puzzle logic and drawings come from
+  `webapp/learn`. See `docs/native-plan.md`. Only the video player is a WebView.
 - Games must work offline. New stories must reach the apps from the database without a store release.
+- Redesign (themes, own drawings, no emojis on screen): plan in `docs/redesign-plan.md`. Check with
+  `node mobile/scripts/check-no-emoji.mjs`.
 - Also read `mobile/AGENTS.md` before changing the mobile app.

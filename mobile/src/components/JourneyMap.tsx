@@ -3,9 +3,11 @@ import { ScrollView, View } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import Svg, { Path } from "react-native-svg";
 import type { Kid, Milestone } from "@shared/types";
+import Art, { Icon } from "@/art";
+import { useTheme } from "@/lib/theme";
 import { kf, useLoop } from "@/lib/anim";
 import { fs, tw } from "@/theme";
-import { T } from "./ui";
+import { Stars } from "./ui";
 
 const GAP = 150;
 const H = 230;
@@ -34,11 +36,15 @@ export default function JourneyMap({ kid, milestones, total }: { kid: Kid; miles
     return `${d} C${mx} ${p.y} ${mx} ${n.y} ${n.x} ${n.y}`;
   }, "");
 
-  const scrollToAvatar = () => scroller.current?.scrollTo({ x: Math.max(0, pos.x - viewW.current / 2), animated: true });
+  const scrollToAvatar = () => {
+    if (viewW.current) scroller.current?.scrollTo({ x: Math.max(0, pos.x - viewW.current / 2), animated: true });
+  };
   useEffect(scrollToAvatar, [pos.x]);
 
+  const t = useTheme();
+
   return (
-    <ScrollView
+    <ScrollView showsVerticalScrollIndicator={false}
       ref={scroller}
       horizontal
       showsHorizontalScrollIndicator={false}
@@ -46,15 +52,17 @@ export default function JourneyMap({ kid, milestones, total }: { kid: Kid; miles
         viewW.current = e.nativeEvent.layout.width;
         scrollToAvatar();
       }}
-      style={{ borderRadius: 24, backgroundImage: `linear-gradient(to bottom, ${tw.sky300}, ${tw.green300})` }}
+      style={{ borderRadius: 24, backgroundColor: t.card }}
     >
       <View style={{ width, height: H }}>
         <Svg width={width} height={H} style={{ position: "absolute" }}>
-          <Path d={path} fill="none" stroke="#c08552" strokeWidth={30} strokeLinecap="round" />
-          <Path d={path} fill="none" stroke="#fff3b0" strokeWidth={6} strokeDasharray="14 14" strokeLinecap="round" />
+          <Path d={path} fill="none" stroke={t.line} strokeWidth={30} strokeLinecap="round" />
+          <Path d={path} fill="none" stroke={t.main} strokeWidth={6} strokeDasharray="14 14" strokeLinecap="round" />
         </Svg>
 
-        <T style={{ position: "absolute", left: nodes[0].x - 28, top: nodes[0].y - 34, fontSize: fs["5xl"], lineHeight: fs["5xl"] * 1.2 }}>🏠</T>
+        <View style={{ position: "absolute", left: nodes[0].x - 30, top: nodes[0].y - 36 }}>
+          <Art name="house" size={60} />
+        </View>
 
         {sorted.map((m, i) => (
           <Chest key={m.id} m={m} i={i} x={nodes[i + 1].x} y={nodes[i + 1].y} got={!!kid.unlocked[m.id]} />
@@ -87,13 +95,15 @@ function Chest({ m, i, x, y, got }: { m: Milestone; i: number; x: number; y: num
           style,
         ]}
       >
-        <T style={{ fontSize: fs["4xl"], lineHeight: fs["4xl"] * 1.2, opacity: got ? 1 : 0.85 }}>{got ? m.badge : "🎁"}</T>
+        <Art emoji={got ? m.badge : "🎁"} size={44} />
       </Animated.View>
       <View style={{ marginTop: 4, borderRadius: 999, paddingHorizontal: 8, backgroundColor: got ? tw.yellow300 : "rgba(255,255,255,0.8)" }}>
-        <T w={700} style={{ fontSize: fs.sm, color: got ? tw.purple900 : tw.purple800 }}>
-          {got ? "✔ " : "🔒 "}
-          {m.points}⭐
-        </T>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 3 }}>
+          <Icon name={got ? "check" : "lock"} size={13} color={tw.purple900} />
+          <Stars size={fs.sm} color={tw.purple900}>
+            {m.points}
+          </Stars>
+        </View>
       </View>
     </View>
   );
@@ -127,7 +137,7 @@ function Walker({ kid, x, y, startY }: { kid: Kid; x: number; y: number; startY:
         style,
       ]}
     >
-      <T style={{ fontSize: fs["4xl"], lineHeight: fs["4xl"] * 1.2 }}>{kid.avatar}</T>
+      <Art emoji={kid.avatar} size={40} />
     </Animated.View>
   );
 }

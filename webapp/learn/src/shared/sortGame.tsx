@@ -1,24 +1,15 @@
 import { useMemo, type ReactNode } from "react";
 import type { PlayProps } from "../games/types";
-import { makeRng } from "./random";
+import { makeSortRounds, type Bin, type BinSet, type SortRound, type SortRules } from "./sort-rounds";
 import { useRounds } from "./rounds";
 import { SortBoard } from "./SortBoard";
 import { RoundDots } from "./ui";
 import { notify } from "./notify";
 import { Pic, picLabel } from "../art/Pic";
 
-/** One box to sort into. `items` are picture ids (or text, if the game draws its own items). */
-export type Bin = { id: string; label: string; pic: string; items: string[] };
-/** A set of boxes that go together, like Farm / Wild / Sea. */
-export type BinSet = { bins: Bin[]; from?: number; to?: number };
+export type { Bin, BinSet };
 
-export type SortConfig = {
-  sets: BinSet[];
-  /** How many boxes at this level. */
-  bins: (level: number) => number;
-  /** How many things go in each box at this level. */
-  per: (level: number) => number;
-  rounds?: number;
+export type SortConfig = SortRules & {
   /** Draw a thing. Default: its picture. */
   view?: (id: string) => ReactNode;
   label?: (id: string) => string;
@@ -31,27 +22,8 @@ export type SortConfig = {
   className?: string;
 };
 
-export type SortRound = { bins: Bin[]; things: { id: string; bin: string }[] };
-
-/** Make the rounds for a sort game. Same seed, same rounds. */
-export function makeSortRounds(cfg: SortConfig, seed: number, level: number): SortRound[] {
-  const rng = makeRng(seed);
-  const sets = cfg.sets.filter((s) => (s.from ?? 1) <= level && level <= (s.to ?? 10));
-  const n = cfg.rounds ?? 2;
-  const rounds: SortRound[] = [];
-  let last = -1;
-  for (let r = 0; r < n; r++) {
-    let pick = rng.int(0, sets.length - 1);
-    if (sets.length > 1 && pick === last) pick = (pick + 1) % sets.length;
-    last = pick;
-    const set = sets[pick];
-    const bins = rng.sample(set.bins, Math.min(cfg.bins(level), set.bins.length));
-    const per = cfg.per(level);
-    const things = rng.shuffle(bins.flatMap((b) => rng.sample(b.items, Math.min(per, b.items.length)).map((id) => ({ id, bin: b.id }))));
-    rounds.push({ bins, things });
-  }
-  return rounds;
-}
+export { makeSortRounds };
+export type { SortRound };
 
 /** Build the Play screen for a sort game from its settings. */
 export function makeSortPlay(cfg: SortConfig) {

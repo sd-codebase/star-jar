@@ -1,3 +1,4 @@
+import { aThing } from "../../shared/words";
 import { useMemo, useRef, useState, type CSSProperties } from "react";
 import type { PlayProps } from "../types";
 import { generate, type PuzzleRound } from "./generator";
@@ -93,7 +94,7 @@ export function Play({ seed, difficulty, onDone }: PlayProps) {
         seed={seed + round}
         miss={miss}
         onDone={() => {
-          notify(`A ${picLabel(rounds[round].pic)}! Puzzle done!`, "success", 1300);
+          notify(`${aThing(picLabel(rounds[round].pic), true)}! Puzzle done!`, "success", 1300);
           void next(1500);
         }}
       />

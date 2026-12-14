@@ -4,7 +4,8 @@
     "strict": true,
     "paths": {
       "@/*": ["./src/*"],
-      "@shared/*": ["../webapp/src/lib/*"]
+      "@shared/*": ["../webapp/src/lib/*"],
+      "@learn/*": ["../webapp/learn/src/*"]
     }
   },
   "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts"],

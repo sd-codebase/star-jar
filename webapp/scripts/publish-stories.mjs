@@ -14,6 +14,7 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import { pathToFileURL, fileURLToPath } from "node:url";
 import { Binary, MongoClient } from "mongodb";
+import { buildStoryPack } from "./story-pack.mjs";
 
 const WEBAPP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -29,6 +30,8 @@ if (!existsSync(at("src/stories/data.ts"))) fail(`No stories found in ${SRC}`);
 // Vite (from ./learn) reads the repo's TypeScript and drawings.
 const vitePath = createRequire(path.join(WEBAPP, "learn/package.json")).resolve("vite");
 const { createServer } = await import(pathToFileURL(vitePath).href);
+// First, the stories as the phone app shows them (this takes a minute).
+const native = await buildStoryPack(SRC);
 const vite = await createServer({ root: SRC, configFile: false, logLevel: "error", optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, hmr: false }, appType: "custom" });
 
 const audio = new Map(); // hash -> bytes
@@ -87,7 +90,7 @@ try {
       cover: Cover ? draw(createElement(Cover), `cover-${s.id}`) : null,
       clips: matches ? counts.map((n, p) => Array.from({ length: n }, (_, i) => clip(at("public/audio/stories", s.id, `${p + 1}-${i + 1}.mp3`)))) : null,
     };
-    return { _id: s.id, order, story };
+    return { _id: s.id, order, story, native: native.pack.stories.find((n) => n.id === s.id) };
   });
   if (!docs.length) fail("The repo has no stories. Nothing changed.");
 
@@ -99,13 +102,14 @@ try {
   const css = ["art", "covers"]
     .flatMap((dir) => readdirSync(at("src/stories", dir)).filter((f) => f.endsWith(".css")).sort().map((f) => readFileSync(at("src/stories", dir, f), "utf8")))
     .join("\n");
-  meta = { _id: "library", css, pics, words };
+  meta = { _id: "library", css, pics, words, motions: native.pack.motions, nativeWords: native.pack.words };
+  for (const [hash, data] of native.clips) audio.set(hash, data);
 } finally {
   await vite.close();
 }
 
 const size = [...audio.values()].reduce((n, b) => n + b.length, 0);
-console.log(`${docs.length} stories, ${audio.size} clips (${(size / 1e6).toFixed(1)} MB) from ${SRC}`);
+console.log(`${docs.length} stories, ${audio.size} clips (${(size / 1e6).toFixed(1)} MB), ${native.images.size} picture parts from ${SRC}`);
 if (dryRun) process.exit(0);
 
 const uri = process.env.MONGODB_URI || fail("Set MONGODB_URI (or put it in .env.local).");
@@ -121,6 +125,10 @@ try {
   const have = new Set((await clips.find({}, { projection: { _id: 1 } }).toArray()).map((d) => d._id));
   const fresh = [...audio].filter(([hash]) => !have.has(hash)).map(([hash, data]) => ({ _id: hash, data: new Binary(data) }));
   if (fresh.length) await clips.insertMany(fresh, { ordered: false });
+  const images = db.collection("story_images");
+  const drawn = new Set((await images.find({}, { projection: { _id: 1 } }).toArray()).map((d) => d._id));
+  const newImages = [...native.images].filter(([hash]) => !drawn.has(hash)).map(([hash, data]) => ({ _id: hash, data: new Binary(data) }));
+  if (newImages.length) await images.insertMany(newImages, { ordered: false });
   await db.collection("story_meta").replaceOne({ _id: "library" }, meta, { upsert: true });
 
   const stories = db.collection("stories");

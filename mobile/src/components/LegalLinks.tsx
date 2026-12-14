@@ -1,6 +1,7 @@
 import { Linking, Pressable, View } from "react-native";
 import { API_URL } from "@/lib/api";
-import { fs, tw } from "@/theme";
+import { useTheme } from "@/lib/theme";
+import { fs } from "@/theme";
 import { T } from "./ui";
 
 const LINKS = [
@@ -9,7 +10,8 @@ const LINKS = [
 ] as const;
 
 /** Links to the policies on the website (the Play Store asks for them in the app too). */
-export default function LegalLinks({ color = tw.purple700, prefix }: { color?: string; prefix?: string }) {
+export default function LegalLinks({ prefix }: { prefix?: string }) {
+  const color = useTheme().soft;
   return (
     <View style={{ flexDirection: "row", flexWrap: "wrap", justifyContent: "center", alignItems: "center", columnGap: 6 }}>
       {prefix && <T style={{ fontSize: fs.sm, color }}>{prefix}</T>}

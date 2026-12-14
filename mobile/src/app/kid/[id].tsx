@@ -1,22 +1,26 @@
+import * as SecureStore from "expo-secure-store";
 import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type GestureResponderEvent } from "react-native";
-import Animated, { FadeIn, FadeInLeft, FadeOut, useAnimatedStyle, useSharedValue, withDelay, withSequence, withSpring, withTiming, ZoomIn, ZoomOut } from "react-native-reanimated";
+import { BackHandler, Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type GestureResponderEvent } from "react-native";
+import Animated, { FadeIn, FadeOut, useAnimatedStyle, useSharedValue, withDelay, withSpring, ZoomIn, ZoomOut } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { badMessage, goodMessage } from "@shared/messages";
 import { checkTap, dayKey, formatWait, isToday, nextMilestone, totalStars } from "@shared/rules";
 import type { Activity, Entry, Milestone } from "@shared/types";
-import ActivityCard from "@/components/ActivityCard";
+import Art, { Icon, plain } from "@/art";
+import ThemePicker, { ThemeButton } from "@/components/ThemePicker";
+import TaskRow from "@/components/TaskRow";
+import { PageHeader, RoundButton, TabBar } from "@/components/page";
 import FeedbackOverlay, { type Feedback } from "@/components/FeedbackOverlay";
 import JourneyMap from "@/components/JourneyMap";
 import MilestoneOverlay from "@/components/MilestoneOverlay";
 import PinPad from "@/components/PinPad";
-import StarJar, { CountUp } from "@/components/StarJar";
-import { Btn3D, BtnText, Card, OutlineText, T } from "@/components/ui";
-import { kf, useLoop } from "@/lib/anim";
+import StarJar from "@/components/StarJar";
+import { Card, Stars, T } from "@/components/ui";
+import { useTheme } from "@/lib/theme";
 import { burst, sounds } from "@/lib/fx";
 import { checkParentPin, logActivity, removeEntry, uid, useData, useStore } from "@/lib/store";
-import { fs, spring, tw } from "@/theme";
+import { fs, spring } from "@/theme";
 
 function useNow(ms = 1000) {
   const [now, setNow] = useState(() => Date.now());
@@ -27,36 +31,13 @@ function useNow(ms = 1000) {
   return now;
 }
 
-const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <View style={{ marginTop: 32 }}>
-    <View style={{ marginBottom: 12 }}>
-      <OutlineText shadow={4} style={{ fontSize: fs["2xl"], lineHeight: fs["2xl"] * 1.3, color: tw.white }}>
-        {title}
-      </OutlineText>
-    </View>
-    {children}
-  </View>
-);
-
-/** Lays children out in `cols` equal columns with a gap (web: CSS grid). */
-function Grid({ cols, gap, children }: { cols: number; gap: number; children: React.ReactNode[] }) {
-  const [w, setW] = useState(0);
-  const cell = w ? (w - gap * (cols - 1)) / cols : 0;
-  return (
-    <View onLayout={(e) => setW(e.nativeEvent.layout.width)} style={{ flexDirection: "row", flexWrap: "wrap", gap }}>
-      {cell > 0 &&
-        children.map((c, i) => (
-          <View key={i} style={{ width: cell }}>
-            {c}
-          </View>
-        ))}
-    </View>
-  );
-}
+type View_ = "jar" | "road" | "week";
 
 export default function KidScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
+  const theme = useTheme();
+  const [themes, setThemes] = useState(false);
   const data = useData()!;
   const activeKidId = useStore((s) => s.activeKidId);
   const now = useNow();
@@ -66,6 +47,13 @@ export default function KidScreen() {
   const [queue, setQueue] = useState<Milestone[]>([]);
   const [showMilestone, setShowMilestone] = useState(false);
   const [removing, setRemoving] = useState<Entry | null>(null);
+  const [view, setView] = useState<View_>("jar");
+  // The phone's back button goes from the road or the week back to the jar.
+  useEffect(() => {
+    if (view === "jar") return;
+    const sub = BackHandler.addEventListener("hardwareBackPress", () => (setView("jar"), true));
+    return () => sub.remove();
+  }, [view]);
   // One tap at a time: the server decides, so a second tap must wait for the first answer.
   const tapping = useRef(false);
 
@@ -80,6 +68,26 @@ export default function KidScreen() {
   }, []);
 
   const kid = data.kids.find((k) => k.id === id);
+  // Gifts unlocked while the child was away (a parent's bonus) are celebrated on the next visit.
+  const unlockedIds = Object.keys(kid?.unlocked ?? {}).sort().join(",");
+  useEffect(() => {
+    if (!kid) return;
+    const key = `seen.${kid.id}`.replace(/[^\w.-]/g, "_");
+    void (async () => {
+      const seen = await SecureStore.getItemAsync(key).catch(() => null);
+      const ids = unlockedIds ? unlockedIds.split(",") : [];
+      await SecureStore.setItemAsync(key, ids.join(",")).catch(() => {});
+      // Nothing saved yet: remember what is there without replaying old gifts.
+      if (seen === null) return;
+      const known = new Set(seen.split(","));
+      const fresh = data.milestones.filter((m) => ids.includes(m.id) && !known.has(m.id));
+      if (!fresh.length) return;
+      setQueue((q) => [...q, ...fresh.filter((m) => !q.some((x) => x.id === m.id))]);
+      setShowMilestone(true);
+    })();
+    // Only a change in what is unlocked matters.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [kid?.id, unlockedIds]);
   // Only the child who just entered their PIN on Home may be here.
   if (!kid || activeKidId !== id) return <Redirect href="/" />;
 
@@ -133,196 +141,181 @@ export default function KidScreen() {
     }
     if (res.unlocked.length) {
       setShowMilestone(false);
-      setQueue((q) => [...q, ...res.unlocked]);
+      setQueue((q) => [...q, ...res.unlocked.filter((m) => !q.some((x) => x.id === m.id))]);
     }
   };
 
-  const goodCols = width >= 768 ? 4 : width >= 640 ? 3 : 2;
-  const badCols = width >= 640 ? 5 : 3;
+  const home = () => {
+    sounds.close();
+    router.back();
+  };
+  // Days in a row with stars, counting back from today (or yesterday, before today's first).
+  const starDays = new Set(entries.filter((e) => e.points > 0).map((e) => dayKey(e.at)));
+  let streak = 0;
+  for (const d = new Date(now); ; d.setDate(d.getDate() - 1)) {
+    if (starDays.has(dayKey(d.getTime()))) streak++;
+    else if (dayKey(d.getTime()) !== dayKey(now)) break;
+  }
+
+  const row = (a: Activity) => (
+    <TaskRow key={a.id} activity={a} maxPerDay={data.settings.maxPerDay} doneToday={today.filter((e) => e.activityId === a.id).length} check={checkTap(entries, a, data.settings, now)} onTap={(e) => void tap(a, e)} />
+  );
+  const open = (v: View_) => {
+    sounds.open();
+    setView(v);
+  };
 
   return (
     <View style={{ flex: 1 }}>
-      <ScrollView style={{ marginTop: insets.top }} contentContainerStyle={{ width: "100%", maxWidth: 1024, alignSelf: "center", paddingHorizontal: 16, paddingTop: 16, paddingBottom: insets.bottom + 80 }}>
-        <Header avatar={kid.avatar} color={kid.color} name={kid.name} onHome={() => {
-            sounds.close();
-            router.back();
-          }} />
-
-        {/* Hero: jar + total + next goal */}
-        <Hero>
-          <StarJar progress={progress} color={kid.color} />
-          <View style={{ width: "100%", alignItems: "center" }}>
-            <T w={600} style={{ fontSize: fs.xl, color: tw.purple700 }}>
-              My Stars
-            </T>
-            <TotalStars total={total} />
-            <T w={600} style={{ marginTop: 4, fontSize: fs.lg, color: tw.purple600 }}>
-              Today: {todayStars >= 0 ? `+${todayStars}` : todayStars} ⭐
-            </T>
-            {next ? (
-              <View style={{ marginTop: 16, width: "100%" }}>
-                <View style={{ marginBottom: 4, flexDirection: "row", justifyContent: "space-between", gap: 8 }}>
-                  <T w={700} numberOfLines={1} style={{ flex: 1, fontSize: fs.lg }}>
-                    Next treasure: {next.title}
-                  </T>
-                  <T w={700} style={{ fontSize: fs.lg }}>
-                    🎁
-                  </T>
-                </View>
-                <ProgressBar progress={progress} />
-                <T w={700} style={{ marginTop: 4, textAlign: "center", fontSize: fs.xl, color: tw.pink600 }}>
-                  Only {next.points - total} more stars! 🚀
-                </T>
+      <View style={{ paddingHorizontal: 16, paddingTop: insets.top + 8, paddingBottom: 10, width: "100%", maxWidth: 640, alignSelf: "center" }}>
+        {view === "jar" ? (
+            <PageHeader
+              title={`Hi ${plain(kid.name)}!`}
+              subtitle={streak > 1 ? `${streak} days in a row` : undefined}
+              left={
+                <RoundButton label="Who is playing" onPress={home}>
+                  <Art emoji={kid.avatar} size={36} />
+                </RoundButton>
+              }
+            >
+              <View style={{ borderRadius: 999, backgroundColor: theme.card, paddingHorizontal: 12, paddingVertical: 8 }}>
+                <Stars size={17}>{total}</Stars>
               </View>
-            ) : (
-              <T w={700} style={{ marginTop: 16, fontSize: fs["2xl"], color: tw.pink600 }}>
-                👑 You unlocked EVERYTHING!
-              </T>
+              <ThemeButton onPress={() => setThemes(true)} />
+            </PageHeader>
+        ) : view === "road" ? (
+            <PageHeader title="My Treasure Road" subtitle={`${total} stars so far`} onBack={() => open("jar")} />
+        ) : (
+            <PageHeader title="My week" subtitle={plain(kid.name)} onBack={() => open("jar")} />
+        )}
+      </View>
+      <ScrollView showsVerticalScrollIndicator={false} key={view} contentContainerStyle={{ width: "100%", maxWidth: 640, alignSelf: "center", paddingHorizontal: 16, paddingBottom: 32 }}>
+        {view === "jar" ? (
+          <>
+
+            <Pressable accessibilityLabel="My Treasure Road" onPress={() => open("road")} style={{ marginTop: 6 }}>
+              <Card style={{ flexDirection: "row", alignItems: "center", gap: 14, padding: 14 }}>
+                <StarJar progress={progress} color={kid.color} width={96} />
+                <View style={{ flex: 1, gap: 8 }}>
+                  {next ? (
+                    <>
+                      <T w={700} style={{ fontSize: fs.lg }}>
+                        Next gift: {plain(next.title)}
+                      </T>
+                      <ProgressBar progress={progress} />
+                      <T w={600} style={{ fontSize: fs.sm, color: theme.soft }}>
+                        {next.points - total} stars to go
+                      </T>
+                    </>
+                  ) : (
+                    <T w={700} style={{ fontSize: fs.lg }}>
+                      You unlocked everything!
+                    </T>
+                  )}
+                </View>
+                <Icon name="forward" size={20} color={theme.soft} />
+              </Card>
+            </Pressable>
+
+            <Heading>Today</Heading>
+            {(() => {
+              const c = good.concat(bad).map((x) => checkTap(entries, x, data.settings, now)).find((c) => !c.ok && c.reason !== "same" && c.reason !== "daily");
+              return c && !c.ok && "waitMs" in c ? (
+                <T w={600} style={{ marginTop: -6, marginBottom: 10, fontSize: fs.sm, color: theme.soft, fontVariant: ["tabular-nums"] }}>
+                  Tiny break. Next tap in {formatWait(c.waitMs)}.
+                </T>
+              ) : null;
+            })()}
+            <View style={{ gap: 10 }}>{good.map(row)}</View>
+
+            {bad.length > 0 && (
+              <>
+                <Heading>Oops moments</Heading>
+                <T w={600} style={{ marginTop: -6, marginBottom: 10, fontSize: fs.sm, color: theme.soft }}>
+                  Being honest is brave! Tap if this happened.
+                </T>
+                <View style={{ gap: 10 }}>{bad.map(row)}</View>
+              </>
             )}
-          </View>
-        </Hero>
 
-        {data.features?.videos === true && data.videos.length > 0 && (
-          <View style={{ marginTop: 24 }}>
-            <Btn3D bg={tw.pink500} onPress={() => router.push("/videos")} style={{ paddingVertical: 14 }}>
-              <BtnText color={tw.white} style={{ fontSize: fs.xl }}>
-                📺 Watch Videos
-              </BtnText>
-            </Btn3D>
-          </View>
-        )}
+            <View style={{ marginTop: 24, gap: 10 }}>
+              <LinkRow art="star" label="My week" hint={`Today: ${todayStars >= 0 ? `+${todayStars}` : todayStars} stars`} onPress={() => open("week")} />
+              <LinkRow art="gift" label="My treasure road" hint={`${Object.keys(kid.unlocked).length} of ${data.milestones.length} unlocked`} onPress={() => open("road")} />
+            </View>
+          </>
+        ) : view === "road" ? (
+          <>
+            <View style={{ marginTop: 6 }}>
+              <JourneyMap kid={kid} milestones={data.milestones} total={total} />
+            </View>
 
-        <View style={{ marginTop: 24 }}>
-          <Btn3D bg="#14b8a6" onPress={() => router.push("/learn")} style={{ paddingVertical: 14 }}>
-            <BtnText color={tw.white} style={{ fontSize: fs.xl }}>
-              🧩 Learn & Play
-            </BtnText>
-          </Btn3D>
-        </View>
-
-        <Section title="Earn Stars ⭐">
-          <Grid cols={goodCols} gap={16}>
-            {good.map((a, i) => (
-              <ActivityCard
-                key={a.id}
-                activity={a}
-                index={i}
-                maxPerDay={data.settings.maxPerDay}
-                doneToday={today.filter((e) => e.activityId === a.id).length}
-                check={checkTap(entries, a, data.settings, now)}
-                onTap={(e) => void tap(a, e)}
-              />
-            ))}
-          </Grid>
-        </Section>
-
-        {bad.length > 0 && (
-          <Section title="Oops Moments 🙈">
-            <T w={600} style={{ marginTop: -8, marginBottom: 12, color: "rgba(255,255,255,0.9)" }}>
-              Being honest is brave! Tap if this happened.
-            </T>
-            <Grid cols={badCols} gap={12}>
-              {bad.map((a, i) => (
-                <ActivityCard
-                  key={a.id}
-                  activity={a}
-                  index={i}
-                  maxPerDay={data.settings.maxPerDay}
-                  doneToday={today.filter((e) => e.activityId === a.id).length}
-                  check={checkTap(entries, a, data.settings, now)}
-                  onTap={(e) => void tap(a, e)}
-                />
-              ))}
-            </Grid>
-          </Section>
-        )}
-
-        <Section title="My Treasure Road 🗺️">
-          <JourneyMap kid={kid} milestones={data.milestones} total={total} />
-        </Section>
-
-        <Section title="My Badges 🏅">
-          <Card style={{ padding: 0 }}>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 16, padding: 16 }}>
-              {sortedMilestones.map((m, i) => {
+            <Heading>My badges</Heading>
+            <View style={{ gap: 10 }}>
+              {sortedMilestones.map((m) => {
                 const got = !!kid.unlocked[m.id];
                 return (
-                  <Animated.View key={m.id} entering={ZoomIn.delay(i * 60).springify()} style={{ width: 96, alignItems: "center" }}>
-                    <View
-                      style={[
-                        { width: 80, height: 80, borderRadius: 40, alignItems: "center", justifyContent: "center" },
-                        got ? { backgroundImage: "linear-gradient(to bottom right, #fef08a, #fdba74)", boxShadow: "0 0 20px rgba(255,190,11,0.8)" } : { backgroundColor: tw.purple100, opacity: 0.4 },
-                      ]}
-                    >
-                      <T style={{ fontSize: fs["5xl"], lineHeight: fs["5xl"] * 1.2 }}>{got ? m.badge : "❓"}</T>
+                  <Card key={m.id} style={{ flexDirection: "row", alignItems: "center", gap: 12, padding: 12 }}>
+                    <View style={{ opacity: got ? 1 : 0.4 }}>
+                      <Art emoji={m.badge} size={48} />
                     </View>
-                    <T w={700} style={{ marginTop: 4, textAlign: "center", fontSize: fs.sm, lineHeight: fs.sm * 1.25 }}>
-                      {got ? m.title : `${m.points}⭐`}
-                    </T>
-                    {got && !!m.gift && (
-                      <View style={{ marginTop: 4, borderRadius: 999, paddingHorizontal: 8, backgroundColor: kid.giftsGiven[m.id] ? tw.green200 : tw.pink200 }}>
-                        <T w={700} style={{ fontSize: fs.xs, color: kid.giftsGiven[m.id] ? tw.green800 : tw.pink700 }}>
-                          {kid.giftsGiven[m.id] ? "Gift received ✓" : "Gift waiting 🎁"}
-                        </T>
-                      </View>
-                    )}
-                  </Animated.View>
+                    <View style={{ flex: 1, gap: 4 }}>
+                      <T w={700}>{plain(m.title)}</T>
+                      <T w={600} style={{ fontSize: fs.sm, color: theme.soft }}>
+                        {m.points} stars{m.gift ? (got ? (kid.giftsGiven[m.id] ? " · gift received" : " · gift waiting") : " · gift") : ""}
+                      </T>
+                      {!got && <ProgressBar progress={Math.min(1, total / m.points)} />}
+                    </View>
+                    <Icon name={got ? "check" : "lock"} size={20} color={got ? theme.main : theme.soft} />
+                  </Card>
                 );
               })}
-            </ScrollView>
-          </Card>
-        </Section>
+            </View>
+          </>
+        ) : (
+          <>
+            <Card style={{ marginTop: 6, height: 224, flexDirection: "row", alignItems: "flex-end", justifyContent: "space-between", gap: 8, padding: 16 }}>
+              {week.map((w, i) => (
+                <View key={i} style={{ flex: 1, height: "100%", alignItems: "center", justifyContent: "flex-end" }}>
+                  <T w={700} style={{ fontSize: fs.sm }}>
+                    {w.stars}
+                  </T>
+                  <WeekBar pct={w.stars / weekMax} i={i} color={w.isToday ? kid.color : theme.main} />
+                  <T w={w.isToday ? 700 : 400} style={{ marginTop: 4, fontSize: fs.sm, color: w.isToday ? theme.ink : theme.soft }}>
+                    {w.label}
+                  </T>
+                </View>
+              ))}
+            </Card>
 
-        <Section title="Today's Adventure 🗺️">
-          <Card style={{ padding: 16 }}>
+            <Heading>What I did today</Heading>
             {today.length === 0 ? (
-              <T w={600} style={{ paddingVertical: 24, textAlign: "center", fontSize: fs.xl, color: tw.purple500 }}>
-                Nothing yet… tap a card to start! 🌟
-              </T>
+              <Card style={{ padding: 16 }}>
+                <T w={600} style={{ textAlign: "center", color: theme.soft }}>
+                  Nothing yet. Tap something on your jar page to start!
+                </T>
+              </Card>
             ) : (
-              <View style={{ marginLeft: 16, borderLeftWidth: 4, borderStyle: "dashed", borderColor: tw.purple300 }}>
-                {today.map((e, i) => (
-                  <Animated.View key={e.id} entering={FadeInLeft.delay(i * 50)} style={{ marginBottom: 12, marginLeft: 24, flexDirection: "row", alignItems: "center", gap: 12 }}>
-                    <View style={{ position: "absolute", left: -42, width: 32, height: 32, borderRadius: 16, alignItems: "center", justifyContent: "center", backgroundColor: e.points > 0 ? tw.yellow300 : tw.slate300 }}>
-                      <T style={{ fontSize: fs.lg }}>{e.emoji}</T>
+              <View style={{ gap: 10 }}>
+                {today.map((e) => (
+                  <Card key={e.id} style={{ flexDirection: "row", alignItems: "center", gap: 10, padding: 10 }}>
+                    <Art emoji={e.emoji} size={36} />
+                    <View style={{ flex: 1 }}>
+                      <T w={700}>{plain(e.name)}</T>
+                      <T style={{ fontSize: fs.sm, color: theme.soft }}>{new Date(e.at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</T>
                     </View>
-                    <T w={600} style={{ flex: 1, fontSize: fs.lg }}>
-                      {e.name}
-                    </T>
-                    <T style={{ fontSize: fs.sm, color: tw.purple500 }}>{new Date(e.at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</T>
-                    <View style={{ borderRadius: 999, paddingHorizontal: 8, backgroundColor: e.points > 0 ? tw.green200 : tw.red200 }}>
-                      <T w={700} style={{ color: e.points > 0 ? tw.green800 : tw.red700 }}>
-                        {e.points > 0 ? `+${e.points}` : e.points}
-                      </T>
-                    </View>
-                    <Pressable onPress={() => setRemoving(e)} hitSlop={8} style={{ borderRadius: 999, backgroundColor: tw.purple100, paddingHorizontal: 8, paddingVertical: 2 }}>
-                      <T w={700} style={{ fontSize: fs.xs, color: tw.purple500 }}>
-                        🔒✕
-                      </T>
+                    <Stars size={14}>{e.points > 0 ? `+${e.points}` : e.points}</Stars>
+                    <Pressable accessibilityLabel={`Remove ${plain(e.name)}`} onPress={() => setRemoving(e)} hitSlop={8} style={{ flexDirection: "row", borderRadius: 999, backgroundColor: theme.line, padding: 8 }}>
+                      <Icon name="lock" size={14} color={theme.ink} />
+                      <Icon name="close" size={14} color={theme.ink} />
                     </Pressable>
-                  </Animated.View>
+                  </Card>
                 ))}
               </View>
             )}
-          </Card>
-        </Section>
-
-        <Section title="My Week 📊">
-          <Card style={{ height: 224, flexDirection: "row", alignItems: "flex-end", justifyContent: "space-between", gap: 8, padding: 16 }}>
-            {week.map((w, i) => (
-              <View key={i} style={{ flex: 1, height: "100%", alignItems: "center", justifyContent: "flex-end" }}>
-                <T w={700} style={{ fontSize: fs.sm }}>
-                  {w.stars}
-                </T>
-                <WeekBar pct={w.stars / weekMax} i={i} color={w.isToday ? kid.color : "#c77dff"} />
-                <T w={w.isToday ? 700 : 400} style={{ marginTop: 4, fontSize: fs.sm, color: w.isToday ? tw.pink600 : undefined }}>
-                  {w.label}
-                </T>
-              </View>
-            ))}
-          </Card>
-        </Section>
+          </>
+        )}
       </ScrollView>
+      <TabBar current="jar" />
 
       {removing && (
         <Animated.View entering={FadeIn} exiting={FadeOut} style={[StyleSheet.absoluteFill, { zIndex: 40 }]}>
@@ -331,14 +324,14 @@ export default function KidScreen() {
               <Pressable onPress={() => {}}>
                 <Card style={{ alignItems: "center", padding: 20 }}>
                   <Pressable onPress={closeRemove} hitSlop={12} style={{ position: "absolute", right: 16, top: 12 }}>
-                    <T style={{ fontSize: fs["3xl"], color: tw.purple400 }}>✕</T>
+                    <Icon name="close" size={28} color={theme.soft} />
                   </Pressable>
-                  <T style={{ fontSize: fs["4xl"], lineHeight: fs["4xl"] * 1.2 }}>🔐</T>
+                  <Art name="lock-key" size={52} />
                   <T w={700} style={{ marginTop: 4, textAlign: "center", fontSize: fs["2xl"] }}>
                     Grown-ups only
                   </T>
-                  <T w={600} style={{ marginTop: 4, textAlign: "center", color: tw.purple700 }}>
-                    Remove {removing.emoji} {removing.name} ({removing.points > 0 ? `+${removing.points}` : removing.points})?
+                  <T w={600} style={{ marginTop: 4, textAlign: "center", color: theme.soft }}>
+                    Remove {plain(removing.name)} ({removing.points > 0 ? `+${removing.points}` : removing.points})?
                   </T>
                   <View style={{ marginTop: 12 }}>
                     <PinPad
@@ -357,76 +350,44 @@ export default function KidScreen() {
         </Animated.View>
       )}
 
+      <ThemePicker open={themes} kidId={kid.id} onClose={() => setThemes(false)} />
+
       <FeedbackOverlay feedback={feedback} onClose={closeFeedback} />
       <MilestoneOverlay milestone={showMilestone && !feedback ? (queue[0] ?? null) : null} kidName={kid.name} onDone={() => setQueue((q) => q.slice(1))} />
     </View>
   );
 }
 
-function Header({ avatar, color, name, onHome }: { avatar: string; color: string; name: string; onHome: () => void }) {
-  const p = useLoop(2000);
-  const style = useAnimatedStyle(() => ({ transform: [{ rotate: `${kf(p.value, [0, -8, 8, 0])}deg` }] }));
-  return (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-      <Animated.View
-        style={[
-          { width: 56, height: 56, borderRadius: 28, borderWidth: 4, borderColor: tw.white, alignItems: "center", justifyContent: "center", backgroundColor: color, boxShadow: "0 10px 15px -3px rgba(0,0,0,0.1)" },
-          style,
-        ]}
-      >
-        <T style={{ fontSize: fs["4xl"], lineHeight: fs["4xl"] * 1.2 }}>{avatar}</T>
-      </Animated.View>
-      <View style={{ flex: 1, minWidth: 0 }}>
-        <OutlineText numberOfLines={1} style={{ fontSize: fs["3xl"], lineHeight: fs["3xl"] * 1.3, color: tw.white }}>
-          Hi {name}!
-        </OutlineText>
-      </View>
-      <Btn3D bg={tw.white} scale={0.9} silent onPress={onHome} style={{ paddingHorizontal: 16, paddingVertical: 8 }}>
-        <T style={{ fontSize: fs["2xl"] }}>🏠</T>
-      </Btn3D>
-    </View>
-  );
-}
+const Heading = ({ children }: { children: React.ReactNode }) => (
+  <T w={700} style={{ marginTop: 22, marginBottom: 10, fontSize: fs.xl }}>
+    {children}
+  </T>
+);
 
-function Hero({ children }: { children: React.ReactNode }) {
-  const y = useSharedValue(40);
-  useEffect(() => {
-    y.value = withSpring(0, spring(0.25));
-  }, [y]);
-  const style = useAnimatedStyle(() => ({ opacity: 1 - y.value / 40, transform: [{ translateY: y.value }] }));
+function LinkRow({ art, label, hint, onPress }: { art: string; label: string; hint: string; onPress: () => void }) {
+  const t = useTheme();
   return (
-    <Animated.View style={[{ marginTop: 16 }, style]}>
-      <Card style={{ alignItems: "center", gap: 16, padding: 20 }}>{children}</Card>
-    </Animated.View>
-  );
-}
-
-function TotalStars({ total }: { total: number }) {
-  const pop = useSharedValue(1);
-  useEffect(() => {
-    pop.value = withSequence(withTiming(1.4, { duration: 0 }), withSpring(1, spring(0.25)));
-  }, [pop, total]);
-  const popStyle = useAnimatedStyle(() => ({ transform: [{ scale: pop.value }] }));
-  const spin = useLoop(6000);
-  const spinStyle = useAnimatedStyle(() => ({ transform: [{ rotate: `${spin.value * 360}deg` }] }));
-  return (
-    <Animated.View style={[{ flexDirection: "row", alignItems: "center", gap: 8 }, popStyle]}>
-      <Animated.View style={spinStyle}>
-        <T style={{ fontSize: fs["6xl"], lineHeight: fs["6xl"] * 1.2 }}>⭐</T>
-      </Animated.View>
-      <CountUp value={total} style={{ fontSize: fs["6xl"], lineHeight: fs["6xl"] * 1.15, color: tw.purple900 }} />
-    </Animated.View>
+    <Pressable accessibilityLabel={label} onPress={onPress}>
+      <Card style={{ flexDirection: "row", alignItems: "center", gap: 12, padding: 12 }}>
+        <Art name={art} size={40} />
+        <View style={{ flex: 1 }}>
+          <T w={700}>{label}</T>
+          <T w={600} style={{ fontSize: fs.sm, color: t.soft }}>{hint}</T>
+        </View>
+        <Icon name="forward" size={20} color={t.soft} />
+      </Card>
+    </Pressable>
   );
 }
 
 function ProgressBar({ progress }: { progress: number }) {
   const w = useSharedValue(0);
   useEffect(() => {
-    w.value = withSpring(Math.max(4, progress * 100), spring(0.3, 1200));
+    w.value = withSpring(progress > 0 ? Math.max(5, progress * 100) : 0, spring(0.3, 1200));
   }, [w, progress]);
   const style = useAnimatedStyle(() => ({ width: `${w.value}%` }));
   return (
-    <View style={{ height: 32, width: "100%", overflow: "hidden", borderRadius: 999, borderWidth: 4, borderColor: tw.purple900, backgroundColor: tw.purple100 }}>
+    <View style={{ height: 18, width: "100%", overflow: "hidden", borderRadius: 999, borderWidth: 3, borderColor: "#2b1055", backgroundColor: "#ffffff" }}>
       <Animated.View style={[{ height: "100%", borderRadius: 999, backgroundImage: "linear-gradient(90deg,#ffbe0b,#fb5607,#ff006e,#8338ec)" }, style]} />
     </View>
   );

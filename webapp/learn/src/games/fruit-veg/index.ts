@@ -1,3 +1,4 @@
+import { aThing } from "../../shared/words";
 import type { GameDef } from "../types";
 import { makeSortPlay } from "../../shared/sortGame";
 import { FRUIT_VEG } from "../../data/sorts";
@@ -16,7 +17,7 @@ export const game: GameDef = {
     sets: FRUIT_VEG,
     bins: (d) => (d <= 7 ? 2 : 4),
     per: (d) => (d <= 3 ? 3 : d <= 7 ? 4 : 3),
-    wrong: (t, b) => `A ${t} is ${KIND[b.id]}.`,
+    wrong: (t, b) => (t.toLowerCase() === "grapes" ? "Grapes are fruit." : `${aThing(t, true)} is ${KIND[b.id]}.`),
     done: "Yum! All sorted!",
   }),
 };

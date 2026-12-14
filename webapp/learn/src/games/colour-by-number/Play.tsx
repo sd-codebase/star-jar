@@ -1,3 +1,4 @@
+import { aThing } from "../../shared/words";
 import { useMemo, useRef, useState } from "react";
 import { motion } from "motion/react";
 import type { PlayProps } from "../types";
@@ -51,7 +52,7 @@ function Colouring({ seed, difficulty, onDone, letters }: PlayProps & { letters:
     setFilled(next);
     if (next.every(Boolean) && !done.current) {
       done.current = true;
-      notify(`A ${picture.name}!`, "success");
+      notify(`${aThing(picture.name, true)}!`, "success");
       setTimeout(() => onDone({ mistakes: mistakes.current }), 900);
     }
   };

@@ -17,15 +17,19 @@ export default function DeleteAccountPage() {
           Open the {APP_NAME} app, or <Link href="/login">log in on the website</Link> with your mobile number.
         </li>
         <li>
-          Tap <b>Parents</b> and enter your Parent Zone PIN.
+          Tap <b>Grown-ups</b> in the app (<b>Parents</b> on the website) and enter your Parent Zone PIN.
         </li>
         <li>
-          Open the <b>Family</b> tab and, under <b>Account</b>, tap <b>Delete my account</b>.
+          Open <b>More → Family</b> in the app (the <b>Family</b> tab on the website) and, under <b>Account</b>, tap <b>Delete my account</b>.
         </li>
         <li>Confirm. You&apos;re logged out on every device straight away.</li>
       </ol>
       <p>
-        Want to keep your chart? Download a backup first from <b>Settings → Download backup</b>.
+        Want to keep your chart? Download a backup first from <b>Settings → Download backup</b> (in the app, under <b>More</b>).
+      </p>
+
+      <p>
+        Never verified a mobile number in the app? Then there is no account, and your family&apos;s chart is only on your phone. Remove the app to erase it.
       </p>
 
       <h2>By email</h2>

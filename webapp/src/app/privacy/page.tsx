@@ -17,7 +17,15 @@ export default function PrivacyPage() {
       <h2>The short version</h2>
       <ul>
         <li>Only parents have accounts. Children never sign up, never log in and are never asked for contact details.</li>
-        <li>We collect only what the app needs to work: a parent&apos;s mobile number to log in, and the family&apos;s chart (children&apos;s names, stars, badges).</li>
+        <li>
+          In the app, an account is optional. Until a parent verifies a mobile number in the Parent Zone, your family&apos;s chart is kept only on your phone
+          and is not sent to us.
+        </li>
+        <li>
+          When a parent does verify a number, the chart on the phone is copied to our server and kept there. If that number already has a saved family, the parent
+          chooses which of the two to keep.
+        </li>
+        <li>With an account, we collect only what the app needs to work: a parent&apos;s mobile number, and the family&apos;s chart (children&apos;s names, stars, badges).</li>
         <li>Learning progress stays on your device. We don&apos;t collect what your child plays or reads.</li>
         <li>No ads, no analytics or tracking tools, no in-app purchases, and we never sell or rent any data.</li>
         <li>The app does not use location, contacts, the camera, photos or the microphone.</li>
@@ -28,7 +36,7 @@ export default function PrivacyPage() {
       <h3>About parents</h3>
       <ul>
         <li>
-          <b>Mobile number</b> (Indian +91 numbers). It is your login: we send a one-time code to it on WhatsApp. Co-parents see each other&apos;s numbers within
+          <b>Mobile number</b> (Indian +91 numbers). Optional in the app; needed for the website and to save or share a family online. It is your login: we send a one-time code to it on WhatsApp. Co-parents see each other&apos;s numbers within
           a family.
         </li>
         <li>
@@ -127,6 +135,7 @@ export default function PrivacyPage() {
       <h2>How long we keep it</h2>
       <ul>
         <li>Your account and family data: while you use {APP_NAME}, until you delete them.</li>
+        <li>A family kept only on your phone: until you erase it in the app or remove the app.</li>
         <li>Login codes: deleted within 1 hour. Invites: up to 7 days. Sessions: deleted after 30 days without use, or when you log out.</li>
         <li>
           When you delete your account, your data is removed from our live database straight away. Copies in our providers&apos; encrypted backups, if any, are
@@ -148,7 +157,7 @@ export default function PrivacyPage() {
       <h2>Your choices and rights</h2>
       <ul>
         <li>
-          <b>See and download</b> your family&apos;s data: Parent Zone → Settings → Download backup.
+          <b>See and download</b> your family&apos;s data: in the app, Grown-ups → More → Settings → Download backup; on the website, Parents → Settings.
         </li>
         <li>
           <b>Correct</b> it: edit names, birth dates and activities in the Parent Zone, or remove individual history entries.

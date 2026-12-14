@@ -94,7 +94,7 @@ export function TraceBoard({
       dragging.current = false;
       onSlip();
       sounds.oops();
-      notify("Oops! Go on from the orange dot.", "error", 1600);
+      notify(atRef.current === 0 ? "Oops! Start at the green dot." : "Oops! Go on from the orange dot.", "error", 1600);
       return;
     }
     const n = advance(pts, atRef.current, p, tol);

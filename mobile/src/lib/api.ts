@@ -1,6 +1,7 @@
 import Constants from "expo-constants";
 import * as SecureStore from "expo-secure-store";
 import { PARENT_PIN_HEADER, type ApiError } from "@shared/api-types";
+import { DEMO_TOKEN, demoApi } from "./demo";
 
 export const API_URL: string = (Constants.expoConfig?.extra?.apiUrl as string) ?? "https://star-jar-lovat.vercel.app";
 
@@ -33,10 +34,13 @@ let onUnauthenticated: () => void = () => {};
 export const setUnauthenticatedHandler = (fn: () => void) => void (onUnauthenticated = fn);
 
 /** JSON call to the Next.js API. Each authenticated call also keeps the 30-day session alive. */
-export async function api<T>(path: string, opts: { method?: string; body?: unknown; pin?: string | null } = {}): Promise<T> {
+export async function api<T>(path: string, opts: { method?: string; body?: unknown; pin?: string | null; token?: string } = {}): Promise<T> {
+  const t = opts.token ?? (await getToken());
+  // The on-phone family answers everything except sign-in, which is how it moves online.
+  const local = t === DEMO_TOKEN;
+  if (local && !path.startsWith("/auth/")) return demoApi<T>(path, opts);
   const headers: Record<string, string> = { "x-client": "mobile", Accept: "application/json" };
-  const t = await getToken();
-  if (t) headers.Authorization = `Bearer ${t}`;
+  if (t && !local) headers.Authorization = `Bearer ${t}`;
   if (opts.body !== undefined) headers["Content-Type"] = "application/json";
   if (opts.pin) headers[PARENT_PIN_HEADER] = opts.pin;
 
@@ -59,7 +63,7 @@ export async function api<T>(path: string, opts: { method?: string; body?: unkno
 
   const json = (await res.json().catch(() => null)) as (T & Partial<ApiError>) | null;
   if (!res.ok) {
-    if (res.status === 401) {
+    if (res.status === 401 && !opts.token && !local) {
       await setToken(null);
       onUnauthenticated();
     }

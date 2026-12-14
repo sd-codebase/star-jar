@@ -8,16 +8,16 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   name: "Star Jar",
   slug: "star-jar",
   scheme: "starjar",
-  version: "1.1.0",
+  version: "1.2.0",
   orientation: "portrait",
   icon: "./assets/icon.png",
   userInterfaceStyle: "light",
-  backgroundColor: "#7b2ff7",
+  backgroundColor: "#FFEAF4",
   ios: {
     bundleIdentifier: "com.jsleet.starjar",
     appleTeamId: "DN3DWWT5CQ",
     // Bump for every App Store upload.
-    buildNumber: "6",
+    buildNumber: "7",
     // iPhone only: no iPad screenshots or iPad layout review. iPads run it in iPhone mode.
     supportsTablet: false,
     config: { usesNonExemptEncryption: false },
@@ -25,7 +25,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   android: {
     package: "com.jsleet.starjar",
     // Bump for every Play Store upload.
-    versionCode: 6,
+    versionCode: 7,
     adaptiveIcon: {
       backgroundColor: "#7b2ff7",
       foregroundImage: "./assets/android-icon-foreground.png",
@@ -54,7 +54,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     "expo-sharing",
     "@react-native-community/datetimepicker",
     "expo-font",
-    ["expo-splash-screen", { image: "./assets/splash-icon.png", imageWidth: 160, backgroundColor: "#7b2ff7" }],
+    ["expo-splash-screen", { image: "./assets/splash-icon.png", imageWidth: 160, backgroundColor: "#FFEAF4" }],
     // Play Store requirement: target Android 16 (API 36).
     ["expo-build-properties", { android: { targetSdkVersion: 36 } }],
     // Release builds are signed locally with the upload key (no EAS).

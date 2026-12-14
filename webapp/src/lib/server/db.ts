@@ -59,6 +59,8 @@ export interface StoryDoc {
   _id: string;
   order: number;
   story: Record<string, unknown>;
+  /** The same story as the phone app shows it, its pictures cut into images (scripts/story-pack.mjs). */
+  native?: Record<string, unknown>;
 }
 
 /** One row ("library"): the styles, extra pictures and word clips that all stories share. */
@@ -67,6 +69,15 @@ export interface StoryMetaDoc {
   css: string;
   pics: Record<string, string>;
   words: Record<string, string>;
+  /** For the phone app: the picture moves, and its tapped-word clips. */
+  motions?: Record<string, unknown>;
+  nativeWords?: Record<string, string>;
+}
+
+/** One picture part for the phone app. `_id` is the hash of its bytes. */
+export interface StoryImageDoc {
+  _id: string;
+  data: Binary;
 }
 
 /** One sound clip. `_id` is the hash of its bytes. */
@@ -102,6 +113,7 @@ export async function cols() {
     stories: db.collection<StoryDoc>("stories"),
     storyMeta: db.collection<StoryMetaDoc>("story_meta"),
     storyAudio: db.collection<StoryAudioDoc>("story_audio"),
+    storyImages: db.collection<StoryImageDoc>("story_images"),
   };
   g._indexes ??= Promise.all([
     c.users.createIndex({ phone: 1 }, { unique: true }),

@@ -1,4 +1,4 @@
-import type { BinSet } from "../shared/sortGame";
+import type { BinSet } from "../shared/sort-rounds";
 
 /**
  * Sort lists for the "sort into boxes" games.
@@ -44,14 +44,14 @@ export const FRUIT_VEG: BinSet[] = [
   {
     bins: [
       { id: "fruit", label: "Fruit", pic: "basket", items: FRUIT },
-      { id: "veg", label: "Veg", pic: "box", items: VEG },
+      { id: "veg", label: "Veg", pic: "leaf", items: VEG },
     ],
   },
   {
     from: 8,
     bins: [
       { id: "fruit", label: "Fruit", pic: "basket", items: FRUIT },
-      { id: "veg", label: "Veg", pic: "box", items: VEG },
+      { id: "veg", label: "Veg", pic: "leaf", items: VEG },
       { id: "flower", label: "Flower", pic: "bouquet", items: ["rose", "tulip", "daisy", "sunflower", "hibiscus", "flower"] },
       { id: "tree", label: "Tree", pic: "seedling", items: ["tree", "palm-tree", "pine-tree", "christmas-tree"] },
     ],
@@ -147,8 +147,9 @@ export const TIDY_UP: BinSet[] = [
 ];
 
 // Letter or Number? Foldable Boxes (letter and number cubes).
-const UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
-const LOWER = "abcdefghijklmnopqrstuvwxyz".split("");
+// No letter O or o: on its own it looks just like the digit 0.
+const UPPER = "ABCDEFGHIJKLMNPQRSTUVWXYZ".split("");
+const LOWER = "abcdefghijklmnpqrstuvwxyz".split("");
 export const LETTER_NUMBER: BinSet[] = [
   {
     to: 5,
@@ -166,9 +167,9 @@ export const LETTER_NUMBER: BinSet[] = [
   },
   {
     from: 8,
-    // Look-alikes: O and 0, I and 1, S and 5, B and 8, Z and 2, G and 6.
+    // Look-alikes: I and 1, S and 5, B and 8, Z and 2, G and 6.
     bins: [
-      { id: "abc", label: "ABC", pic: "word", items: ["O", "I", "S", "B", "Z", "G", "o", "s", "b", "g", "q"] },
+      { id: "abc", label: "ABC", pic: "word", items: ["I", "S", "B", "Z", "G", "s", "b", "g", "q"] },
       { id: "123", label: "123", pic: "number", items: ["0", "1", "5", "8", "2", "6", "9", "7"] },
     ],
   },

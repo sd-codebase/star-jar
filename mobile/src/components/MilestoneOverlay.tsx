@@ -3,11 +3,12 @@ import { BackHandler, Pressable, ScrollView, View } from "react-native";
 import Animated, { FadeIn, FadeInDown, useAnimatedStyle, useSharedValue, withSpring } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { Milestone } from "@shared/types";
+import Art, { plain } from "@/art";
 import { kf, useEnter, useLoop } from "@/lib/anim";
 import { fireworks, sounds } from "@/lib/fx";
 import { fs, spring, tw } from "@/theme";
 import Rays from "./Rays";
-import { Btn3D, OutlineText, T } from "./ui";
+import { Btn3D, T } from "./ui";
 
 /** Full-screen treasure reveal: shaking gift → tap → badge + real gift. */
 export default function MilestoneOverlay({ milestone, kidName, onDone }: { milestone: Milestone | null; kidName: string; onDone: () => void }) {
@@ -45,9 +46,9 @@ export default function MilestoneOverlay({ milestone, kidName, onDone }: { miles
         <Animated.View
           key={milestone.id}
           entering={FadeIn}
-          style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0, zIndex: 50, backgroundImage: "linear-gradient(to bottom, rgba(49,46,129,0.95), rgba(107,33,168,0.95), rgba(190,24,93,0.95))" }}
+          style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0, zIndex: 50, backgroundImage: "linear-gradient(to bottom, rgb(49,46,129), rgb(107,33,168), rgb(190,24,93))" }}
         >
-          <ScrollView contentContainerStyle={{ flexGrow: 1, alignItems: "center", justifyContent: "center", padding: 16, paddingTop: insets.top + 16, paddingBottom: insets.bottom + 16 }}>
+          <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1, alignItems: "center", justifyContent: "center", padding: 16, paddingTop: insets.top + 16, paddingBottom: insets.bottom + 16 }}>
             <Title text={opened ? "TREASURE!" : "You found a treasure!"} />
 
             <View style={{ marginTop: 16, width: 224, height: 224, alignItems: "center", justifyContent: "center" }}>
@@ -58,19 +59,19 @@ export default function MilestoneOverlay({ milestone, kidName, onDone }: { miles
             {!opened ? (
               <Pulse>
                 <T w={700} style={{ marginTop: 24, textAlign: "center", fontSize: fs["2xl"], color: tw.white }}>
-                  👆 Tap the gift {3 - taps} {3 - taps === 1 ? "time" : "times"}!
+                  Tap the gift {3 - taps} {3 - taps === 1 ? "time" : "times"}!
                 </T>
               </Pulse>
             ) : (
               <Animated.View entering={FadeInDown.delay(500).springify()} style={{ marginTop: 16, alignItems: "center" }}>
                 <T w={700} style={{ fontSize: fs["4xl"], color: tw.white, textAlign: "center" }}>
-                  {milestone.title}
+                  {plain(milestone.title)}
                 </T>
                 <T style={{ fontSize: fs.xl, color: tw.pink100 }}>{milestone.points} stars reached!</T>
                 {milestone.gift ? (
                   <Btn3D bg={tw.yellow300} silent style={{ marginTop: 20, paddingHorizontal: 20, paddingVertical: 12 }}>
                     <T style={{ fontSize: fs.xl, color: tw.purple900, textAlign: "center" }}>
-                      🎉 Your gift: <T w={700} style={{ fontSize: fs.xl, color: tw.purple900 }}>{milestone.gift}</T>
+                      Your gift: <T w={700} style={{ fontSize: fs.xl, color: tw.purple900 }}>{plain(milestone.gift)}</T>
                     </T>
                     <T w={600} style={{ fontSize: fs.base, color: tw.purple900 }}>
                       Show this to Mom or Dad!
@@ -79,7 +80,7 @@ export default function MilestoneOverlay({ milestone, kidName, onDone }: { miles
                 ) : null}
                 <Btn3D bg={tw.green400} scale={0.9} silent onPress={done} style={{ marginTop: 20, paddingHorizontal: 40, paddingVertical: 12 }}>
                   <T w={700} style={{ fontSize: fs["3xl"], color: tw.white }}>
-                    Yay! 🥳
+                    Yay!
                   </T>
                 </Btn3D>
               </Animated.View>
@@ -100,7 +101,7 @@ function Title({ text }: { text: string }) {
   const style = useAnimatedStyle(() => ({ transform: [{ translateY: y.value }] }));
   return (
     <Animated.View style={style}>
-      <OutlineText style={{ textAlign: "center", fontSize: fs["4xl"], lineHeight: fs["4xl"] * 1.15, color: tw.yellow300 }}>{text}</OutlineText>
+      <T w={700} style={{ textAlign: "center", fontSize: fs["4xl"], lineHeight: fs["4xl"] * 1.25, color: tw.yellow300 }}>{plain(text)}</T>
     </Animated.View>
   );
 }
@@ -135,7 +136,7 @@ function Gift({ taps, onPress }: { taps: number; onPress: () => void }) {
       hitSlop={30}
     >
       <Animated.View style={style}>
-        <T style={{ fontSize: 128, lineHeight: 150 }}>🎁</T>
+        <Art name="gift" size={160} />
       </Animated.View>
     </Pressable>
   );
@@ -154,7 +155,7 @@ function Badge({ badge }: { badge: string }) {
       ]}
     >
       <Animated.View style={beatStyle}>
-        <T style={{ fontSize: 96, lineHeight: 115 }}>{badge}</T>
+        <Art emoji={badge} size={120} />
       </Animated.View>
     </Animated.View>
   );

@@ -1,3 +1,4 @@
+import { aThing } from "../../shared/words";
 import type { GameDef } from "../types";
 import { makeSortPlay } from "../../shared/sortGame";
 import { LAND_SEA_AIR } from "../../data/sorts";
@@ -16,7 +17,7 @@ export const game: GameDef = {
     sets: LAND_SEA_AIR,
     bins: (d) => (d <= 3 ? 2 : 3),
     per: (d) => (d <= 3 ? 2 : d <= 7 ? 3 : 4),
-    wrong: (t, b) => `A ${t} goes ${WAY[b.id]}.`,
+    wrong: (t, b) => `${aThing(t, true)} goes ${WAY[b.id]}.`,
     done: "Off they go!",
   }),
 };

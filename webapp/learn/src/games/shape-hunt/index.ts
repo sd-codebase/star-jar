@@ -1,3 +1,4 @@
+import { aThing } from "../../shared/words";
 import { createElement } from "react";
 import type { GameDef } from "../types";
 import { makePickPlay } from "../../shared/pickGame";
@@ -18,7 +19,7 @@ export const game: GameDef = {
     head: (s) => createElement(ShapeIcon, { shape: s.id as HuntShape }),
     counts: (d) => (d <= 3 ? [3, 3] : d <= 7 ? [3, 6] : [3, 9]),
     cols: (n) => (n <= 6 ? 3 : n <= 9 ? 3 : 4),
-    wrong: (t, s) => `A ${t} is not a ${s.label}.`,
+    wrong: (t, s) => `${aThing(t, true)} is not ${aThing(s.label)}.`,
     done: "Shape spotter!",
   }),
 };

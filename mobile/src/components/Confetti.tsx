@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { StyleSheet, useWindowDimensions, View } from "react-native";
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming, type SharedValue } from "react-native-reanimated";
+import Art from "@/art";
 
 export interface ConfettiBurst {
   x: number; // 0..1 of screen width
@@ -100,7 +101,7 @@ function Piece({ p, t, x0, y0, star }: { p: Particle; t: SharedValue<number>; x0
   return (
     <Animated.View style={[{ position: "absolute", left: 0, top: 0 }, style]}>
       {star ? (
-        <Text allowFontScaling={false} style={{ fontSize: p.size, lineHeight: p.size * 1.2 }}>⭐</Text>
+        <Art name="star" size={p.size} />
       ) : (
         <View style={{ width: p.size, height: p.size * (p.round ? 1 : 0.6), borderRadius: p.round ? p.size / 2 : 1, backgroundColor: p.color }} />
       )}

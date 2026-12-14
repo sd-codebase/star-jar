@@ -1,4 +1,4 @@
-import type { BinSet } from "../shared/sortGame";
+import type { BinSet } from "../shared/sort-rounds";
 
 /**
  * Lists for the science and "what do we need?" games.

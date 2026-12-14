@@ -1,3 +1,4 @@
+import { aThing } from "../../shared/words";
 import { useMemo, useRef, useState } from "react";
 import type { PlayProps } from "../types";
 import { generate } from "./generator";
@@ -55,7 +56,7 @@ export function Play({ seed, difficulty, onDone }: PlayProps) {
     } else {
       mistakes.current += 1;
       sounds.oops();
-      notify(`That is a ${byId[id].name}. Find the ${byId[id].name} outline.`, "error", 1800);
+      notify(`That is ${aThing(byId[id].name)}. Find the ${byId[id].name} outline.`, "error", 1800);
       setShake(dropId);
       setTimeout(() => setShake(null), 450);
     }

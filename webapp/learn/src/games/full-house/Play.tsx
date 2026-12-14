@@ -92,7 +92,7 @@ export function Play({ seed, difficulty, onDone }: PlayProps) {
             setPlayers((ps) => ps.map((p) => ({ ...p, name: p.name.trim() || animalName(p.animal) })));
             setStarted(true);
             sounds.good();
-            notify(autoMark ? "Let's play! Tap call next to call a number." : "Let's play! When your number shows, tap it on your ticket.", "info", 3500);
+            notify(autoMark ? "Let's play! Tap the green button to call a number." : "Let's play! When your number shows, tap it on your ticket.", "info", 3500);
           }}
         >
           Start ▶

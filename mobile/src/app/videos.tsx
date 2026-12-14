@@ -1,10 +1,13 @@
+import { Icon, plain } from "@/art";
+import { PageHeader, TabBar } from "@/components/page";
+import { useTheme } from "@/lib/theme";
 import { Redirect, useRouter } from "expo-router";
 import { useEffect, useRef, useState, type ComponentRef } from "react";
 import { BackHandler, Image, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
 import { youtubeThumb } from "@shared/youtube";
-import { Btn3D, BtnText, Card, OutlineText, T } from "@/components/ui";
+import { Btn3D, Card, T } from "@/components/ui";
 import { sounds } from "@/lib/fx";
 import { useData, useStore } from "@/lib/store";
 import { fs, tw } from "@/theme";
@@ -64,6 +67,7 @@ const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).p
 /** The player plus the app's own controls. */
 function Player({ youtubeId, expanded, onToggle }: { youtubeId: string; expanded: boolean; onToggle: () => void }) {
   const insets = useSafeAreaInsets();
+  const theme = useTheme();
   const { width: winW, height: winH } = useWindowDimensions();
   const web = useRef<ComponentRef<typeof WebView>>(null);
   const [state, setState] = useState(-1); // YouTube player state: 0 ended, 1 playing, 2 paused, 3 buffering
@@ -135,7 +139,7 @@ function Player({ youtubeId, expanded, onToggle }: { youtubeId: string; expanded
             }}
             style={{ ...StyleSheet.absoluteFill, backgroundColor: "#1b0b3a", alignItems: "center", justifyContent: "center" }}
           >
-            <T style={{ fontSize: fs["5xl"], lineHeight: fs["5xl"] * 1.2 }}>🔁</T>
+            <Icon name="repeat" size={48} color={tw.white} />
             <T w={700} style={{ color: tw.white, fontSize: fs.lg }}>
               Watch again
             </T>
@@ -145,18 +149,18 @@ function Player({ youtubeId, expanded, onToggle }: { youtubeId: string; expanded
 
       <View style={{ marginTop: expanded ? 0 : 12, padding: expanded ? 8 : 0, flexDirection: "row", alignItems: "center", gap: 12 }}>
         <Btn3D bg={tw.pink500} onPress={() => cmd(playing ? "pauseVideo" : "playVideo")} style={{ width: 56, height: 56, borderRadius: 28, alignItems: "center", justifyContent: "center" }}>
-          <T style={{ fontSize: fs["2xl"], lineHeight: fs["2xl"] * 1.25 }}>{playing ? "⏸️" : "▶️"}</T>
+          <Icon name={playing ? "pause" : "play"} size={26} color={tw.white} fill={!playing} />
         </Btn3D>
         <Pressable
           onLayout={(e) => setBarW(e.nativeEvent.layout.width)}
           onPress={(e) => time.total > 0 && barW > 0 && cmd("seekTo", [(e.nativeEvent.locationX / barW) * time.total, true])}
           style={{ flex: 1, height: 36, justifyContent: "center" }}
         >
-          <View style={{ height: 12, borderRadius: 6, backgroundColor: "rgba(255,255,255,0.35)", overflow: "hidden" }}>
+          <View style={{ height: 12, borderRadius: 6, backgroundColor: expanded ? "rgba(255,255,255,0.35)" : theme.line, overflow: "hidden" }}>
             <View style={{ height: 12, width: `${time.total ? Math.min(100, (time.now / time.total) * 100) : 0}%`, backgroundColor: tw.yellow400 }} />
           </View>
         </Pressable>
-        <T w={700} style={{ color: tw.white, minWidth: 84, textAlign: "right" }}>
+        <T w={700} style={{ color: expanded ? tw.white : theme.ink, minWidth: 84, textAlign: "right" }}>
           {fmt(time.now)} / {fmt(time.total)}
         </T>
         <Btn3D
@@ -177,6 +181,7 @@ export default function VideosScreen() {
   const insets = useSafeAreaInsets();
   const data = useData()!;
   const kidId = useStore((s) => s.activeKidId);
+  const theme = useTheme();
   const [playing, setPlaying] = useState<string | null>(null);
   const [expanded, setExpanded] = useState(false);
   const toggle = () => {
@@ -197,18 +202,7 @@ export default function VideosScreen() {
     else router.back();
   };
 
-  const header = (
-    <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
-      <OutlineText shadow={4} style={{ fontSize: fs["3xl"], lineHeight: fs["3xl"] * 1.3, color: tw.white }}>
-        Videos 📺
-      </OutlineText>
-      <Btn3D bg="rgba(255,255,255,0.9)" onPress={back} style={{ paddingHorizontal: 16, paddingVertical: 8 }}>
-        <BtnText color={tw.purple800} style={{ fontSize: fs.sm }}>
-          {current ? "← All videos" : "← Back"}
-        </BtnText>
-      </Btn3D>
-    </View>
-  );
+  const header = <PageHeader title="Videos" onBack={back} />;
 
   if (current) {
     // Not a ScrollView: the expanded player is positioned over the whole screen.
@@ -217,43 +211,51 @@ export default function VideosScreen() {
         <View style={{ paddingHorizontal: 16, paddingTop: insets.top + 16 }}>{header}</View>
         {expanded && <View style={{ position: "absolute", top: 0, bottom: 0, left: 0, right: 0, zIndex: 40, backgroundColor: "rgba(10,0,30,0.85)" }} />}
         <Player key={current.id} youtubeId={current.youtubeId} expanded={expanded} onToggle={toggle} />
-        <T w={700} style={{ marginTop: 12, paddingHorizontal: 16, fontSize: fs.xl, color: tw.white }}>
-          {current.title}
+        <T w={700} style={{ marginTop: 12, paddingHorizontal: 16, fontSize: fs.xl }}>
+          {plain(current.title)}
         </T>
       </View>
     );
   }
 
   return (
-    <ScrollView style={{ marginTop: insets.top }} contentContainerStyle={{ width: "100%", maxWidth: 768, alignSelf: "center", paddingHorizontal: 16, paddingTop: 16, paddingBottom: insets.bottom + 40 }}>
-      {header}
-      {data.videos.length === 0 ? (
-        <Card style={{ marginTop: 16, padding: 24, alignItems: "center" }}>
-          <T w={600} style={{ fontSize: fs.lg, textAlign: "center" }}>
-            No videos yet. Ask a parent to add some! 🎬
-          </T>
-        </Card>
-      ) : (
-        <View style={{ marginTop: 16, gap: 12 }}>
-          {data.videos.map((v) => (
-            <Pressable
-              key={v.id}
-              onPress={() => {
-                sounds.close();
-                setPlaying(v.id);
-              }}
-            >
-              <Card style={{ padding: 8, flexDirection: "row", alignItems: "center", gap: 12 }}>
-                <Image source={{ uri: youtubeThumb(v.youtubeId) }} style={{ width: 128, height: 72, borderRadius: 12, backgroundColor: tw.purple200 }} />
-                <T w={700} numberOfLines={3} style={{ flex: 1, fontSize: fs.lg }}>
-                  {v.title}
+    <View style={{ flex: 1 }}>
+      <View style={{ paddingHorizontal: 16, paddingTop: insets.top + 8, paddingBottom: 10, width: "100%", maxWidth: 640, alignSelf: "center" }}>
+        {header}
+      </View>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ width: "100%", maxWidth: 640, alignSelf: "center", paddingHorizontal: 16, paddingBottom: 24 }}>
+        {data.videos.length === 0 ? (
+          <Card style={{ marginTop: 6, padding: 24, alignItems: "center" }}>
+            <T w={600} style={{ fontSize: fs.lg, textAlign: "center" }}>
+              No videos yet. Ask a parent to add some!
+            </T>
+          </Card>
+        ) : (
+          <View style={{ marginTop: 6, gap: 18 }}>
+            {data.videos.map((v) => (
+              <Pressable
+                key={v.id}
+                accessibilityLabel={v.title}
+                onPress={() => {
+                  sounds.close();
+                  setPlaying(v.id);
+                }}
+              >
+                <View style={{ aspectRatio: 16 / 9, borderRadius: 20, overflow: "hidden", backgroundColor: theme.line, alignItems: "center", justifyContent: "center" }}>
+                  <Image source={{ uri: youtubeThumb(v.youtubeId) }} style={StyleSheet.absoluteFill} />
+                  <View style={{ width: 56, height: 56, borderRadius: 28, backgroundColor: theme.card, alignItems: "center", justifyContent: "center" }}>
+                    <Icon name="play" size={24} color={theme.main} fill />
+                  </View>
+                </View>
+                <T w={700} numberOfLines={2} style={{ marginTop: 8, fontSize: fs.lg }}>
+                  {plain(v.title)}
                 </T>
-                <T style={{ fontSize: fs["3xl"] }}>▶️</T>
-              </Card>
-            </Pressable>
-          ))}
-        </View>
-      )}
-    </ScrollView>
+              </Pressable>
+            ))}
+          </View>
+        )}
+      </ScrollView>
+      <TabBar current="videos" />
+    </View>
   );
 }

@@ -1,3 +1,4 @@
+import { aThing } from "../../shared/words";
 import { useMemo, useRef, useState } from "react";
 import { motion } from "motion/react";
 import type { PlayProps } from "../types";
@@ -26,7 +27,7 @@ function Scene({ r, miss, onDone }: { r: SpyRound; miss: () => void; onDone: () 
     } else {
       miss();
       sounds.oops();
-      notify(`That is a ${picLabel(id)}. It is not on the list.`, "error", 1500);
+      notify(`That is ${aThing(picLabel(id))}. It is not on the list.`, "error", 1500);
       setShake(id);
       setTimeout(() => setShake(null), 450);
     }
