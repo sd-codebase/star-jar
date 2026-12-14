@@ -114,7 +114,7 @@ The app has no ads, no in-app purchases, no chat, and no analytics or tracking.
 Play (App content, Sign in details, 500 characters), number and code in the username and password fields:
 
 ```
-No login needed. 1) Tap 'Set up Star Jar', create parent PIN 1234. 2) Add child, birthdate 1 Jan 2021, Save. 3) Tap house icon, tap child, code 0101. 4) Tick a habit; open Learn and Stories. Parent tools: 'Grown-ups', 1234. OPTIONAL online: More > Family, enter number above (without +91), 'Send code on WhatsApp' (no message sent), enter Password code, 'Verify', 'Keep the saved family'. Its parent PIN is 1203, child Aru's code 1203.
+If a login screen opens: enter number above, 'Send WhatsApp code', enter Password code; 'Parents' PIN 1203. Otherwise no login is needed: 'Set up Star Jar', parent PIN 1234; add child born 1 Jan 2021; house icon, tap child, code 0101; tick a habit, open Learn and Stories; 'Grown-ups' 1234. Optional online: More > Family, number above (no +91), 'Send code on WhatsApp' (none sent), Password code, 'Verify', 'Keep the saved family'; its PIN 1203.
 ```
 
 ## Ads
