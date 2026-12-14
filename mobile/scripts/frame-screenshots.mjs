@@ -14,7 +14,7 @@ const DEVICES = {
   phone: { W: 1080, H: 1920, dir: "screenshots" },
   tab7: { W: 1200, H: 1920, dir: "screenshots-tab7" },
   tab10: { W: 1600, H: 2560, dir: "screenshots-tab10" },
-  ios: { W: 1284, H: 2778, dir: "screenshots-ios" },
+  ios: { W: 1206, H: 2622, dir: "screenshots-ios" },
 };
 if (!raw || !DEVICES[device]) throw new Error("usage: node scripts/frame-screenshots.mjs <raw dir> <phone|tab7|tab10|ios> [--top N] [--bottom N]");
 const flag = (name) => Number(flags[flags.indexOf(name) + 1] ?? 0) * Number(flags.includes(name));
