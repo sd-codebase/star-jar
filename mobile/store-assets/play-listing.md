@@ -81,16 +81,17 @@ Everything the Play Console asks for, in one place. Keep it in step with the app
 App Store, "Sign-in required" off. Demo number and code go in only in the console, never here.
 
 ```
+If the old version was signed in on this device (children already listed): "Grown-ups", parent PIN (demo 1203), More > Family > Log out, back arrow; "Set up Star Jar" then shows.
 1) Open the app, "Set up Star Jar". 2) Parent PIN 1234. 3) "+ Add child": name; "Pick a date", the 15th in the January shown (Login PIN 1501); Save. 4) House icon, tap the child. 5) Code 1501.
-6) My Jar: tick one habit; tap the jar card for the reward road. 7) Learn > ABC > ABC Path > Play level 1. 8) Back to the tabs; Stories > The Thirsty Crow > Read to me.
-9) Leave the child: bottom tabs, "My Jar", tap the child's picture (top left). 10) "Grown-ups", 1234: Players, Tasks, Gifts, Log, More (Family, Settings).
-Optional online account: 11) More > Family. 12) <NUMBER>, "Send code on WhatsApp" (nothing is sent). 13) <CODE>, "Verify". 14) "Keep the saved family" (not "Keep this phone's family"). 15) Demo parent PIN 1203, child Aru's code 1203. 16) Family shows invite, Log out, Delete my account.
+6) My Jar: tick one habit; tap the jar card for the reward road, then the back arrow. 7) Learn > ABC > ABC Path > Play level 1. 8) Back to the tabs; Stories > The Thirsty Crow > Read to me.
+9) Leave the child: back arrow until the bottom tabs show, "My Jar", tap the child's picture (top left). 10) "Grown-ups", 1234: Players, Tasks, Gifts, Log, More (Family, Settings).
+Optional online account: 11) More > Family. 12) <NUMBER>, "Send code on WhatsApp" (nothing is sent). 13) <CODE>, "Verify". 14) "Keep the saved family" (not "Keep this phone's family"). 15) Demo parent PIN 1203. 16) Family shows invite, Log out, Delete my account. Demo child: house icon, Aru, code 1203.
 ```
 
 Play (App content, Sign in details, 500 characters), number and code in the username and password fields:
 
 ```
-No login needed. 'Set up Star Jar', PIN 1234. '+ Add child': name, date 15 Jan, Save. House icon, tap child, code 1501. Tick a habit; Learn > ABC > ABC Path; Stories > a story > 'Read to me'. Back: My Jar tab, tap child's picture. Optional online: 'Grown-ups' 1234 > More > Family, number above without +91, 'Send code on WhatsApp' (none sent), enter Password code, 'Verify', 'Keep the saved family'; its PIN is 1203.
+No login needed. Children already listed? 'Grown-ups' (PIN 1203) > More > Family > Log out, back arrow. 'Set up Star Jar', PIN 1234. '+ Add child': name, date 15 Jan, Save. House icon, tap child, code 1501. Tick a habit; Learn > ABC > ABC Path; Stories > a story > 'Read to me'. Back arrow, My Jar tab, tap child's picture. Optional online: 'Grown-ups' 1234 > More > Family, number above without +91, 'Send code on WhatsApp' (none sent), Password code, 'Verify', 'Keep the saved family', PIN 1203.
 ```
 
 ## Ads
