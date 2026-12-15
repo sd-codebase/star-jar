@@ -76,45 +76,21 @@ Everything the Play Console asks for, in one place. Keep it in step with the app
 - **Subtitle** (30 max): Learning, stories & habits
 - **Keywords** (100 max): kids,activities,learning,abc,numbers,stories,phonics,rewards,habits,chores,star chart,preschool
 
-## App access / App Review notes (same text in both consoles)
+## App access / App Review notes (tested on the release build, 15 December 2026)
 
-Fill <NUMBER> and <CODE> in the console only; never write them here. The demo account is only for
-the optional online features. App Store: App Review Information, notes = the text below.
+App Store, "Sign-in required" off. Demo number and code go in only in the console, never here.
 
 ```
-No login or account is needed. The whole app works as soon as it is opened.
-
-A. Main features (no account)
-1. Open the app. Tap "Set up Star Jar" (or "Grown-ups" at the bottom).
-2. Create a parent PIN: tap 1 2 3 4. (This PIN is chosen on your device; any 4 digits work.)
-3. On the Players tab tap "+ Add child". Enter a name, pick birthdate 1 January 2021, tap "Save".
-4. Tap the house icon at the top to go back, then tap the child.
-5. Enter the child's code 0101 (day and month of the birthdate).
-6. "My Jar": tap the circle next to a habit, for example "Brushed Teeth", to earn stars. Tap the card
-   at the top to see the rewards road.
-7. "Learn": open any group, for example "ABC", pick an activity and tap "Play level 1".
-8. "Stories": open any story and tap "Read to me".
-9. Parent tools: go to the first screen, tap "Grown-ups", enter 1234. Tabs: Players, Tasks, Gifts,
-   Log, More. "More" then "Settings" has sound, tap limits, PIN and backup.
-
-B. Optional: save and share the family online
-10. In the Parent Zone tap "More", then "Family".
-11. Enter the demo mobile number <NUMBER> and tap "Send code on WhatsApp".
-    This is a demo number: no WhatsApp message is sent.
-12. Enter the code <CODE> and tap "Verify".
-13. If asked which family to keep, choose "Keep the saved family".
-14. The saved demo family has its own parent PIN, 1203 (also the child Aru's code).
-15. "More" then "Family" now shows the family name, co-parent invite, "Log out" and
-    "Delete my account".
-
-The app has no ads, no in-app purchases, no chat, and no analytics or tracking.
+1) Open the app, "Set up Star Jar". 2) Parent PIN 1234. 3) "+ Add child": name; "Pick a date", the 15th in the January shown (Login PIN 1501); Save. 4) House icon, tap the child. 5) Code 1501.
+6) My Jar: tick one habit; tap the jar card for the reward road. 7) Learn > ABC > ABC Path > Play level 1. 8) Back to the tabs; Stories > The Thirsty Crow > Read to me.
+9) Leave the child: bottom tabs, "My Jar", tap the child's picture (top left). 10) "Grown-ups", 1234: Players, Tasks, Gifts, Log, More (Family, Settings).
+Optional online account: 11) More > Family. 12) <NUMBER>, "Send code on WhatsApp" (nothing is sent). 13) <CODE>, "Verify". 14) "Keep the saved family" (not "Keep this phone's family"). 15) Demo parent PIN 1203, child Aru's code 1203. 16) Family shows invite, Log out, Delete my account.
 ```
-
 
 Play (App content, Sign in details, 500 characters), number and code in the username and password fields:
 
 ```
-If a login screen opens: enter number above, 'Send WhatsApp code', enter Password code; 'Parents' PIN 1203. Otherwise no login is needed: 'Set up Star Jar', parent PIN 1234; add child born 1 Jan 2021; house icon, tap child, code 0101; tick a habit, open Learn and Stories; 'Grown-ups' 1234. Optional online: More > Family, number above (no +91), 'Send code on WhatsApp' (none sent), Password code, 'Verify', 'Keep the saved family'; its PIN 1203.
+No login needed. 'Set up Star Jar', PIN 1234. '+ Add child': name, date 15 Jan, Save. House icon, tap child, code 1501. Tick a habit; Learn > ABC > ABC Path; Stories > a story > 'Read to me'. Back: My Jar tab, tap child's picture. Optional online: 'Grown-ups' 1234 > More > Family, number above without +91, 'Send code on WhatsApp' (none sent), enter Password code, 'Verify', 'Keep the saved family'; its PIN is 1203.
 ```
 
 ## Ads
