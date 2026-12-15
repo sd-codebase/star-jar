@@ -58,3 +58,6 @@ Keep them short. Report failures first.
 - Redesign (themes, own drawings, no emojis on screen): plan in `docs/redesign-plan.md`. Check with
   `node mobile/scripts/check-no-emoji.mjs`.
 - Also read `mobile/AGENTS.md` before changing the mobile app.
+- Play upload: never ask the owner to drag the AAB. Serve it with
+  `python3 -I ../jee-neet-adv-mock-tests/mobile/scripts/serve-aab-for-play.py <aab>` and follow the
+  in-page fetch steps in that script, then stop the server.
