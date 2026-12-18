@@ -64,7 +64,9 @@ try {
 
   docs = STORIES.map((s, order) => {
     const counts = narration[s.id];
-    const matches = counts?.length === s.parts.length && s.parts.every((p, i) => sentencesOf(p.text).length === counts[i]);
+    // The narration ends with one more entry when the story has a moral: Mary reads it after the last part.
+    const texts = [...s.parts.map((p) => p.text), ...(s.moral ? [s.moral] : [])];
+    const matches = counts?.length === texts.length && texts.every((t, i) => sentencesOf(t).length === counts[i]);
     if (counts && !matches) console.warn(`! ${s.id}: text and narration differ, so no "Read to me". Run make-story-audio.`);
 
     for (const text of [s.title, ...s.parts.map((p) => p.text)])

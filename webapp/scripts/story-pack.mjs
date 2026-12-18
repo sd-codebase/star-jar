@@ -225,7 +225,9 @@ export async function buildStoryPack(src) {
     const stories = [];
     for (const s of STORIES) {
       const counts = narration[s.id];
-      const matches = counts?.length === s.parts.length && s.parts.every((p, i) => sentencesOf(p.text).length === counts[i]);
+      // The narration may end with one more entry: the moral, read after the last part. The app does not show it yet.
+      const texts = [...s.parts.map((p) => p.text), ...(s.moral ? [s.moral] : [])];
+      const matches = counts?.length === texts.length && texts.every((t, i) => sentencesOf(t).length === counts[i]);
       if (counts && !matches) console.warn(`! ${s.id}: text and narration differ, so no "Read to me". Run make-story-audio.`);
       for (const text of [s.title, ...s.parts.map((p) => p.text)])
         for (const w of text.split(/\s+/)) {
@@ -248,7 +250,7 @@ export async function buildStoryPack(src) {
         shelf: s.shelf,
         cover: Cover ? await layered(Cover, `cover-${s.id}`, true) : null,
         parts,
-        clips: matches ? counts.map((n, p) => Array.from({ length: n }, (_, i) => clip(at("public/audio/stories", s.id, `${p + 1}-${i + 1}.mp3`)))) : null,
+        clips: matches ? counts.slice(0, s.parts.length).map((n, p) => Array.from({ length: n }, (_, i) => clip(at("public/audio/stories", s.id, `${p + 1}-${i + 1}.mp3`)))) : null,
       });
     }
 
