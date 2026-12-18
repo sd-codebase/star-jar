@@ -11,6 +11,7 @@ import { Btn3D, Card, T } from "@/components/ui";
 import { sounds } from "@/lib/fx";
 import { useData, useStore } from "@/lib/store";
 import { fs, tw } from "@/theme";
+import { hasInternet } from "@/lib/api";
 
 /**
  * Plain page around the YouTube iframe. YouTube's own controls (title link, "Watch on YouTube", share,
@@ -184,6 +185,7 @@ export default function VideosScreen() {
   const theme = useTheme();
   const [playing, setPlaying] = useState<string | null>(null);
   const [expanded, setExpanded] = useState(false);
+  const [note, setNote] = useState("");
   const toggle = () => {
     sounds.close();
     setExpanded((e) => !e);
@@ -224,6 +226,11 @@ export default function VideosScreen() {
         {header}
       </View>
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ width: "100%", maxWidth: 640, alignSelf: "center", paddingHorizontal: 16, paddingBottom: 24 }}>
+        {!!note && (
+          <T w={600} style={{ marginBottom: 8, textAlign: "center", color: tw.red600 }}>
+            {note}
+          </T>
+        )}
         {data.videos.length === 0 ? (
           <Card style={{ marginTop: 6, padding: 24, alignItems: "center" }}>
             <T w={600} style={{ fontSize: fs.lg, textAlign: "center" }}>
@@ -236,8 +243,10 @@ export default function VideosScreen() {
               <Pressable
                 key={v.id}
                 accessibilityLabel={v.title}
-                onPress={() => {
+                onPress={async () => {
                   sounds.close();
+                  if (!(await hasInternet())) return setNote("Videos need the internet. You're offline.");
+                  setNote("");
                   setPlaying(v.id);
                 }}
               >

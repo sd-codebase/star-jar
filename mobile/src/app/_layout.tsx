@@ -4,7 +4,8 @@ import { DefaultTheme, Stack, ThemeProvider, usePathname, useRouter } from "expo
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
-import { Pressable, View } from "react-native";
+import { AppState, Pressable, View } from "react-native";
+import { syncNow } from "@/lib/sync";
 import Art, { plain } from "@/art";
 import Animated, { FadeInDown, FadeOutDown } from "react-native-reanimated";
 import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
@@ -42,6 +43,11 @@ export default function RootLayout() {
   }, [offline, router]);
 
   useEffect(() => void load(), []);
+  // Saves the big picture online (only if a number is linked) whenever the app comes back to the front.
+  useEffect(() => {
+    const sub = AppState.addEventListener("change", (s) => s === "active" && void syncNow(true));
+    return () => sub.remove();
+  }, []);
   useEffect(() => {
     if (ready) void SplashScreen.hideAsync();
   }, [ready]);

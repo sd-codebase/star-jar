@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import type { FamilySnapshot, LogResult, MeResponse, VerifyOtpResponse } from "@shared/api-types";
 import type { Activity, AppData, Entry, Kid, Milestone, Settings, Video } from "@shared/types";
-import { clearDemo, DEMO_TOKEN } from "./demo";
+import { adoptSnapshot, DEMO_TOKEN } from "./demo";
 import { api, getToken, RequestError, setToken, setUnauthenticatedHandler } from "./api";
 
 export { uid } from "@shared/uid";
@@ -18,33 +18,27 @@ interface State {
   activeKidId: string | null;
   /** Parent Zone unlocked: the PIN below is held for parent-only requests. */
   parentUnlocked: boolean;
+  /** A verified WhatsApp number is linked, so the family's big picture is kept online. */
+  signedIn: boolean;
 }
 
-export const useStore = create<State>(() => ({ status: "loading", data: null, error: null, activeKidId: null, parentUnlocked: false }));
+export const useStore = create<State>(() => ({ status: "loading", data: null, error: null, activeKidId: null, parentUnlocked: false, signedIn: false }));
 export const useData = () => useStore((s) => s.data);
 const set = useStore.setState;
 const get = useStore.getState;
 
 /** Parent PIN held in memory while the Parent Zone is unlocked; never persisted. */
 let parentPin: string | null = null;
+/** The PIN held while the Parent Zone is open (for requests that need it). */
+export const parentPinOf = () => parentPin;
 function setParentPin(pin: string | null) {
   parentPin = pin;
   set({ parentUnlocked: !!pin });
 }
 
-/** Back to the family kept on this phone: there is no sign-in screen to fall back to. */
-function leaveAccount() {
-  setParentPin(null);
-  pending = null;
-  // The old data stays on screen until the phone's own family has loaded, so no page is torn down.
-  set({ activeKidId: null });
-  // A load already under way finishes first, or it would be handed back instead of a new one.
-  void Promise.resolve(loading).then(load);
-}
-
 setUnauthenticatedHandler(() => {
-  leaveAccount();
-  report(new RequestError(401, "signed_out", ""), "You've been signed out. Your family is saved online: verify your WhatsApp number in Parent Zone, More, Family.");
+  set({ signedIn: false });
+  report(new RequestError(401, "signed_out", ""), "Your online link expired. Everything is still on this phone. Verify your WhatsApp number again in Parent Zone, More, Family to keep it saved online.");
 });
 
 let errorTimer: ReturnType<typeof setTimeout> | undefined;
@@ -64,72 +58,56 @@ let loading: Promise<void> | null = null;
 
 export function load() {
   loading ??= (async () => {
-    // No login: a phone with no account gets a family of its own, kept on the phone.
-    if (!(await getToken())) await setToken(DEMO_TOKEN);
+    // The family is kept on the phone, so this never waits for the internet.
+    const token = await getToken();
+    if (!token) await setToken(DEMO_TOKEN);
+    const signedIn = !!token && token !== DEMO_TOKEN;
     try {
       applySnapshot(await api<FamilySnapshot>("/family"));
+      set({ signedIn });
     } catch (e) {
-      if (!(e instanceof RequestError && e.status === 401)) set({ status: "error", error: (e as Error).message });
+      set({ status: "error", error: (e as Error).message });
+      return;
     }
+    if (signedIn) void migrateAndSync();
   })().finally(() => (loading = null));
   return loading;
 }
 
-export const sendOtp = (phone: string) => api<{ ok: true }>("/auth/send-otp", { body: { phone } });
-
-/** A verified number whose online family is not yet in use on this phone. */
-export interface Online {
-  token: string;
-  family: FamilySnapshot;
-  phoneKids: number;
-}
-
-/**
- * Checks the WhatsApp code and moves this phone to that number's family. When both the phone and the
- * number already have children, nothing changes: the caller asks which to keep, then calls `switchOnline`.
- */
-export async function verifyOtp(phone: string, otp: string): Promise<Online | null> {
-  const res = await api<VerifyOtpResponse>("/auth/verify-otp", { body: { phone, otp } });
-  if (!res.token) throw new Error("Login failed. Please try again.");
-  const online = { token: res.token, family: await api<FamilySnapshot>("/family", { token: res.token }), phoneKids: get().data!.kids.length };
-  const saved = online.family;
-  if (online.phoneKids && saved.kids.length) return online;
-  // A brand-new online family takes this phone's tasks, gifts and parent PIN along.
-  const brandNew = !saved.kids.length && !saved.settings.hasParentPin;
-  await switchOnline(online, brandNew || (!!online.phoneKids && !saved.kids.length) ? "phone" : "online");
-  return null;
-}
-
-/** Signs this phone in, keeping either the online family or the one on the phone (copied online). */
-export async function switchOnline(online: Online, keep: "online" | "phone") {
-  if (keep === "phone") {
-    await flushFamily();
-    const mine = await api<AppData>("/family/export", { pin: parentPin });
+/** An update from the old app: a family that lived only online is copied onto the phone once (needs the internet), then synced. */
+async function migrateAndSync() {
+  const { syncMeta } = await import("./demo");
+  const { syncNow } = await import("./sync");
+  if (!syncMeta().syncedAt) {
     try {
-      await api("/family/import", { body: mine, pin: parentPin, token: online.token });
-    } catch (e) {
-      if (e instanceof RequestError && e.code === "parent_pin") throw new Error("This number's family has its own parent PIN. Set this phone's parent PIN to the same one (More, Settings) and try again.");
-      throw e;
+      applySnapshot(adoptSnapshot(await api<FamilySnapshot>("/family", { remote: true })));
+    } catch {
+      return;
     }
   }
-  await setToken(online.token);
-  clearDemo();
-  // The online family may have its own parent PIN, so the Parent Zone asks again.
-  setParentPin(null);
-  pending = null;
-  await load();
+  void syncNow(true);
 }
 
-/** Drops a sign-in that was not used. */
-export const cancelOnline = (online: Online) => void api("/auth/logout", { method: "POST", token: online.token }).catch(() => {});
+export const sendOtp = (phone: string) => api<{ ok: true }>("/auth/send-otp", { body: { phone } });
 
+/** Checks the WhatsApp code. Only then is anything created online: the phone is linked and the first sync runs. */
+export async function verifyOtp(phone: string, otp: string) {
+  const res = await api<VerifyOtpResponse>("/auth/verify-otp", { body: { phone, otp } });
+  if (!res.token) throw new Error("Login failed. Please try again.");
+  await setToken(res.token);
+  set({ signedIn: true });
+  const { syncNow } = await import("./sync");
+  await syncNow(true, { first: true });
+}
+
+/** Unlinks this phone. Everything stays on the phone; the copy online is kept. */
 export async function logout() {
   await api("/auth/logout", { method: "POST" }).catch(() => {});
-  await setToken(null);
-  leaveAccount();
+  await setToken(DEMO_TOKEN);
+  set({ signedIn: false });
 }
 
-/** Permanently deletes this parent's account (and the family, if they're its only parent). */
+/** Permanently deletes this parent's account (and the online copy, if they're its only parent). The phone keeps its data. */
 export async function deleteAccount() {
   try {
     await api("/me", { method: "DELETE", pin: parentPin });
@@ -137,23 +115,25 @@ export async function deleteAccount() {
     report(e);
     return false;
   }
-  await setToken(null);
-  clearDemo();
-  leaveAccount();
+  await setToken(DEMO_TOKEN);
+  set({ signedIn: false });
   return true;
 }
 
 export const getMe = () => api<MeResponse>("/me");
 
-export function updateMyName(name: string) {
-  return run(async () => {
+export async function updateMyName(name: string) {
+  try {
     await api("/me", { method: "PATCH", body: { name } });
-    return api<FamilySnapshot>("/family");
-  });
+    return true;
+  } catch (e) {
+    report(e);
+    return false;
+  }
 }
 
-/** True for the on-phone family: there is no account, co-parent or server behind it. */
-export const useDemo = () => useStore((s) => s.data?.family.id === "demo");
+/** True while no WhatsApp number is linked: nothing of this family is kept online. */
+export const useDemo = () => useStore((s) => !s.signedIn);
 
 /* ---------------- Parent PIN ---------------- */
 
@@ -259,10 +239,26 @@ export const deleteKid = (id: string) => run(parent(`/kids/${id}`, "DELETE"));
 export const setGiftGiven = (kidId: string, milestoneId: string, given: boolean) =>
   run(parent(`/kids/${kidId}/gifts/${encodeURIComponent(milestoneId)}`, "PUT", { given }));
 export const resetFamily = (scope: "stars" | "everything") => run(parent("/family/reset", "POST", { scope }));
-export const inviteParent = (phone: string) => run(parent("/family/invites", "POST", { phone }));
-export const revokeInvite = (id: string) => run(parent(`/family/invites/${id}`, "DELETE"));
-export const removeMember = (id: string) => run(parent(`/family/members/${id}`, "DELETE"));
-export const acceptInvite = (id: string) => run(() => api<FamilySnapshot>(`/invites/${id}/accept`, { method: "POST" }));
+/* Co-parents live on the server, so these need the internet and never touch the phone's own copy. */
+async function online<T>(fn: () => Promise<T>): Promise<T | null> {
+  try {
+    return await fn();
+  } catch (e) {
+    report(e);
+    return null;
+  }
+}
+export const fetchRemote = () => online(() => api<FamilySnapshot>("/family", { remote: true }));
+export const inviteParent = (phone: string) => online(parent("/family/invites", "POST", { phone }));
+export const revokeInvite = (id: string) => online(parent(`/family/invites/${id}`, "DELETE"));
+export const removeMember = (id: string) => online(parent(`/family/members/${id}`, "DELETE"));
+export async function acceptInvite(id: string) {
+  const ok = await online(() => api<FamilySnapshot>(`/invites/${id}/accept`, { method: "POST" }));
+  if (!ok) return null;
+  const { syncNow } = await import("./sync");
+  await syncNow(true);
+  return ok;
+}
 
 /** Remove an accidental entry. The kid screen passes the PIN it just asked for; the Parent Zone uses the unlocked one. */
 export const removeEntry = (entryId: string, pin = parentPin) => run(() => api<FamilySnapshot>(`/entries/${entryId}`, { method: "DELETE", pin }));
@@ -309,14 +305,6 @@ export async function giveBonus(kidId: string, points: number) {
 /* ---------------- Backup ---------------- */
 
 export const exportJsonData = () => api<AppData>("/family/export", { pin: parentPin });
-
-/** The family as the phone holds it now (for a backup when there is no internet). The parent PIN is not in it. */
-export function snapshotAsBackup(): AppData {
-  const d = get().data;
-  if (!d) throw new Error("Nothing to back up yet.");
-  const { hasParentPin: _h, ...settings } = d.settings;
-  return structuredClone({ version: 1, kids: d.kids, activities: d.activities, milestones: d.milestones, entries: d.entries, settings: { ...settings, parentPin: null } }) as AppData;
-}
 
 /** Checks the text is a backup, replaces the family with it, and returns the parsed file. */
 export async function importJsonData(text: string) {

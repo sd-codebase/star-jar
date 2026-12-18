@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { Alert, TextInput, View } from "react-native";
+import { TextInput, View } from "react-native";
 import LegalLinks from "@/components/LegalLinks";
 import { Btn, T } from "@/components/ui";
-import { cancelOnline, sendOtp, switchOnline, verifyOtp, type Online } from "@/lib/store";
+import { sendOtp, verifyOtp } from "@/lib/store";
 import { useTheme } from "@/lib/theme";
 import { font, fs, tw } from "@/theme";
 
@@ -15,8 +15,6 @@ export default function ConnectFamily() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [resendIn, setResendIn] = useState(0);
-  /** Both this phone and the number have children: the parent picks one. */
-  const [choice, setChoice] = useState<Online | null>(null);
 
   useEffect(() => {
     if (resendIn <= 0) return;
@@ -44,8 +42,7 @@ export default function ConnectFamily() {
       setResendIn(30);
     });
 
-  const verify = () => attempt(async () => setChoice(await verifyOtp(phone, otp)));
-  const keep = (which: "online" | "phone") => attempt(() => switchOnline(choice!, which));
+  const verify = () => attempt(() => verifyOtp(phone, otp));
 
   const input = {
     borderRadius: 12,
@@ -59,52 +56,13 @@ export default function ConnectFamily() {
     fontFamily: font[400],
   } as const;
 
-  if (choice)
-    return (
-      <View style={{ gap: 12 }}>
-        <T w={700} style={{ fontSize: fs["2xl"] }}>
-          Which family do you want to keep?
-        </T>
-        <T style={{ fontSize: fs.sm, color: th.ink }}>
-          Saved on +91 {phone}: {choice.family.kids.map((k) => k.name).join(", ")}. On this phone: {choice.phoneKids} {choice.phoneKids === 1 ? "child" : "children"}. They can&apos;t be mixed.
-        </T>
-        <Btn bg={tw.green500} label="Keep the saved family" disabled={busy} onPress={() => void keep("online")} />
-        <Btn
-          bg={tw.orange500}
-          label="Keep this phone's family"
-          disabled={busy}
-          onPress={() =>
-            Alert.alert("Replace the saved family?", "Its children and stars are erased, for co-parents too. This can't be undone.", [
-              { text: "Cancel", style: "cancel" },
-              { text: "Replace", style: "destructive", onPress: () => void keep("phone") },
-            ])
-          }
-        />
-        <Btn
-          bg={tw.slate400}
-          label="Cancel"
-          disabled={busy}
-          onPress={() => {
-            cancelOnline(choice);
-            setChoice(null);
-            setSent(false);
-          }}
-        />
-        {!!error && (
-          <T w={600} style={{ color: tw.red600 }}>
-            {error}
-          </T>
-        )}
-      </View>
-    );
-
   return (
     <View style={{ gap: 12 }}>
       <T w={700} style={{ fontSize: fs["2xl"] }}>
         Save your family online
       </T>
       <T style={{ fontSize: fs.sm, color: th.ink }}>
-        Optional. Verify your WhatsApp number to keep your kids and stars safe, get them back on a new phone and share them with a co-parent. Used Star Jar before? Verify the same number.
+        Everything works without the internet and stays on this phone. To keep your children&apos;s stars safe if you lose or change this phone, save them online with your WhatsApp number. Only totals, treasures and settings go online, not the daily log. Used Star Jar before? Verify the same number.
       </T>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
         <T w={700} style={{ fontSize: fs.xl }}>

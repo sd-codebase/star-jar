@@ -8,6 +8,8 @@ export const API_URL: string = (Constants.expoConfig?.extra?.apiUrl as string) ?
 const TOKEN_KEY = "starjar.session";
 const REQUEST_TIMEOUT_MS = 20_000;
 let token: string | null | undefined;
+/** Paths that need the server. Everything else is answered on the phone. */
+const ONLINE = ["/auth", "/me", "/family/sync", "/family/invites", "/family/members", "/invites"];
 
 export async function getToken() {
   if (token === undefined) token = await SecureStore.getItemAsync(TOKEN_KEY).catch(() => null);
@@ -34,11 +36,13 @@ let onUnauthenticated: () => void = () => {};
 export const setUnauthenticatedHandler = (fn: () => void) => void (onUnauthenticated = fn);
 
 /** JSON call to the Next.js API. Each authenticated call also keeps the 30-day session alive. */
-export async function api<T>(path: string, opts: { method?: string; body?: unknown; pin?: string | null; token?: string } = {}): Promise<T> {
+export async function api<T>(path: string, opts: { method?: string; body?: unknown; pin?: string | null; token?: string; remote?: boolean } = {}): Promise<T> {
   const t = opts.token ?? (await getToken());
-  // The on-phone family answers everything except sign-in, which is how it moves online.
-  const local = t === DEMO_TOKEN;
-  if (local && !path.startsWith("/auth/")) return demoApi<T>(path, opts);
+  // The family lives on the phone and answers everything itself. Only these go to the server: signing in,
+  // keeping the big picture online (sync), and the co-parent and account pages.
+  const local = t === DEMO_TOKEN || !t;
+  if (!opts.remote && !ONLINE.some((p) => path === p || path.startsWith(`${p}/`))) return demoApi<T>(path, opts);
+  if (local && !path.startsWith("/auth/")) throw new RequestError(401, "signed_out", "Verify your WhatsApp number first (Parent Zone, More, Family).");
   const headers: Record<string, string> = { "x-client": "mobile", Accept: "application/json" };
   if (t && !local) headers.Authorization = `Bearer ${t}`;
   if (opts.body !== undefined) headers["Content-Type"] = "application/json";
@@ -70,4 +74,18 @@ export async function api<T>(path: string, opts: { method?: string; body?: unkno
     throw new RequestError(res.status, json?.error?.code ?? "error", json?.error?.message ?? "Something went wrong.");
   }
   return json as T;
+}
+
+/** True when the server can be reached: a short check before anything that needs the internet (videos, sign-in). */
+export async function hasInternet() {
+  const abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), 5000);
+  try {
+    await fetch(`${API_URL}/api/games`, { method: "HEAD", signal: abort.signal });
+    return true;
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
 }

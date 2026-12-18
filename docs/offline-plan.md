@@ -1,4 +1,4 @@
-# Offline-first plan (draft, nothing built yet)
+# Offline-first plan (built 18 Dec; not yet released in an app build)
 
 Goal: the app is fully usable with no internet, after install. The phone is the home of the data.
 The internet (the server) is an optional backup that a parent chooses.
@@ -36,6 +36,22 @@ The internet (the server) is an optional backup that a parent chooses.
   number is asked for, and no family is created on the server until the WhatsApp code is verified. This is
   how Parent Zone > Family already works (send code, verify, only then the family is made online), so the
   sync button must start from that same step and never send data before it.
+
+## Decisions (18 Dec, owner)
+
+1. Daily log stays on the phone only. 2. Delete the old daily logs on the server: after the new app is live and a
+database backup is taken (not done yet). 3. Larger total wins; "Use this phone's numbers" resets the server.
+4. Nudge only in Parent Zone > More > Family (home screen is fully offline). 5. Automatic sync: yes.
+
+## What is built
+
+- Phone: the family is always answered from the phone's own file (`lib/demo.ts`, `lib/api.ts`). Only sign-in,
+  `/family/sync`, co-parent and account pages use the server. `lib/sync.ts` runs the sync (button, app start,
+  app back in front, at most every 5 min when quiet). Offline shows "You're offline. ...".
+- Server: `POST /api/family/sync` (deployed). Merge as above; old daily logs are not touched yet.
+- Update from the old app: a family that lived online is copied onto the phone once, then synced.
+- Tested on iOS simulator against a local server: verify, first sync, offline message. Not tested: Android,
+  update-from-1.2.0 with a real signed-in family, two phones.
 
 ## Changes, in order
 

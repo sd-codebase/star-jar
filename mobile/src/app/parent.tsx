@@ -27,7 +27,9 @@ import {
   deleteAccount,
   deleteKid,
   enterParentZone,
+  fetchRemote,
   flushFamily,
+  parentPinOf,
   getMe,
   giveBonus,
   inviteParent,
@@ -48,6 +50,7 @@ import {
   useDemo,
   useStore,
 } from "@/lib/store";
+import { syncNow, useSync } from "@/lib/sync";
 import { fs, tw } from "@/theme";
 
 type AppData = FamilySnapshot;
@@ -771,16 +774,52 @@ function LogTab({ data }: { data: AppData }) {
 function FamilyTab({ data }: { data: AppData }) {
   const th = useTheme();
   const [phone, setPhone] = useState("");
-  const [myName, setMyName] = useState(data.me.name);
+  const [remote, setRemote] = useState<FamilySnapshot | null>(null);
+  const [myName, setMyName] = useState("");
   const [me, setMe] = useState<MeResponse | null>(null);
   const [msg, setMsg] = useState("");
+  const sync = useSync();
 
   useEffect(() => {
+    void fetchRemote().then((r) => {
+      if (r) {
+        setRemote(r);
+        setMyName(r.me.name);
+      }
+    });
     getMe().then(setMe, () => {});
   }, []);
 
+  const members = remote?.members ?? [];
+  const invites = remote?.invites ?? [];
+  const mine = remote?.me;
+
   return (
     <View style={{ gap: 24 }}>
+      <View>
+        <H2>Save online</H2>
+        <T style={{ fontSize: fs.sm, color: th.ink }}>
+          Everything is kept on this phone first, so the app works with no internet. Saving online keeps each child&apos;s total stars, treasures and your settings safe. The daily log stays only on this phone.
+        </T>
+        <T style={{ marginTop: 6, fontSize: fs.sm, color: th.soft }}>{sync.at ? `Last saved online: ${new Date(sync.at).toLocaleString()}` : "Not saved online yet."}</T>
+        <View style={{ marginTop: 8, flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+          <Btn bg={tw.green500} label={sync.busy ? "Saving…" : "Sync data to the server"} disabled={sync.busy} onPress={() => void syncNow(false, { pin: parentPinOf() })} />
+          <Btn
+            bg={tw.orange500}
+            label="Use this phone's numbers"
+            disabled={sync.busy}
+            onPress={async () => {
+              if (await confirm("Replace the online copy with this phone?", "The online totals, treasures and settings are overwritten by what is on this phone.")) void syncNow(false, { reset: true, pin: parentPinOf() });
+            }}
+          />
+        </View>
+        {!!sync.error && (
+          <T w={600} style={{ marginTop: 8, color: tw.red600 }}>
+            {sync.error}
+          </T>
+        )}
+      </View>
+
       <View>
         <H2>Family</H2>
         <T w={600} style={{ marginTop: 8 }}>
@@ -792,7 +831,7 @@ function FamilyTab({ data }: { data: AppData }) {
         </T>
         <View style={{ flexDirection: "row", gap: 8 }}>
           <Input style={{ flex: 1 }} maxLength={40} value={myName} onChangeText={setMyName} />
-          <Btn bg={tw.green500} label="Save" disabled={!myName.trim() || myName.trim() === data.me.name} onPress={() => void updateMyName(myName.trim())} />
+          <Btn bg={tw.green500} label="Save" disabled={!remote || !myName.trim() || myName.trim() === mine?.name} onPress={() => void updateMyName(myName.trim())} />
         </View>
       </View>
 
@@ -800,35 +839,35 @@ function FamilyTab({ data }: { data: AppData }) {
         <H2>Parents</H2>
         <T style={{ fontSize: fs.sm, color: th.ink }}>Everyone here sees the same kids and stars, and shares the parent PIN.</T>
         <View style={{ marginTop: 8, gap: 8 }}>
-          {data.members.map((m) => (
+          {members.map((m) => (
             <View key={m.id} style={{ flexDirection: "row", alignItems: "center", gap: 12, borderRadius: 16, backgroundColor: th.bg, padding: 8 }}>
               <Art name="people" size={34} />
               <View style={{ flex: 1, minWidth: 0 }}>
                 <T>
-                  <T w={700}>{m.name || "Parent"}</T> {m.id === data.me.id && <T style={{ fontSize: fs.sm, color: th.soft }}>(you)</T>}
+                  <T w={700}>{m.name || "Parent"}</T> {m.id === mine?.id && <T style={{ fontSize: fs.sm, color: th.soft }}>(you)</T>}
                 </T>
                 <T style={{ fontSize: fs.sm, color: th.soft }}>+91 {m.phone}</T>
               </View>
-              {m.id !== data.me.id && (
+              {m.id !== mine?.id && (
                 <Btn
                   bg={tw.red400}
                   label="Delete"
                   style={{ paddingHorizontal: 12 }}
                   onPress={async () => {
-                    if (await confirm(`Remove ${m.name || m.phone} from this family?`)) void removeMember(m.id);
+                    if (await confirm(`Remove ${m.name || m.phone} from this family?`)) setRemote((await removeMember(m.id)) ?? remote);
                   }}
                 />
               )}
             </View>
           ))}
-          {data.invites.map((i) => (
+          {invites.map((i) => (
             <View key={i.id} style={{ flexDirection: "row", alignItems: "center", gap: 12, borderRadius: 16, borderWidth: 2, borderStyle: "dashed", borderColor: th.line, padding: 8 }}>
               <Art emoji="✉️" size={34} />
               <View style={{ flex: 1, minWidth: 0 }}>
                 <T w={700}>+91 {i.phone}</T>
                 <T style={{ fontSize: fs.sm, color: th.soft }}>Invited · joins when they verify this number</T>
               </View>
-              <Btn bg={tw.slate400} label="Cancel" style={{ paddingHorizontal: 12 }} onPress={() => void revokeInvite(i.id)} />
+              <Btn bg={tw.slate400} label="Cancel" style={{ paddingHorizontal: 12 }} onPress={async () => setRemote((await revokeInvite(i.id)) ?? remote)} />
             </View>
           ))}
         </View>
@@ -844,7 +883,9 @@ function FamilyTab({ data }: { data: AppData }) {
             label="Invite"
             disabled={phone.replace(/\D/g, "").length !== 10}
             onPress={async () => {
-              if (await inviteParent(phone)) {
+              const r = await inviteParent(phone);
+              if (r) {
+                setRemote(r);
                 setMsg(`Invited +91 ${phone}. Ask them to verify that WhatsApp number in Parent Zone, More, Family.`);
                 setPhone("");
               }
@@ -884,17 +925,17 @@ function FamilyTab({ data }: { data: AppData }) {
 
       <View>
         <H2>Account</H2>
-        <T style={{ fontSize: fs.sm, color: th.ink }}>Verified as +91 {data.me.phone}. After 30 days away you&apos;ll be asked to verify again. Logging out leaves the saved family safe online.</T>
+        <T style={{ fontSize: fs.sm, color: th.ink }}>Verified as +91 {mine?.phone ?? "…"}. After 30 days away you&apos;ll be asked to verify again. Logging out keeps everything on this phone and the saved copy online.</T>
         <View style={{ marginTop: 8, flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
           <Btn bg={tw.slate500} label="Log out" onPress={() => void logout()} />
           <Btn
             bg={tw.red600}
             label="Delete my account"
             onPress={async () => {
-              const alone = data.members.length <= 1;
+              const alone = members.length <= 1;
               const ok = await confirm(
                 alone ? "Delete your account and ALL family data?" : "Delete your account?",
-                alone ? "Kids, stars and history are erased. This can't be undone." : "You'll leave this family; your co-parents keep the kids and their stars. This can't be undone.",
+                alone ? "The online copy is erased. This phone keeps its own data. This can't be undone." : "You'll leave this family; your co-parents keep the kids and their stars. This can't be undone.",
               );
               if (ok) void deleteAccount();
             }}
@@ -936,7 +977,7 @@ function SettingsTab({ data }: { data: AppData }) {
       if (picked.canceled) return;
       if (!(await confirm("Replace ALL current data with this backup?", useStore.getState().data?.family.id === "demo" ? "What is on this phone now will be lost." : "Co-parents will see the change too."))) return;
       setMsg("Restoring…");
-      await restoreBackup(await new File(picked.assets[0].uri).text());
+      await restoreBackup(await new File(picked.assets[0].uri).text(), parentPinOf());
       setMsg("Backup restored!");
     } catch (err) {
       setMsg(`${(err as Error).message}`);
