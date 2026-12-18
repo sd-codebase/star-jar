@@ -975,7 +975,7 @@ function SettingsTab({ data }: { data: AppData }) {
     try {
       const picked = await DocumentPicker.getDocumentAsync({ type: ["application/json", "text/plain", "*/*"], copyToCacheDirectory: true });
       if (picked.canceled) return;
-      if (!(await confirm("Replace ALL current data with this backup?", useStore.getState().data?.family.id === "demo" ? "What is on this phone now will be lost." : "Co-parents will see the change too."))) return;
+      if (!(await confirm("Replace ALL current data with this backup?", useStore.getState().signedIn ? "What is on this phone now will be lost, and the online copy is replaced too, for co-parents as well." : "What is on this phone now will be lost."))) return;
       setMsg("Restoring…");
       await restoreBackup(await new File(picked.assets[0].uri).text(), parentPinOf());
       setMsg("Backup restored!");
@@ -1036,7 +1036,7 @@ function SettingsTab({ data }: { data: AppData }) {
       <View>
         <H2>Backup</H2>
         <T style={{ fontSize: fs.sm, color: th.ink }}>
-          {demo ? "Your family's data is kept only on this phone, and is lost if you remove the app. Download a backup to keep a copy." : "Your family's data is saved online and shared with co-parents. Moving from the old Star Jar website? Download a backup there, then restore it here."}
+          {demo ? "Your family's data is kept only on this phone, and is lost if you remove the app. Download a backup to keep a copy." : "Your family is on this phone, and each child's totals and your settings are also saved online. The daily history is only on this phone, so a backup keeps a full copy. Moving from the old Star Jar website? Download a backup there, then restore it here."}
         </T>
         <View style={{ marginTop: 8, flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
           <Btn bg={tw.blue500} label="Download backup" onPress={() => void download()} />
