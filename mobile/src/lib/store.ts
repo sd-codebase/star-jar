@@ -308,12 +308,18 @@ export async function giveBonus(kidId: string, points: number) {
 
 /* ---------------- Backup ---------------- */
 
-export async function exportJson() {
-  const data = await api<AppData>("/family/export", { pin: parentPin });
-  return JSON.stringify(data, null, 2);
+export const exportJsonData = () => api<AppData>("/family/export", { pin: parentPin });
+
+/** The family as the phone holds it now (for a backup when there is no internet). The parent PIN is not in it. */
+export function snapshotAsBackup(): AppData {
+  const d = get().data;
+  if (!d) throw new Error("Nothing to back up yet.");
+  const { hasParentPin: _h, ...settings } = d.settings;
+  return structuredClone({ version: 1, kids: d.kids, activities: d.activities, milestones: d.milestones, entries: d.entries, settings: { ...settings, parentPin: null } }) as AppData;
 }
 
-export async function importJson(text: string) {
+/** Checks the text is a backup, replaces the family with it, and returns the parsed file. */
+export async function importJsonData(text: string) {
   let parsed: unknown;
   try {
     parsed = JSON.parse(text);
@@ -325,4 +331,5 @@ export async function importJson(text: string) {
     throw new Error("This file doesn't look like a Star Jar backup.");
   }
   applySnapshot(await api<FamilySnapshot>("/family/import", { body: parsed, pin: parentPin }));
+  return parsed as { phone?: unknown };
 }

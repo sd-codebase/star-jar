@@ -15,6 +15,7 @@ import { youtubeId, youtubeThumb } from "@shared/youtube";
 import Art, { Icon, noEmoji, plain } from "@/art";
 import { PageHeader, RoundButton } from "@/components/page";
 import PicturePicker, { BADGE_PICTURES, TASK_PICTURES } from "@/components/PicturePicker";
+import { makeBackup, restoreBackup } from "@/lib/backup";
 import ConnectFamily from "@/components/ConnectFamily";
 import LegalLinks from "@/components/LegalLinks";
 import PinPad from "@/components/PinPad";
@@ -26,11 +27,9 @@ import {
   deleteAccount,
   deleteKid,
   enterParentZone,
-  exportJson,
   flushFamily,
   getMe,
   giveBonus,
-  importJson,
   inviteParent,
   lockParent,
   logActivity,
@@ -921,7 +920,7 @@ function SettingsTab({ data }: { data: AppData }) {
 
   const download = async () => {
     try {
-      const json = await exportJson();
+      const json = await makeBackup();
       const file = new File(Paths.cache, `star-jar-backup-${new Date().toISOString().slice(0, 10)}.json`);
       file.create({ overwrite: true });
       file.write(json);
@@ -937,7 +936,7 @@ function SettingsTab({ data }: { data: AppData }) {
       if (picked.canceled) return;
       if (!(await confirm("Replace ALL current data with this backup?", useStore.getState().data?.family.id === "demo" ? "What is on this phone now will be lost." : "Co-parents will see the change too."))) return;
       setMsg("Restoring…");
-      await importJson(await new File(picked.assets[0].uri).text());
+      await restoreBackup(await new File(picked.assets[0].uri).text());
       setMsg("Backup restored!");
     } catch (err) {
       setMsg(`${(err as Error).message}`);

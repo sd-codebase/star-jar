@@ -54,3 +54,16 @@ export function useTheme(): Theme {
   const picked = useChoices((s) => s.picked);
   return THEMES[picked[kid] ?? picked[""] ?? "candy"] ?? THEMES.candy;
 }
+
+export const exportThemes = () => useChoices.getState().picked;
+
+export function importThemes(picked: Record<string, ThemeName> | undefined) {
+  if (!picked || typeof picked !== "object") return;
+  const ok = Object.fromEntries(Object.entries(picked).filter(([, v]) => v in THEMES)) as Record<string, ThemeName>;
+  useChoices.setState({ picked: ok });
+  try {
+    file.write(JSON.stringify(ok));
+  } catch {
+    // No room: kept for this visit.
+  }
+}

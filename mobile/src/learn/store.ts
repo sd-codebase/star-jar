@@ -169,3 +169,28 @@ export function markRead(child: string, story: string) {
 
 /** Every child's stars, by child id. */
 export const useProgressOf = () => useProgressStore((s) => s.all);
+
+// ---------- Backup of what lives only on this phone ----------
+
+export type PhoneBackup = { progress: Record<string, Progress>; children: Child[]; reading: Reading };
+
+export const exportPhoneData = (): PhoneBackup => ({
+  progress: useProgressStore.getState().all,
+  children: useAdded.getState().added,
+  reading: useReading.getState(),
+});
+
+/** Puts a backup's play stars, favourites, added children and reader settings back. Ignores anything odd. */
+export function importPhoneData(p: Partial<PhoneBackup> | undefined) {
+  if (!p || typeof p !== "object") return;
+  if (p.progress && typeof p.progress === "object") {
+    useProgressStore.setState({ all: p.progress });
+    try {
+      file.write(JSON.stringify(p.progress));
+    } catch {
+      // No room: kept for this visit.
+    }
+  }
+  if (Array.isArray(p.children)) saveAdded(p.children.filter((c) => c && typeof c.id === "string" && typeof c.name === "string"));
+  if (p.reading && typeof p.reading === "object") setReading({ ...p.reading });
+}
