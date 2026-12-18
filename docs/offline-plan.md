@@ -28,6 +28,15 @@ The internet (the server) is an optional backup that a parent chooses.
 | Sign-in | needed to see the family online | only needed to back up and restore |
 | Two phones, one family | both see the same live data | both can sync the summary; the log is per phone (see decision 1) |
 
+## Owner's answers (18 Dec)
+
+- **Offline message.** Any call to the server that cannot reach it shows one plain message: "You're offline.
+  Connect to the internet and try again." Done in `mobile/src/lib/api.ts` (every online call goes through it).
+- **WhatsApp verification before anything goes to the server.** Saving to the server is the only reason a
+  number is asked for, and no family is created on the server until the WhatsApp code is verified. This is
+  how Parent Zone > Family already works (send code, verify, only then the family is made online), so the
+  sync button must start from that same step and never send data before it.
+
 ## Changes, in order
 
 1. **Local store for the signed-in family.** Move the signed-in family onto the same on-phone store as the

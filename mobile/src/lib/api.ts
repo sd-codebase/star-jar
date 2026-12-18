@@ -56,7 +56,7 @@ export async function api<T>(path: string, opts: { method?: string; body?: unkno
       signal: abort.signal,
     });
   } catch {
-    throw new RequestError(0, "offline", "Can't reach Star Jar. Check your internet connection.");
+    throw new RequestError(0, "offline", "You're offline. Connect to the internet and try again.");
   } finally {
     clearTimeout(timer);
   }
