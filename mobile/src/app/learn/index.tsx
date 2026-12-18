@@ -1,5 +1,5 @@
 import { useFocusEffect, useRouter } from "expo-router";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Pressable, ScrollView, View, useWindowDimensions } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -8,7 +8,7 @@ import Art, { Icon } from "@/art";
 import { PageHeader, RoundButton, TabBar } from "@/components/page";
 import { useTheme } from "@/lib/theme";
 import { Stars, T } from "@/components/ui";
-import { BAND_LABEL, useActivities, useBand } from "@/learn/ages";
+import { syncGameAges, useActivities, useAllActivities } from "@/learn/ages";
 import { Cards, GroupIcon, UiIcon } from "@/learn/screens";
 import { play, setReading, useAdded, useChild, useChildren, useProgress, useReading } from "@/learn/store";
 import { useStore } from "@/lib/store";
@@ -23,14 +23,15 @@ export default function LearnHome() {
   const { progress, favorites } = useProgress();
   const several = useChildren().length > 1;
   const sound = useReading((s) => s.sound);
-  const [view, setView] = useState<"all" | "fav">("all");
+  const [view, setView] = useState<"mine" | "all" | "fav">("mine");
   const { width } = useWindowDimensions();
   // With several children and none chosen in Star Jar, ask who is playing.
   const chosen = useStore((s) => s.activeKidId);
   const ask = several && !chosen;
   const current = child.id;
   const mine = useActivities();
-  const band = useBand();
+  const every = useAllActivities();
+  useEffect(() => void syncGameAges(), []);
   // The same stars as on the child's jar page; stars from activities are counted on their own line.
   const jar = useStore((s) => (s.data?.kids.some((k) => `sj-${k.id}` === current) ? jarTotal(s.data.entries.filter((e) => `sj-${e.kidId}` === current)) : null));
   const learned = totalStars(progress);
@@ -44,8 +45,9 @@ export default function LearnHome() {
   );
   const tile = (width - 32 - 12) / 2;
   const t = useTheme();
-  const fav = favorites.flatMap((id) => mine.find((a) => a.id === id) ?? []);
-  const chip = (v: "all" | "fav", label: string) => (
+  const shown = view === "all" ? every : mine;
+  const fav = favorites.flatMap((id) => every.find((a) => a.id === id) ?? []);
+  const chip = (v: "mine" | "all" | "fav", label: string) => (
     <Pressable key={v} accessibilityState={{ selected: view === v }} onPress={() => setView(v)} style={{ borderRadius: 999, paddingHorizontal: 18, paddingVertical: 8, borderWidth: 2, borderColor: view === v ? t.main : t.line, backgroundColor: view === v ? t.main : t.card }}>
       <T w={700} style={{ fontSize: 15, color: view === v ? t.onMain : t.ink }}>{label}</T>
     </Pressable>
@@ -56,7 +58,7 @@ export default function LearnHome() {
       <View style={{ paddingHorizontal: 16, paddingTop: insets.top + 8, paddingBottom: 10, gap: 12 }}>
         <PageHeader
           title={`Hi ${child.name}!`}
-          subtitle={[band && BAND_LABEL[band], jar !== null && learned ? `${learned} play stars` : null].filter(Boolean).join(" · ") || (several ? "Tap to change child" : undefined)}
+          subtitle={[jar !== null && learned ? `${learned} play stars` : null].filter(Boolean).join(" · ") || (several ? "Tap to change child" : undefined)}
           onBack={chosen ? undefined : () => router.replace("/")}
           left={
             <RoundButton label="Who is playing" onPress={() => several && router.push("/learn/who")}>
@@ -73,6 +75,7 @@ export default function LearnHome() {
         </PageHeader>
         <View style={{ flexDirection: "row", gap: 8 }}>
           {chip("all", "All")}
+          {chip("mine", "My")}
           {chip("fav", `Favourites${fav.length ? ` ${fav.length}` : ""}`)}
         </View>
       </View>
@@ -89,11 +92,11 @@ export default function LearnHome() {
           )
         ) : (
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 12 }}>
-            {GROUPS.filter((g) => mine.some((a) => a.group === g.id)).map((g, i) => {
-              const list = mine.filter((a) => a.group === g.id);
+            {GROUPS.filter((g) => shown.some((a) => a.group === g.id)).map((g, i) => {
+              const list = shown.filter((a) => a.group === g.id);
               return (
                 <Animated.View key={g.id} entering={FadeInDown.delay(i * 50)} style={{ width: tile }}>
-                  <Pressable onPress={() => router.push(`/learn/group/${g.id}`)} style={({ pressed }) => ({ flexGrow: 1, alignItems: "center", gap: 2, padding: 12, borderRadius: 22, borderBottomWidth: 6, borderColor: g.color, backgroundColor: t.card, transform: [{ scale: pressed ? 0.96 : 1 }] })}>
+                  <Pressable onPress={() => router.push(view === "all" ? `/learn/group/${g.id}?all=1` : `/learn/group/${g.id}`)} style={({ pressed }) => ({ flexGrow: 1, alignItems: "center", gap: 2, padding: 12, borderRadius: 22, borderBottomWidth: 6, borderColor: g.color, backgroundColor: t.card, transform: [{ scale: pressed ? 0.96 : 1 }] })}>
                     <GroupIcon id={g.id} size={80} />
                     <T w={700} style={{ fontSize: 16, textAlign: "center" }}>{g.title}</T>
                     <T w={600} style={{ fontSize: 12, color: t.soft }}>{list.length === 1 ? "1 activity" : `${list.length} activities`}</T>

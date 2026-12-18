@@ -7,7 +7,7 @@ import { TabBar } from "@/components/page";
 import { T } from "@/components/ui";
 import { notify } from "@/learn/notify";
 import { useChild, useReading } from "@/learn/store";
-import { getMoreStories, useLibrary, type Story } from "@/learn/story/library";
+import { syncStories, useLibrary, type Story } from "@/learn/story/library";
 import { StoryPic } from "@/learn/story/Picture";
 import Scene from "@/learn/story/Scene";
 import { Screen } from "@/learn/ui";
@@ -30,10 +30,11 @@ export default function Shelf() {
   const [getting, setGetting] = useState<string | null>(null);
 
   const more = async () => {
-    setGetting("Looking…");
+    setGetting("Syncing…");
     try {
-      const n = await getMoreStories((done, total) => setGetting(total ? `Getting ${done} of ${total}` : "Almost done…"));
-      notify(n ? `${n} new ${n === 1 ? "story" : "stories"}!` : "You have all the stories.", true, 2500);
+      const { added, removed } = await syncStories((done, total) => setGetting(total ? `Getting ${done} of ${total}` : "Almost done…"));
+      const said = [added && `${added} new ${added === 1 ? "story" : "stories"}`, removed && `${removed} taken away`].filter(Boolean).join(", ");
+      notify(said ? `${said}!` : "Your stories are up to date.", true, 2500);
     } catch {
       notify("Could not get them. Check the internet and try again.", false, 3000);
     }
@@ -64,7 +65,7 @@ export default function Shelf() {
         {!shown.length && <T w={600} style={{ color: t.soft, paddingVertical: 24 }}>No stories here yet.</T>}
         <Pressable disabled={!!getting} onPress={more} style={{ alignSelf: "stretch", flexDirection: "row", gap: 10, alignItems: "center", justifyContent: "center", borderRadius: 999, backgroundColor: t.main, paddingVertical: 14 }}>
           {getting && <ActivityIndicator color={t.onMain} />}
-          <T w={700} style={{ color: t.onMain, fontSize: 18 }}>{getting ?? "Get more stories"}</T>
+          <T w={700} style={{ color: t.onMain, fontSize: 18 }}>{getting ?? "Sync Stories"}</T>
         </Pressable>
       </ScrollView>
     </Screen>

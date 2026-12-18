@@ -86,6 +86,15 @@ export interface StoryAudioDoc {
   data: Binary;
 }
 
+/**
+ * One game: the age groups that see it in "My Games" ("3-5", "6-7", "8-9", "10+"). Edit it in the database
+ * and the app follows, with no release. A game with no row uses the list packed in the app.
+ */
+export interface GameAgesDoc {
+  _id: string; // the game's id, as in mobile/src/learn/generated/games.json
+  ages: string[];
+}
+
 export type KidDoc = Kid & { _id?: unknown; familyId: string; lastTapAt?: number | null };
 export type EntryDoc = Entry & { _id?: unknown; familyId: string; byUserId: string | null };
 
@@ -114,6 +123,7 @@ export async function cols() {
     storyMeta: db.collection<StoryMetaDoc>("story_meta"),
     storyAudio: db.collection<StoryAudioDoc>("story_audio"),
     storyImages: db.collection<StoryImageDoc>("story_images"),
+    games: db.collection<GameAgesDoc>("games"),
   };
   g._indexes ??= Promise.all([
     c.users.createIndex({ phone: 1 }, { unique: true }),

@@ -15,7 +15,6 @@ import FeedbackOverlay, { type Feedback } from "@/components/FeedbackOverlay";
 import JourneyMap from "@/components/JourneyMap";
 import MilestoneOverlay from "@/components/MilestoneOverlay";
 import PinPad from "@/components/PinPad";
-import StarJar from "@/components/StarJar";
 import { Card, Stars, T } from "@/components/ui";
 import { useTheme } from "@/lib/theme";
 import { burst, sounds } from "@/lib/fx";
@@ -195,7 +194,7 @@ export default function KidScreen() {
 
             <Pressable accessibilityLabel="My Treasure Road" onPress={() => open("road")} style={{ marginTop: 6 }}>
               <Card style={{ flexDirection: "row", alignItems: "center", gap: 14, padding: 14 }}>
-                <StarJar progress={progress} color={kid.color} width={96} />
+                <Art name="jar" size={96} />
                 <View style={{ flex: 1, gap: 8 }}>
                   {next ? (
                     <>

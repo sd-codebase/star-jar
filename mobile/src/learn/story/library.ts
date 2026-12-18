@@ -43,15 +43,15 @@ type Pack = { stories: Story[]; words: Record<string, string>; motions: Record<s
 const folder = new Directory(Paths.document, "stories");
 const saved = new File(folder, "pack.json");
 
-/** The packed stories first, then downloaded ones; a downloaded story of the same id is newer. */
+/**
+ * Before the first sync: the stories packed into the app. After it: exactly the server's stories, so a
+ * story taken off the server disappears here too (a packed one included).
+ */
 function merge(more: Pack | null): Pack {
   const built = BUILT_IN as unknown as Pack;
   if (!more) return built;
-  const newer = new Map(more.stories.map((s) => [s.id, s]));
-  const stories = built.stories.map((s) => newer.get(s.id) ?? s);
-  const known = new Set(stories.map((s) => s.id));
   return {
-    stories: [...stories, ...more.stories.filter((s) => !known.has(s.id))],
+    stories: more.stories,
     words: { ...built.words, ...more.words },
     motions: { ...built.motions, ...more.motions },
     pics: more.pics,
@@ -87,10 +87,11 @@ function needed(pack: Pack): [string, "webp" | "mp3"][] {
 const missing = ([hash, ext]: [string, "webp" | "mp3"]) => !FILES[hash] && !new File(folder, `${hash}.${ext}`).exists;
 
 /**
- * Downloads every new story completely: text, pictures and all its sound. Nothing is downloaded later.
- * Returns how many stories are new. Throws if it cannot finish; what it got is kept for next time.
+ * Makes the stories on this phone the same as on the server: new ones are downloaded completely (text,
+ * pictures and all their sound), removed ones are deleted along with their files. Nothing is downloaded
+ * later. Throws if it cannot finish; what it got is kept for next time.
  */
-export async function getMoreStories(onProgress: (done: number, total: number) => void): Promise<number> {
+export async function syncStories(onProgress: (done: number, total: number) => void): Promise<{ added: number; removed: number }> {
   const res = await fetch(`${API_URL}/api/stories/pack`);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const pack = (await res.json()) as Pack;
@@ -114,5 +115,9 @@ export async function getMoreStories(onProgress: (done: number, total: number) =
   const before = new Set(useLibrary.getState().stories.map((s) => s.id));
   saved.write(JSON.stringify(pack));
   useLibrary.setState(merge(pack), true);
-  return pack.stories.filter((s) => !before.has(s.id)).length;
+  // Pictures and clips that no story uses any more.
+  const keep = new Set(needed(pack).flatMap(([h, e]) => [`${h}.${e}`]));
+  for (const f of folder.list()) if (f instanceof File && f.name !== "pack.json" && !keep.has(f.name)) f.delete();
+  const now = new Set(pack.stories.map((s) => s.id));
+  return { added: pack.stories.filter((s) => !before.has(s.id)).length, removed: [...before].filter((id) => !now.has(id)).length };
 }

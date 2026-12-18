@@ -5,6 +5,7 @@
   "scripts": {
     "build:learn": "npm --prefix learn ci --include=dev && npm --prefix learn run build",
     "publish-stories": "node --env-file-if-exists=.env.local scripts/publish-stories.mjs",
+    "seed-game-ages": "node --env-file-if-exists=.env.local scripts/seed-game-ages.mjs",
     "prebuild": "npm run build:learn",
     "build:learn:mobile": "npm --prefix learn ci --include=dev && npm --prefix learn run build -- --mode mobile",
     "dev": "next dev",
