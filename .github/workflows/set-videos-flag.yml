@@ -1,0 +1,29 @@
+# Turns the Videos feature on/off for the family of the single user who signed up in the last hour (testing).
+name: Set videos flag
+
+on:
+  workflow_dispatch:
+    inputs:
+      state:
+        description: "on or off"
+        default: "on"
+
+permissions:
+  contents: read
+
+jobs:
+  flag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: webapp
+      - run: node scripts/set-videos-flag.mjs "${{ inputs.state }}"
+        working-directory: webapp
+        env:
+          MONGODB_URI: ${{ secrets.MONGODB_URI }}
+          MONGODB_DB: ${{ vars.MONGODB_DB }}
