@@ -41,6 +41,8 @@ export interface FamilyDoc {
   settings: Settings;
   /** When the phone last changed the family's own settings (ms); the newest side wins on sync. */
   settingsAt?: number;
+  /** Ids of children deleted on some phone, so another phone that still has them cannot bring them back. */
+  deletedKids?: string[];
   defaultsRev: number;
   createdBy: string;
   createdAt: Date;

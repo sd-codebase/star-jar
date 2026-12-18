@@ -31,10 +31,14 @@ export const POST = authedRoute(async (req, { user }) => {
   const byId = new Map<string, KidDoc>(kids.map((k) => [k.id, k]));
   const logTotal = (kidId: string) => totalStars(entries.filter((e) => e.kidId === kidId) as never);
 
-  if (deleted.length) {
-    await c.kids.deleteMany({ familyId: fam._id, id: { $in: deleted } });
-    await c.entries.deleteMany({ familyId: fam._id, kidId: { $in: deleted } });
-    for (const id of deleted) byId.delete(id);
+  // A reset phone is the truth, so only its own deletions count; otherwise every deletion any phone made stays deleted.
+  const tomb = new Set(reset ? deleted : [...(fam.deletedKids ?? []), ...deleted]);
+  if (deleted.length) await c.families.updateOne({ _id: fam._id }, { $addToSet: { deletedKids: { $each: deleted } } });
+  if (reset) await c.families.updateOne({ _id: fam._id }, { $pull: { deletedKids: { $in: b.kids.map((k) => k.id).filter((id) => !deleted.includes(id)) } } });
+  if (tomb.size) {
+    await c.kids.deleteMany({ familyId: fam._id, id: { $in: [...tomb] } });
+    await c.entries.deleteMany({ familyId: fam._id, kidId: { $in: [...tomb] } });
+    for (const id of tomb) byId.delete(id);
   }
   if (reset) {
     const keep = new Set(b.kids.map((k) => k.id));
@@ -47,7 +51,7 @@ export const POST = authedRoute(async (req, { user }) => {
   }
 
   for (const k of b.kids) {
-    if (deleted.includes(k.id)) continue;
+    if (tomb.has(k.id)) continue;
     const cur = byId.get(k.id);
     let doc: KidDoc;
     if (!cur) doc = { ...k, familyId: fam._id, lastTapAt: null };
@@ -98,6 +102,7 @@ export const POST = authedRoute(async (req, { user }) => {
   return {
     name,
     kids: out,
+    deletedKids: [...tomb],
     settings: publicSettings,
     // The PIN comes back only to a phone that has none, so a reinstall can carry on.
     parentPin: b.parentPin ? undefined : (parentPin ?? undefined),

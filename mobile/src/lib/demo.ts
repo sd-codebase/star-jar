@@ -214,6 +214,7 @@ export async function demoApi<T>(path: string, opts: { method?: string; body?: u
 export type SyncResponse = {
   name?: string;
   kids: Kid[];
+  deletedKids?: string[];
   settings: Omit<AppData["settings"], "parentPin">;
   parentPin?: string;
   activities: AppData["activities"];
@@ -264,6 +265,10 @@ export function applySync(res: SyncResponse, firstOnEmptyPhone: boolean) {
     if (want > have) d.entries.push({ id: uid(), kidId: k.id, activityId: "synced", name: "Stars from your other phone", emoji: "⭐", points: want - have, kind: "good", at: now, byParent: true });
     return kid;
   });
+  if (res.deletedKids?.length) {
+    const gone = new Set(res.deletedKids);
+    d.entries = d.entries.filter((e) => !gone.has(e.kidId));
+  }
   const takeSettings = firstOnEmptyPhone || res.settingsAt > (d.settingsAt ?? 0);
   if (takeSettings) {
     if (res.name) d.name = res.name;
