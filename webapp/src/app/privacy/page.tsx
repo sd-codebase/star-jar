@@ -18,14 +18,15 @@ export default function PrivacyPage() {
       <ul>
         <li>Only parents have accounts. Children never sign up, never log in and are never asked for contact details.</li>
         <li>
-          In the app, an account is optional. Until a parent verifies a mobile number in the Parent Zone, your family&apos;s chart is kept only on your phone
-          and is not sent to us.
+          In the app, everything is saved on your phone first and works with no internet. Until a parent verifies a mobile number in the Parent Zone, your
+          family&apos;s chart is kept only on your phone and is not sent to us.
         </li>
         <li>
-          When a parent does verify a number, the chart on the phone is copied to our server and kept there. If that number already has a saved family, the parent
-          chooses which of the two to keep.
+          Saving online is a choice. When a parent verifies a WhatsApp number, the app saves a short summary to our server (see below): each child&apos;s name,
+          birth date, avatar, total stars and badges unlocked, and the family&apos;s settings. It does <b>not</b> send the daily history of which activity was tapped
+          on which day: that stays only on your phone. Nothing is created on our server until the number is verified.
         </li>
-        <li>With an account, we collect only what the app needs to work: a parent&apos;s mobile number, and the family&apos;s chart (children&apos;s names, stars, badges).</li>
+        <li>With an account, we collect only what the app needs to work: a parent&apos;s mobile number, and that summary.</li>
         <li>Learning progress stays on your device. We don&apos;t collect what your child plays or reads.</li>
         <li>No ads, no analytics or tracking tools, no in-app purchases, and we never sell or rent any data.</li>
         <li>The app does not use location, contacts, the camera, photos or the microphone.</li>
@@ -60,7 +61,11 @@ export default function PrivacyPage() {
           like.
         </li>
         <li>
-          <b>Star chart</b>: which activities were tapped and when, stars earned or lost, badges unlocked and gifts handed over.
+          <b>Totals</b>: each child&apos;s total stars, badges unlocked and gifts handed over. This is what the app saves to our server.
+        </li>
+        <li>
+          <b>Daily history</b> (which activities were tapped and when): kept only on your phone in the app. The website, and older versions of the app, saved this
+          history on our server; history already saved there stays until you delete your account or we remove it. We plan to remove it from older app users&apos; accounts, since the new app no longer needs it.
         </li>
       </ul>
       <h3>Family settings</h3>
@@ -69,9 +74,10 @@ export default function PrivacyPage() {
       </ul>
       <h3>Stored only on your device</h3>
       <ul>
-        <li>The app keeps your session key in the device&apos;s secure storage so you stay logged in.</li>
+        <li>The app keeps your family&apos;s chart, including the daily history, in its private storage on the phone, and your session key in the device&apos;s secure storage so you stay linked.</li>
         <li>
-          Backup files are created only when you choose <b>Download backup</b>, and go wherever you save or share them. Importing a backup reads only the file you
+          Backup files are created only when you choose <b>Download backup</b>, work without internet, and go wherever you save or share them. A backup holds your
+          family&apos;s chart and, from the new version, the learning stars, favourites, extra children and chosen themes kept on the phone. Restoring reads only the file you
           pick.
         </li>
       </ul>
@@ -96,7 +102,8 @@ export default function PrivacyPage() {
       <h2>How we use information</h2>
       <ul>
         <li>To log you in and keep you logged in (sessions end after 30 days without use).</li>
-        <li>To show and sync your family&apos;s star chart across your devices and with co-parents you invite.</li>
+        <li>To save each child&apos;s totals and your settings online, so you can get them back on a new phone and share them with co-parents you invite. The app merges them with what is on each phone: the larger total is kept, and a parent can choose to replace the online copy with the numbers on one phone.</li>
+        <li>The app syncs by itself when it opens or comes to the front, if a number has been verified and the phone is online. You can also press <b>Sync data to the server</b>.</li>
         <li>To keep the service secure, for example limiting how many login codes can be requested.</li>
         <li>To reply when you contact us.</li>
       </ul>
@@ -135,7 +142,7 @@ export default function PrivacyPage() {
       <h2>How long we keep it</h2>
       <ul>
         <li>Your account and family data: while you use {APP_NAME}, until you delete them.</li>
-        <li>A family kept only on your phone: until you erase it in the app or remove the app.</li>
+        <li>A family kept only on your phone, including the daily history: until you erase it in the app or remove the app. Unlinking or deleting your account does not erase the phone&apos;s copy.</li>
         <li>Login codes: deleted within 1 hour. Invites: up to 7 days. Sessions: deleted after 30 days without use, or when you log out.</li>
         <li>
           When you delete your account, your data is removed from our live database straight away. Copies in our providers&apos; encrypted backups, if any, are

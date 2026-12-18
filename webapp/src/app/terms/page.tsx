@@ -15,10 +15,11 @@ export default function TermsPage() {
       <h2>Who can use {APP_NAME}</h2>
       <ul>
         <li>Accounts are for parents and guardians aged 18 or over, with an Indian (+91) mobile number that can receive WhatsApp messages.</li>
-        <li>The app can be used by anyone without an account or a mobile number. An account is needed to use the website, or to save or share your family online.</li>
+        <li>The app works with no internet and can be used by anyone without an account or a mobile number. An account is needed to use the website, or to save your family online or share it with a co-parent.</li>
         <li>
-          Without an account, your family&apos;s chart is only on your phone. We can&apos;t recover it if the app is removed or the phone is lost, unless you
-          downloaded a backup.
+          Your family&apos;s chart is saved on your phone first. Without an account it is only on your phone, and we can&apos;t recover it if the app is removed or the
+          phone is lost, unless you downloaded a backup. With a verified WhatsApp number the app also saves each child&apos;s totals, badges and your settings online, but
+          not the daily history, which stays on the phone.
         </li>
         <li>Children use {APP_NAME} only on a parent&apos;s device, under that parent&apos;s supervision. Only add children you are the parent or guardian of.</li>
         <li>Keep your phone, WhatsApp and Parent Zone PIN to yourself: anyone with them can manage your family.</li>
@@ -46,7 +47,7 @@ export default function TermsPage() {
       <h2>The service</h2>
       <p>
         {APP_NAME} is free. We work to keep it running and your data safe, but it is provided &quot;as is&quot;, and we can&apos;t promise it will always be
-        available or error-free. Verify your number, or download a backup from Settings, from time to time. We may change or stop features, and will give reasonable notice before
+        available or error-free. To be safe, verify your number so your totals are saved online, and download a backup from Settings from time to time. When two phones are linked to one family, the larger star total is kept, and a parent can choose to replace the online copy with one phone&apos;s numbers. We may change or stop features, and will give reasonable notice before
         shutting the service down so you can download your data.
       </p>
       <p>

@@ -29,7 +29,7 @@ export default function DeleteAccountPage() {
       </p>
 
       <p>
-        Never verified a mobile number in the app? Then there is no account, and your family&apos;s chart is only on your phone. Remove the app to erase it.
+        Never verified a mobile number in the app? Then there is no account, and your family&apos;s chart is only on your phone. Remove the app to erase it. Even after you delete your account, the phone keeps its own copy of the chart and daily history until you remove the app.
       </p>
 
       <h2>By email</h2>
@@ -42,7 +42,7 @@ export default function DeleteAccountPage() {
       <ul>
         <li>Your account: mobile number, name, login sessions and any pending login codes or invites to your number.</li>
         <li>
-          If you are the only parent in your family: the whole family too, meaning every child&apos;s name, avatar, birth date, stars, badges, gifts and history,
+          If you are the only parent in your family: the whole family too, meaning every child&apos;s name, avatar, birth date, total stars, badges, gifts and any history saved by the website or an older app version,
           plus your activities, milestones, settings and the invites you sent.
         </li>
         <li>

@@ -4,7 +4,7 @@ import SkyBackground from "@/components/SkyBackground";
 export const APP_NAME = "Star Jar";
 export const DEVELOPER = "Krishna Jayram Suryavanshi";
 export const CONTACT_EMAIL = "krishna.dhas021815@gmail.com";
-export const UPDATED = "14 December 2026";
+export const UPDATED = "18 December 2026";
 
 /** Readable long-form page (privacy policy, terms…) that works without logging in. */
 export default function LegalPage({ title, emoji, children }: { title: string; emoji: string; children: React.ReactNode }) {
