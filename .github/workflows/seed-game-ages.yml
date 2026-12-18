@@ -1,0 +1,26 @@
+# Adds missing games to the database (which age groups see each game). Never changes existing rows.
+# Run by hand: Actions -> Seed game ages -> Run workflow.
+name: Seed game ages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: webapp
+      - run: npm run seed-game-ages
+        working-directory: webapp
+        env:
+          MONGODB_URI: ${{ secrets.MONGODB_URI }}
+          MONGODB_DB: ${{ vars.MONGODB_DB }}
