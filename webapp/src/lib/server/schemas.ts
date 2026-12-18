@@ -103,3 +103,34 @@ export const backup = z.object({
   settings: editableSettings.partial().extend({ parentPin: pin.nullable().optional() }).optional(),
   defaultsRev: z.number().optional(),
 });
+
+/** What a phone sends to keep the big picture online: children's totals and milestones, and the family's settings. No daily log. */
+export const syncBody = z.object({
+  kids: z
+    .array(
+      z.object({
+        id,
+        name: text(40),
+        avatar: emoji,
+        color: z.string(),
+        birthdate: z.string(),
+        unlocked: z.record(z.number()),
+        giftsGiven: z.record(z.number()),
+        createdAt: z.number(),
+        totalStars: z.number().int().min(0).max(10_000_000),
+        updatedAt: z.number(),
+      }),
+    )
+    .max(50),
+  /** Children removed on the phone since the last sync. */
+  deleted: z.array(id).max(50).optional(),
+  name: z.string().trim().max(60).optional(),
+  settings: editableSettings.partial().optional(),
+  parentPin: pin.nullable().optional(),
+  activities: z.array(activity).max(200).optional(),
+  milestones: z.array(milestone).max(100).optional(),
+  videos: z.array(video).max(100).optional(),
+  settingsAt: z.number().optional(),
+  /** "Reset from this phone": the phone's numbers replace the server's. Needs the parent PIN. */
+  reset: z.boolean().optional(),
+});

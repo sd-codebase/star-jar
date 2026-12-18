@@ -9,6 +9,10 @@ export interface Kid {
   unlocked: Record<string, number>; // milestoneId -> unlocked at (ms)
   giftsGiven: Record<string, number>; // milestoneId -> parent handed real gift at (ms)
   createdAt: number;
+  /** Running total kept on the child; the daily log stays on the phone. Missing on children made by older apps. */
+  totalStars?: number;
+  /** When name, picture, colour or birthday last changed (ms). */
+  updatedAt?: number;
 }
 
 export interface Activity {

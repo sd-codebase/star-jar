@@ -39,6 +39,8 @@ export interface FamilyDoc {
   videos?: Video[];
   features?: Features;
   settings: Settings;
+  /** When the phone last changed the family's own settings (ms); the newest side wins on sync. */
+  settingsAt?: number;
   defaultsRev: number;
   createdBy: string;
   createdAt: Date;
