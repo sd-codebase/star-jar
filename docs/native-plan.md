@@ -130,6 +130,5 @@ Nothing is released until stage 8, so users never see a mix.
 
 ## To release
 
-1. Deploy the server (new story routes), then run "Publish stories" (GitHub Actions; needs the
-   `MONGODB_URI` secret). Without this, "Get more stories" says it could not get them.
+1. Deploy the server (new story routes), then publish the stories by hand (see `CLAUDE.md`). Without this, "Get more stories" says it could not get them.
 2. Then the apps: version bump, new screenshots, What's New, store text.

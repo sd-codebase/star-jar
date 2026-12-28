@@ -55,6 +55,8 @@ Keep them short. Report failures first.
 - Learning activities are native screens (`mobile/src/learn`); puzzle logic and drawings come from
   `webapp/learn`. See `docs/native-plan.md`. Only the video player is a WebView.
 - Games must work offline. New stories must reach the apps from the database without a store release.
+  Publish them by hand: `cd webapp && MONGODB_DB=starjar npm run publish-stories` (`.env.local` points at
+  `starjar_dev`). Do not add a scheduled job for this: the owner removed it.
 - Redesign (themes, own drawings, no emojis on screen): plan in `docs/redesign-plan.md`. Check with
   `node mobile/scripts/check-no-emoji.mjs`.
 - Also read `mobile/AGENTS.md` before changing the mobile app.
