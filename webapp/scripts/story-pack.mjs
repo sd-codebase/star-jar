@@ -130,7 +130,12 @@ async function browser() {
   const close = async () => {
     chrome.kill();
     if (chrome.exitCode === null) await new Promise((done) => chrome.once("exit", done));
-    rmSync(profile, { recursive: true, force: true });
+    // Chrome's helper processes can still be writing here. A leftover temp folder must not fail the publish.
+    try {
+      rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+    } catch (e) {
+      console.warn(`Could not remove ${profile}: ${e.message}`);
+    }
   };
   try {
     const port = await new Promise((done, fail) => {
